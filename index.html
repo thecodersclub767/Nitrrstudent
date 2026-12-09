@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nitrrstudent &amp; Faculty Details</title>
-<meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory filtered by department. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
+<meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory and a Study Corner of previous year question papers (mid sem and end sem) by subject and year. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#18202f;--muted:#667085;--accent:#2f5bea;--accent-t:#fff;--line:#e2e6ef;--chip:#eaf0ff;--chipt:#2446b8;
@@ -74,13 +74,21 @@ button.tr{background:var(--chip);color:var(--chipt);border:0;border-radius:999px
     <button class="main" id="fmore" style="display:none">Show more</button>
   </div>
   <div id="cv" style="display:none">
-    <div class="panel"><b>Study Corner</b><div class="meta">PYQ section: previous year question papers and notes</div></div>
-    <div class="panel" id="pfil" style="display:none"><div class="grid"><div><label>Branch</label><select id="pb"></select></div><div><label>Semester</label><select id="ps"></select></div><div><label>Subject</label><select id="pj"></select></div><div><label>Year</label><select id="py"></select></div></div></div>
+    <div class="panel">
+      <b>Study Corner</b>
+      <div class="meta">Previous year question papers (PYQs) by exam type, subject and year</div>
+      <div class="tabs" style="margin:12px 0 0"><button class="tab on" id="pe0">All</button><button class="tab" id="pe1">Mid Sem</button><button class="tab" id="pe2">End Sem</button></div>
+      <div class="grid">
+        <div><label>Semester</label><select id="ps"></select></div>
+        <div><label>Subject</label><select id="pj"></select></div>
+        <div><label>Year</label><select id="py"></select></div>
+      </div>
+      <div class="bar"><span id="pcount"></span><button id="preset">Reset</button></div>
+    </div>
     <div id="plist"></div>
-    <a class="card" href="https://drive.google.com/drive/folders/1t_Wds4Um97fOPz4JEpFNry31DZ7-z8F-" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="nm">SAHYOG PYQ &amp; Notes</div><div class="meta">Open the full Google Drive folder with PYQs and notes</div><div class="chips"><span class="chip cat">Open folder</span></div></a>
-    <p class="meta">Subject-wise and year-wise papers are being added.</p>
+    <a class="card" href="https://drive.google.com/drive/folders/1t_Wds4Um97fOPz4JEpFNry31DZ7-z8F-" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="nm">SAHYOG PYQ &amp; Notes</div><div class="meta">More PYQs and notes in the Google Drive folder</div><div class="chips"><span class="chip cat">Open folder</span></div></a>
   </div>
-  <p class="credit">Student lists are taken from the NIT Raipur website or student groups. Faculty details are taken from the NIT Raipur website. Pay levels are from the NIT Raipur regular faculty list for FY 2025-26. Salary figures are approximate monthly ranges.</p>
+  <p class="credit">Student lists are taken from the NIT Raipur website or student groups. Faculty details are taken from the NIT Raipur website. Question papers (PYQs) are taken from the NIT Raipur website or student groups. Pay levels are from the NIT Raipur regular faculty list for FY 2025-26. Salary figures are approximate monthly ranges.</p>
   <footer class="credit" style="margin-top:4px">Developed by <b>aryan tripathi</b></footer>
 </div>
 
@@ -184,14 +192,28 @@ function tab(n){
   if(n==2)frender();
 }
 $("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};$("t3").onclick=function(){tab(3)};
-var PYQ=[];
-function pfill(id,i,l){var m={};PYQ.forEach(function(r){m[r[i]]=1});$(id).innerHTML='<option value="">All '+l+'</option>'+Object.keys(m).sort().map(function(v){return '<option>'+esc(v)+'</option>'}).join("")}
+var PYQ=[["Physics-I","Mid Sem","1st Sem","Autumn 2026",2026,30,"Common to all branches","pyq-s1-mid-autumn-2026-physics-i.pdf",1],["Communication Skills","Mid Sem","1st Sem","Autumn 2026",2026,30,"Common to all branches","pyq-s1-mid-autumn-2026-communication-skills.pdf",3],["Mathematics-I","Mid Sem","1st Sem","Autumn 2026",2026,30,"Common to all branches","pyq-s1-mid-autumn-2026-mathematics-i.pdf",1],["Applied Chemistry","Mid Sem","1st Sem","Autumn 2026",2026,30,"Common to all branches","pyq-s1-mid-autumn-2026-applied-chemistry.pdf",1],["Mathematics-I","End Sem","1st Sem","Autumn 2026",2026,50,"Common to all branches","pyq-s1-end-autumn-2026-mathematics-i.pdf",2],["Engineering Graphics","End Sem","1st Sem","Autumn 2026",2026,50,"","pyq-s1-end-autumn-2026-engineering-graphics.pdf",2],["Physics-I","End Sem","1st Sem","Autumn 2026",2026,50,"Common to all branches","pyq-s1-end-autumn-2026-physics-i.pdf",2],["Communication Skills","End Sem","1st Sem","Autumn 2026",2026,50,"Common to all branches","pyq-s1-end-autumn-2026-communication-skills.pdf",2],["Applied Chemistry","End Sem","1st Sem","Autumn 2026",2026,50,"","pyq-s1-end-autumn-2026-applied-chemistry.pdf",2],["Mathematics-I","Mid Sem","1st Sem","Autumn 2025",2025,30,"Common to all branches","pyq-s1-mid-autumn-2025-mathematics-i.pdf",2],["Applied Chemistry","Mid Sem","1st Sem","Autumn 2025",2025,30,"","pyq-s1-mid-autumn-2025-applied-chemistry.pdf",2],["Engineering Graphics","Mid Sem","1st Sem","Autumn 2025",2025,30,"","pyq-s1-mid-autumn-2025-engineering-graphics.pdf",2],["Physics-I","Mid Sem","1st Sem","Autumn 2025",2025,30,"","pyq-s1-mid-autumn-2025-physics-i.pdf",2],["Communication Skills","Mid Sem","1st Sem","Autumn 2025",2025,30,"","pyq-s1-mid-autumn-2025-communication-skills.pdf",2],["Environment & Ecology","Mid Sem","1st Sem","Autumn 2025",2025,30,"Sections A to E","pyq-s1-mid-autumn-2025-environment-ecology.pdf",1],["Engineering Mechanics","Mid Sem","1st Sem","Autumn 2025",2025,30,"Mining, Chemical, Civil and other relevant students","pyq-s1-mid-autumn-2025-engineering-mechanics.pdf",1],["Computer Programming","Mid Sem","1st Sem","Autumn 2025",2025,30,"","pyq-s1-mid-autumn-2025-computer-programming.pdf",1],["Data Structures","Mid Sem","1st Sem","Autumn 2025",2025,30,"BME / BOT / CHEM","pyq-s1-mid-autumn-2025-data-structures.pdf",1],["Physics-II","Mid Sem","1st Sem","Autumn 2025",2025,30,"","pyq-s1-mid-autumn-2025-physics-ii.pdf",2],["Mathematics-I","End Sem","1st Sem","Autumn 2025",2025,50,"Common to all branches","pyq-s1-end-autumn-2025-mathematics-i.pdf",2],["Physics-I","End Sem","1st Sem","Autumn 2025",2025,50,"Common to all branches","pyq-s1-end-autumn-2025-physics-i.pdf",2],["Communication Skills","End Sem","1st Sem","Autumn 2025",2025,50,"Common to all branches","pyq-s1-end-autumn-2025-communication-skills.pdf",2],["Applied Chemistry","End Sem","1st Sem","Autumn 2025",2025,50,"","pyq-s1-end-autumn-2025-applied-chemistry.pdf",1],["Engineering Graphics","End Sem","1st Sem","Autumn 2025",2025,50,"","pyq-s1-end-autumn-2025-engineering-graphics.pdf",2],["Basic Electrical Engineering","End Sem","1st Sem","Autumn 2025",2025,50,"Common for all branches of first year","pyq-s1-end-autumn-2025-basic-electrical-engineering.pdf",2],["Engineering Graphics","End Sem","1st Sem","Dec 2024",2024,50,"Common to CSE, IT, MME, Civil, Combined branches","pyq-s1-end-dec-2024-engineering-graphics.pdf",2],["Engineering Graphics","End Sem","2nd Sem","Jul 2023",2023,50,"","pyq-s2-end-jul-2023-engineering-graphics.pdf",1],["Engineering Graphics","End Sem","1st Sem","Mar 2023",2023,50,"","pyq-s1-end-mar-2023-engineering-graphics.pdf",4],["Mathematics-II","Mid Sem","2nd Sem","Spring 2026",2026,30,"Common to all branches","pyq-s2-mid-spring-2026-mathematics-ii.pdf",1],["Data Structures","Mid Sem","2nd Sem","Spring 2026",2026,30,"CSE, ITY, MME, ECE","pyq-s2-mid-spring-2026-data-structures.pdf",2],["Environment & Ecology","Mid Sem","2nd Sem","Spring 2026",2026,30,"CSE, ELE, ECE, ITY, MEC, MME","pyq-s2-mid-spring-2026-environment-ecology.pdf",1],["Engineering Mechanics","Mid Sem","2nd Sem","Spring 2026",2026,30,"","pyq-s2-mid-spring-2026-engineering-mechanics.pdf",2],["Physics-II","Mid Sem","2nd Sem","Spring 2026",2026,30,"","pyq-s2-mid-spring-2026-physics-ii.pdf",1],["Computer Programming","Mid Sem","2nd Sem","Spring 2026",2026,30,"CSE, BM, BT, Civil, ETC, ELE, MIN, MECH, CHEM","pyq-s2-mid-spring-2026-computer-programming.pdf",3],["Basic Electrical Engineering","Mid Sem","2nd Sem","Spring 2026",2026,30,"Common for all branches of first year","pyq-s2-mid-spring-2026-basic-electrical-engineering.pdf",1],["Mathematics-II","End Sem","2nd Sem","Spring 2026",2026,50,"Common to all branches","pyq-s2-end-spring-2026-mathematics-ii.pdf",2],["Data Structures","End Sem","2nd Sem","Spring 2026",2026,50,"CSE, ITY, MME, ECE","pyq-s2-end-spring-2026-data-structures.pdf",2],["Environment & Ecology","End Sem","2nd Sem","Spring 2026",2026,50,"CSE, ELE, ECE, ITY, MEC, MME","pyq-s2-end-spring-2026-environment-ecology.pdf",1],["Engineering Mechanics","End Sem","2nd Sem","Spring 2026",2026,50,"","pyq-s2-end-spring-2026-engineering-mechanics.pdf",2],["Physics-II","End Sem","2nd Sem","Spring 2026",2026,50,"","pyq-s2-end-spring-2026-physics-ii.pdf",2],["Computer Programming","End Sem","2nd Sem","Spring 2026",2026,50,"CSE, IT, META, MECH, ELECTRICAL, ELECTRONICS","pyq-s2-end-spring-2026-computer-programming.pdf",3],["Basic Electrical Engineering","End Sem","2nd Sem","Spring 2026",2026,50,"Common for all branches of first year","pyq-s2-end-spring-2026-basic-electrical-engineering.pdf",2]];
+var pex="";
+function pfill(id,i,l,desc){var m={};PYQ.forEach(function(r){m[r[i]]=1});var k=Object.keys(m).sort();if(desc)k.reverse();$(id).innerHTML='<option value="">All '+l+'</option>'+k.map(function(v){return '<option>'+esc(v)+'</option>'}).join("")}
+function psk(r){var q=r[3];return r[4]+(/Autumn|Dec/.test(q)?0.9:/Jul/.test(q)?0.5:/Spring/.test(q)?0.3:0.2)}
 function prender(){
-  var f=[["pb",0],["ps",1],["pj",2],["py",3]];
-  var rs=PYQ.filter(function(r){return f.every(function(x){var v=$(x[0]).value;return !v||r[x[1]]===v})});
-  $("plist").innerHTML=rs.map(function(r){return '<a class="card" href="'+esc(r[5])+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="nm">'+esc(r[2])+'</div><div class="meta">'+esc(r[0])+' · Semester '+esc(r[1])+'</div><div class="chips"><span class="chip">'+esc(r[3])+'</span><span class="chip">'+esc(r[4])+'</span></div></a>'}).join("");
+  var s=$("ps").value,j=$("pj").value,y=$("py").value;
+  var rs=PYQ.filter(function(r){return(!pex||r[1]===pex)&&(!s||r[2]===s)&&(!j||r[0]===j)&&(!y||String(r[4])===y)});
+  rs.sort(function(a,b){return psk(b)-psk(a)||(a[2]<b[2]?-1:a[2]>b[2]?1:0)||(a[1]<b[1]?-1:a[1]>b[1]?1:0)||(a[0]<b[0]?-1:1)});
+  $("pcount").textContent=rs.length+" of "+PYQ.length+" papers";
+  var last="",h="";
+  rs.forEach(function(r){
+    var g=r[3]+" \u00b7 "+r[2];
+    if(g!==last){last=g;h+='<div class="meta" style="margin:14px 2px 6px;font-weight:650;color:var(--text)">'+esc(g)+'</div>'}
+    h+='<a class="card" href="'+esc(r[7])+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="top"><span class="nm">'+esc(r[0])+'</span><span class="roll">'+esc(r[1])+'</span></div>'+(r[6]?'<div class="meta">'+esc(r[6])+'</div>':'')+'<div class="chips"><span class="chip cat">Open PDF</span><span class="chip">'+r[5]+' marks</span><span class="chip">'+r[8]+(r[8]>1?' pages':' page')+'</span></div></a>';
+  });
+  $("plist").innerHTML=h||'<div class="empty">No papers match these filters.</div>';
 }
-if(PYQ.length){$("pfil").style.display="";pfill("pb",0,"branches");pfill("ps",1,"semesters");pfill("pj",2,"subjects");pfill("py",3,"years");["pb","ps","pj","py"].forEach(function(i){$(i).onchange=prender});prender()}
+pfill("ps",2,"semesters");pfill("pj",0,"subjects");pfill("py",4,"years",true);
+["ps","pj","py"].forEach(function(i){$(i).onchange=prender});
+[0,1,2].forEach(function(n){$("pe"+n).onclick=function(){pex=n==1?"Mid Sem":n==2?"End Sem":"";[0,1,2].forEach(function(m){$("pe"+m).className="tab"+(m==n?" on":"")});prender()}});
+$("preset").onclick=function(){["ps","pj","py"].forEach(function(i){$(i).value=""});$("pe0").onclick()};
+prender();
 render();
 })();
 </script>
