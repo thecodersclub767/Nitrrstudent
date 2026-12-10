@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Nitrrstudent &amp; Faculty Details</title>
-<meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory and a Study Corner of previous year question papers (mid sem and end sem) by subject and year. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
+<title>STUDENT CORNER</title>
+<meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory and a PYQs section of previous year question papers (mid sem and end sem) by subject and year. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#18202f;--muted:#667085;--accent:#2f5bea;--accent-t:#fff;--line:#e2e6ef;--chip:#eaf0ff;--chipt:#2446b8;
@@ -42,13 +42,30 @@ a{color:var(--accent)}
 button.tr{background:var(--chip);color:var(--chipt);border:0;border-radius:999px;padding:5px 12px;font-size:.85rem;text-transform:capitalize}
 .mt{color:var(--muted);font-size:.85rem}
 .empty{text-align:center;color:var(--muted);padding:30px 0}
+
+/* ---- refreshed interface ---- */
+body{background:linear-gradient(180deg,var(--chip) 0,var(--bg) 220px) no-repeat,var(--bg)}
+.wrap{padding:18px 16px 28px}
+h1{font-size:1.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:center;margin:10px 0 4px}
+.sub{text-align:center}
+.panel{box-shadow:0 2px 10px rgba(30,50,110,.08);border-radius:16px}
+.card{box-shadow:0 1px 5px rgba(30,50,110,.06);transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(30,50,110,.12)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;box-shadow:0 2px 10px rgba(30,50,110,.08)}
+.tab{border:0;background:transparent;border-radius:10px}
+.tab.on{box-shadow:0 2px 6px rgba(47,91,234,.35)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+/* all headings: bold + capital */
+h1,h2,h3,.tab,label,.panel>b,.nm+.x,#plist>.meta,#cv .panel>b,.card>.nm:only-child{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.tab,label,.panel>b,#plist>.meta{font-weight:800!important;text-transform:uppercase!important;letter-spacing:.05em}
+#plist>.meta{font-size:.9rem!important}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Nitrrstudent &amp; Faculty Details</h1>
+  <h1>Student Corner</h1>
   <p class="sub">Students (1st Year B.Tech 2026) and faculty directory</p>
-  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">Study Corner</button></div>
+  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button></div>
 
   <div id="sv">
   <div class="panel">
@@ -62,7 +79,6 @@ button.tr{background:var(--chip);color:var(--chipt);border:0;border-radius:999px
 
   <div id="list"></div>
   <button class="main hide" id="more" style="display:none">Show more</button>
-  <div class="panel" style="margin-top:18px"><b>Trending names</b><div class="chips" id="tl"></div></div>
   </div>
   <div id="fv" style="display:none">
     <div class="panel">
@@ -75,7 +91,7 @@ button.tr{background:var(--chip);color:var(--chipt);border:0;border-radius:999px
   </div>
   <div id="cv" style="display:none">
     <div class="panel">
-      <b>Study Corner</b>
+      <b>PYQs</b>
       <div class="meta">Previous year question papers (PYQs) by exam type, subject and year</div>
       <div class="tabs" style="margin:12px 0 0"><button class="tab on" id="pe0">All</button><button class="tab" id="pe1">Mid Sem</button><button class="tab" id="pe2">End Sem</button></div>
       <div class="grid">
@@ -89,7 +105,7 @@ button.tr{background:var(--chip);color:var(--chipt);border:0;border-radius:999px
     <a class="card" href="https://drive.google.com/drive/folders/1t_Wds4Um97fOPz4JEpFNry31DZ7-z8F-" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="nm">SAHYOG PYQ &amp; Notes</div><div class="meta">More PYQs and notes in the Google Drive folder</div><div class="chips"><span class="chip cat">Open folder</span></div></a>
   </div>
   <p class="credit">Student lists are taken from the NIT Raipur website or student groups. Faculty details are taken from the NIT Raipur website. Question papers (PYQs) are taken from the NIT Raipur website or student groups. Pay levels are from the NIT Raipur regular faculty list for FY 2025-26. Salary figures are approximate monthly ranges.</p>
-  <footer class="credit" style="margin-top:4px">Developed by <b>aryan tripathi</b></footer>
+  <footer class="credit" style="margin-top:4px">MADE BY <a href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener"><b>ARYAN TRIPATHI</b></a></footer>
 </div>
 
 <script>
@@ -137,20 +153,6 @@ function render(){
 function go(){shown=PAGE;render()}
 ["q","fb","fs"].forEach(function(i){$(i).oninput=go;$(i).onchange=go});
 $("more").onclick=function(){shown+=PAGE;render()};
-var TK="nitr_trend",T={};
-try{T=JSON.parse(localStorage.getItem(TK)||"{}")||{}}catch(e){T={}}
-function showT(){
-  var k=Object.keys(T).sort(function(a,b){return T[b]-T[a]}).slice(0,8);
-  $("tl").innerHTML=k.length?k.map(function(n){return '<button class="tr" data-n="'+esc(n).replace(/"/g,"&quot;")+'">'+esc(n)+' · '+T[n]+'</button>'}).join(""):'<span class="mt">No searches yet. Names that get searched will show up here.</span>';
-}
-$("tl").onclick=function(e){var n=e.target.getAttribute&&e.target.getAttribute("data-n");if(n){$("q").value=n;go();window.scrollTo(0,0)}};
-var tm;
-$("q").addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){
-  var q=$("q").value.trim().toLowerCase().replace(/\s+/g," ");
-  if(q.length<3||!filtered().length)return;
-  T[q]=(T[q]||0)+1;try{localStorage.setItem(TK,JSON.stringify(T))}catch(e){}showT();
-},1500)});
-showT();
 $("reset").onclick=function(){$("q").value="";["fb","fs"].forEach(function(i){$(i).value=""});go()};
 if($("csv"))$("csv").onclick=function(){
   var rows=[["Roll No","Name","Branch","Sex","Category"]].concat(filtered());
