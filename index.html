@@ -5,6 +5,13 @@
 <title>STUDENT CORNER</title>
 <meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory and a PYQs section of previous year question papers (mid sem and end sem) by subject and year. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#06265a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Student Corner">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#18202f;--muted:#667085;--accent:#2f5bea;--accent-t:#fff;--line:#e2e6ef;--chip:#eaf0ff;--chipt:#2446b8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -102,6 +109,7 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 <div class="wrap">
   <h1>Student Corner</h1>
   <p class="sub">Students (1st Year B.Tech 2026), faculty directory, PYQs and notes</p>
+  <button id="inst" style="display:none;margin:0 auto 12px;font-weight:700;padding:9px 18px;background:var(--accent,#2f5bea);color:#fff;border:0;border-radius:10px">Install app</button>
   <input type="search" id="gs" placeholder="Search PYQs &amp; notes (e.g. stack, physics mid sem)…" autocomplete="off" style="margin:6px 0 10px">
   <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button></div>
 
@@ -339,6 +347,15 @@ function mfl(n){img.src=MF[n];[0,1,2,3].forEach(function(i){$("mf"+i).className=
 [0,1,2,3].forEach(function(i){$("mf"+i).onclick=function(){mfl(i)}});
 $("mzi").onclick=function(){mset(mz+0.5)};$("mzo").onclick=function(){mset(mz-0.5)};$("mzr").onclick=function(){mset(1)};
 var f=parseInt(ls("sc_floor"),10);mfl(f>=0&&f<=3?f:0);
+})();
+
+/* ---- v6: installable app ---- */
+(function(){
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+var dp=null,b=document.getElementById("inst");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(b)b.style.display="block"});
+if(b)b.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display="none"})};
+window.addEventListener("appinstalled",function(){if(b)b.style.display="none"});
 })();
 </script>
 </body>
