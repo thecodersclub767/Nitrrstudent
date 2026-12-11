@@ -65,7 +65,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .wrap{width:100%;box-sizing:border-box;min-width:0;padding-left:12px;padding-right:12px}
 .grid>div{min-width:0}
 input,select{max-width:100%}
-.wrap>.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px}
+.wrap>.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px}
 .tab{padding:10px 2px;white-space:nowrap;text-align:center;font-size:clamp(.6rem,3vw,.8rem);letter-spacing:.01em!important;color:var(--c,var(--text));border:1px solid transparent}
 .tab.on{background:var(--c,var(--accent));color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 #t1{--c:#3b82f6}#t2{--c:#10b981}#t3{--c:#f59e0b}#t4{--c:#a855f7}
@@ -84,6 +84,18 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 #plist>.meta,#nlist>.meta{display:block;width:fit-content}
 .panel>b{font-size:1.05rem}
 @media (prefers-reduced-motion:reduce){h1,.panel>b,#plist>.meta,#nlist>.meta{animation:none}}
+
+/* ---- v5: campus map ---- */
+#t5{--c:#ef4444}
+#mv{--sec:#ef4444;--accent:var(--sec);--chip:color-mix(in srgb,var(--sec) 18%,transparent);--chipt:var(--sec)}
+#mv .panel{border-top:4px solid var(--sec)}
+#mv .fl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+#mv .fl button{padding:9px 2px;font-weight:700;color:var(--text)}
+#mv .fl button.on{background:var(--sec);color:#fff;border-color:var(--sec)}
+#mv .zb{display:flex;gap:8px;margin-top:10px;align-items:center}
+#mv .zb button{flex:1;color:var(--sec);font-weight:700}
+#mvbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch}
+#mvimg{display:block;width:100%;max-width:none;height:auto}
 </style>
 </head>
 <body>
@@ -91,7 +103,7 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
   <h1>Student Corner</h1>
   <p class="sub">Students (1st Year B.Tech 2026), faculty directory, PYQs and notes</p>
   <input type="search" id="gs" placeholder="Search PYQs &amp; notes (e.g. stack, physics mid sem)…" autocomplete="off" style="margin:6px 0 10px">
-  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button></div>
+  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button></div>
 
   <div id="gv" style="display:none"></div>
   <div id="sv">
@@ -141,6 +153,15 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
     </div>
     <div id="nlist"></div>
     <div id="cc2"></div>
+  </div>
+  <div id="mv" style="display:none">
+    <div class="panel">
+      <b>Campus Map</b>
+      <div class="meta">Pick a floor, then use + / − or pinch to zoom and drag to move around</div>
+      <div class="fl"><button id="mf0">Ground</button><button id="mf1">First</button><button id="mf2">Second</button><button id="mf3">Backside</button></div>
+      <div class="zb"><button id="mzo">−</button><button id="mzr">Reset</button><button id="mzi">+</button></div>
+    </div>
+    <div id="mvbox"><img id="mvimg" alt="Floor map" src="map-ground.png"></div>
   </div>
   <p class="credit">Student lists are taken from the NIT Raipur website or student groups. Faculty details are taken from the NIT Raipur website. Question papers (PYQs) are taken from the NIT Raipur website or student groups. Notes are shared by students. Pay levels are from the NIT Raipur regular faculty list for FY 2025-26. Salary figures are approximate monthly ranges.</p>
   <footer class="credit" style="margin-top:4px">MADE BY <a href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener"><b>ARYAN TRIPATHI</b></a></footer>
@@ -233,11 +254,11 @@ function tab(n){
   cur=n;ss("sc_tab",n);
   if($("gs").value){$("gs").value=""}
   $("gv").style.display="none";
-  $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";
-  [1,2,3,4].forEach(function(i){$("t"+i).className="tab"+(n==i?" on":"")});
+  $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";$("mv").style.display=n==5?"":"none";
+  [1,2,3,4,5].forEach(function(i){$("t"+i).className="tab"+(n==i?" on":"")});
   if(n==2)frender();
 }
-[1,2,3,4].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
+[1,2,3,4,5].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
 var NOTES=[["Data Structures","Unit 1 · Arrays, Sparse Matrix, Recursion, Searching & Sorting","notes-data-structures-unit-1.pdf",9,"2026-12-11"],["Data Structures","Unit 3 · Stack, Infix to Postfix, Queue & Priority Queue","notes-data-structures-unit-3.pdf",12,"2026-12-11"],["Data Structures","Unit 4 · Trees, Graphs & Hashing","notes-data-structures-unit-4.pdf",11,"2026-12-11"],["Physics-II","Unit 1 · Crystalline Solids","notes-physics-ii-unit-1.pdf",20,"2026-12-11"],["Physics-II","Unit 2 · Transistors, Oscillator & FETs","notes-physics-ii-unit-2.pdf",9,"2026-12-11"],["Physics-II","Unit 3 · Vector Calculus & Maxwell's Equations","notes-physics-ii-unit-3.pdf",10,"2026-12-11"],["Physics-II","Unit 4 · Laser & Optical Fiber","notes-physics-ii-unit-4.pdf",10,"2026-12-11"],["Mathematics-II","Unit 1 · Vector Space & Transformations","notes-mathematics-ii-unit-1.pdf",28,"2026-12-11"],["Mathematics-II","Unit 2 · Differential Equations","notes-mathematics-ii-unit-2.pdf",12,"2026-12-11"],["Mathematics-II","Unit 2 · Assignment (20 problems)","notes-mathematics-ii-unit-2-assignment.pdf",1,"2026-12-11"],["Mathematics-II","Unit 3 · Beta & Gamma Functions, Integration","notes-mathematics-ii-unit-3.pdf",15,"2026-12-11"],["Mathematics-II","Unit 4 · Divergence, Curl & Theorems","notes-mathematics-ii-unit-4.pdf",22,"2026-12-11"],["Environment & Ecology","Unit 1 · Environment, Ecosystem & EIA","notes-environment-ecology-unit-1.pdf",9,"2026-12-11"],["Environment & Ecology","Unit 2 · Material Cycles & Energy Resources","notes-environment-ecology-unit-2.pdf",7,"2026-12-11"],["Computer Programming","Mid Sem · OOP, Classes & Functions","notes-computer-programming-mid-sem.pdf",23,"2026-12-11"],["Computer Programming","End Sem · Inheritance, Virtual Functions, Exceptions, Templates & Files","notes-computer-programming-end-sem.pdf",11,"2026-12-11"],["Engineering Mechanics","Lab Manual (scanned)","notes-engineering-mechanics-lab.pdf",13,"2026-12-11"]];
 function nrender(){
   var j=$("ns").value;
@@ -289,8 +310,8 @@ function gsearch(){
   function ok(h){h=h.toLowerCase();return tk.every(function(t){return h.indexOf(t)>-1})}
   var ps=PYQ.filter(function(r){return ok([r[0],r[1],r[2],r[3],r[4],r[6],"pyq question paper"].join(" "))});
   var ns=NOTES.filter(function(r){return ok([r[0],r[1],"notes"].join(" "))});
-  ["sv","fv","cv","nv"].forEach(function(i){$(i).style.display="none"});
-  [1,2,3,4].forEach(function(i){$("t"+i).className="tab"});
+  ["sv","fv","cv","nv","mv"].forEach(function(i){$(i).style.display="none"});
+  [1,2,3,4,5].forEach(function(i){$("t"+i).className="tab"});
   var h='<div class="meta" style="margin:4px 2px 8px">'+(ps.length+ns.length)+' result'+(ps.length+ns.length==1?"":"s")+'</div>';
   if(ps.length)h+='<div class="meta" style="margin:10px 2px 6px;font-weight:650">PYQs</div>'+ps.slice(0,30).map(gpcard).join("");
   if(ns.length)h+='<div class="meta" style="margin:14px 2px 6px;font-weight:650">Notes</div>'+ns.slice(0,30).map(gncard).join("");
@@ -304,7 +325,20 @@ mem("ps","sc_ps");mem("pj","sc_pj");mem("ns","sc_ns");mem("fb","sc_fb");
 nrender();
 prender();
 render();
-var st=parseInt(ls("sc_tab"),10);if(st>=1&&st<=4)tab(st);
+var st=parseInt(ls("sc_tab"),10);if(st>=1&&st<=5)tab(st);
+})();
+
+/* ---- v5: campus map ---- */
+(function(){
+var $=function(i){return document.getElementById(i)};
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var MF=["map-ground.png","map-first.png","map-second.png","map-backside.png"],mz=1,img=$("mvimg");
+function mset(z){mz=Math.max(1,Math.min(4,z));img.style.width=(mz*100)+"%"}
+function mfl(n){img.src=MF[n];[0,1,2,3].forEach(function(i){$("mf"+i).className=i==n?"on":""});ss("sc_floor",n);mset(1);$("mvbox").scrollLeft=0;$("mvbox").scrollTop=0}
+[0,1,2,3].forEach(function(i){$("mf"+i).onclick=function(){mfl(i)}});
+$("mzi").onclick=function(){mset(mz+0.5)};$("mzo").onclick=function(){mset(mz-0.5)};$("mzr").onclick=function(){mset(1)};
+var f=parseInt(ls("sc_floor"),10);mfl(f>=0&&f<=3?f:0);
 })();
 </script>
 </body>
