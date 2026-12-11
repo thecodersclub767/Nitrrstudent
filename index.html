@@ -297,7 +297,7 @@ pfill("ps",2,"semesters");pfill("pj",0,"subjects");pfill("py",4,"years",true);
 $("preset").onclick=function(){["ps","pj","py"].forEach(function(i){$(i).value=""});$("pe0").onclick()};
 
 /* ---- v4: search, memory, contribute ---- */
-var FORM_URL=""; /* paste your Google Form link between the quotes to show the "Share" card */
+var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSeEMSjvAX89sccgQNVG1Uo6VM8LC7Kmex-vQBmyGrwPm_MkSg/viewform"; /* paste your Google Form link between the quotes to show the "Share" card */
 function nb(d){if(!d)return"";var t=Date.parse(d);if(isNaN(t))return"";var days=(Date.now()-t)/864e5;return days<=30?'<span class="chip" style="background:#ef4444;color:#fff;font-weight:700">NEW</span>':""}
 function contrib(){return FORM_URL?'<a class="card" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="nm">Share your papers &amp; notes</div><div class="meta">Help juniors \u2014 send question papers or notes (takes 1 minute)</div><div class="chips"><span class="chip cat">Open form</span></div></a>':""}
 $("cc1").innerHTML=contrib();$("cc2").innerHTML=contrib();
