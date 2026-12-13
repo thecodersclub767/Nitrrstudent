@@ -5,13 +5,6 @@
 <title>STUDENT CORNER</title>
 <meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory and a PYQs section of previous year question papers (mid sem and end sem) by subject and year. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#06265a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Student Corner">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#18202f;--muted:#667085;--accent:#2f5bea;--accent-t:#fff;--line:#e2e6ef;--chip:#eaf0ff;--chipt:#2446b8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -73,17 +66,17 @@ html,body{max-width:100%;overflow-x:hidden}
 .grid>div{min-width:0}
 input,select{max-width:100%}
 .wrap>.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px}
-.tab{padding:10px 2px;white-space:nowrap;text-align:center;font-size:clamp(.6rem,3vw,.8rem);letter-spacing:.01em!important;color:var(--c,var(--text));border:1px solid transparent}
+.tab{padding:10px 1px;white-space:nowrap;text-align:center;font-size:clamp(.5rem,2.6vw,.76rem);letter-spacing:0!important;color:var(--c,var(--text));border:1px solid transparent}
 .tab.on{background:var(--c,var(--accent));color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-#t1{--c:#3b82f6}#t2{--c:#10b981}#t3{--c:#f59e0b}#t4{--c:#a855f7}
+#t1{--c:#3b82f6}#t2{--c:#10b981}#t3{--c:#f59e0b}#t4{--c:#a855f7}#t5{--c:#14b8a6}
 .panel .tabs{position:static;display:flex;gap:6px;box-shadow:none;border:0;padding:0;background:transparent}
 .panel .tab{--c:var(--sec);border:1px solid var(--line)}
-#sv{--sec:#3b82f6}#fv{--sec:#10b981}#cv{--sec:#f59e0b}#nv{--sec:#a855f7}
-#sv,#fv,#cv,#nv{--accent:var(--sec);--chip:color-mix(in srgb,var(--sec) 18%,transparent);--chipt:var(--sec)}
-#sv .panel,#fv .panel,#cv .panel,#nv .panel{border-top:4px solid var(--sec)}
-#sv .card,#fv .card,#cv .card,#nv .card{border-left:4px solid var(--sec)}
+#sv{--sec:#3b82f6}#fv{--sec:#10b981}#cv{--sec:#f59e0b}#nv{--sec:#a855f7}#mv{--sec:#14b8a6}
+#sv,#fv,#cv,#nv,#mv{--accent:var(--sec);--chip:color-mix(in srgb,var(--sec) 18%,transparent);--chipt:var(--sec)}
+#sv .panel,#fv .panel,#cv .panel,#nv .panel,#mv .panel{border-top:4px solid var(--sec)}
+#sv .card,#fv .card,#cv .card,#nv .card,#mv .card{border-left:4px solid var(--sec)}
 button.main,#sv button.main,#fv button.main{background:var(--sec);color:#fff}
-#sv button,#fv button,#cv button,#nv button{color:var(--sec)}
+#sv button,#fv button,#cv button,#nv button,#mv button{color:var(--sec)}
 #cv .tab.on,#nv .tab.on{color:#fff}
 @keyframes rgbmove{0%{background-position:0% 50%}100%{background-position:300% 50%}}
 h1,.panel>b,#plist>.meta,#nlist>.meta{background:linear-gradient(90deg,#ff1744,#ff9100,#ffee00,#00e676,#00b0ff,#651fff,#f50057,#ff1744);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important;color:transparent!important;animation:rgbmove 6s linear infinite;display:inline-block}
@@ -92,26 +85,32 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 .panel>b{font-size:1.05rem}
 @media (prefers-reduced-motion:reduce){h1,.panel>b,#plist>.meta,#nlist>.meta{animation:none}}
 
-/* ---- v5: campus map ---- */
-#t5{--c:#ef4444}
-#mv{--sec:#ef4444;--accent:var(--sec);--chip:color-mix(in srgb,var(--sec) 18%,transparent);--chipt:var(--sec)}
-#mv .panel{border-top:4px solid var(--sec)}
-#mv .fl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-#mv .fl button{padding:9px 2px;font-weight:700;color:var(--text)}
-#mv .fl button.on{background:var(--sec);color:#fff;border-color:var(--sec)}
-#mv .zb{display:flex;gap:8px;margin-top:10px;align-items:center}
-#mv .zb button{flex:1;color:var(--sec);font-weight:700}
-#mvbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch}
-#mvimg{display:block;width:100%;max-width:none;height:auto}
+/* ---- v6: SPI/CPI tab ---- */
+.wrap>.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tab{padding:9px 2px;font-size:clamp(.66rem,3.2vw,.82rem)}
+#t6{--c:#ec4899}#kv{--sec:#ec4899}
+#kv{--accent:var(--sec);--chip:color-mix(in srgb,var(--sec) 18%,transparent);--chipt:var(--sec)}
+#kv .panel{border-top:4px solid var(--sec)}
+#kv .card{border-left:4px solid var(--sec)}
+#kv button{color:var(--sec)}
+.krow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.krow .kinfo{min-width:0;flex:1}
+.krow select{width:auto;min-width:92px;flex:0 0 auto}
+.kdel{border:0;background:transparent;font-size:1.2rem;line-height:1;padding:4px 8px;cursor:pointer;color:#ef4444!important}
+#kbar{position:sticky;bottom:8px;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border:1px solid var(--sec);border-radius:14px;padding:8px 6px;margin-top:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);text-align:center}
+#kbar .kl{display:block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#kbar .kv{display:block;font-size:1.15rem;font-weight:800;color:var(--sec)}
+.ktr{display:grid;grid-template-columns:54px 1fr 1fr;gap:6px;align-items:center;margin-bottom:6px}
+.ktr input{padding:8px 10px}
+.kdone{grid-column:2 / 4;font-size:.9rem}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Student Corner</h1>
-  <p class="sub">Students (1st Year B.Tech 2026), faculty directory, PYQs and notes</p>
-  <button id="inst" style="display:none;margin:0 auto 12px;font-weight:700;padding:9px 18px;background:var(--accent,#2f5bea);color:#fff;border:0;border-radius:10px">Install app</button>
-  <input type="search" id="gs" placeholder="Search PYQs &amp; notes (e.g. stack, physics mid sem)…" autocomplete="off" style="margin:6px 0 10px">
-  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button></div>
+  <p class="sub">Students (1st Year B.Tech 2026), faculty directory, PYQs, notes, campus map and SPI/CPI calculator</p>
+  <input type="search" id="gs" placeholder="Search PYQs, notes, places…" autocomplete="off" style="margin:6px 0 10px">
+  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button><button class="tab" id="t6">SPI/CPI</button></div>
 
   <div id="gv" style="display:none"></div>
   <div id="sv">
@@ -163,13 +162,49 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
     <div id="cc2"></div>
   </div>
   <div id="mv" style="display:none">
+    <a class="card" id="appcard" href="https://play.google.com/store/apps/details?id=com.classlocator.nitrr" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="top"><span class="nm">Class Locator App</span><span class="roll">Android</span></div><div class="meta">Find the path from your nearest room to any classroom, or browse rooms floor by floor. Great for first years and exam days.</div><div class="chips"><span class="chip cat">Get on Google Play</span></div></a>
     <div class="panel">
       <b>Campus Map</b>
-      <div class="meta">Pick a floor, then use + / − or pinch to zoom and drag to move around</div>
-      <div class="fl"><button id="mf0">Ground</button><button id="mf1">First</button><button id="mf2">Second</button><button id="mf3">Backside</button></div>
-      <div class="zb"><button id="mzo">−</button><button id="mzr">Reset</button><button id="mzi">+</button></div>
+      <div class="meta">NIT Raipur, G.E. Road, Raipur, Chhattisgarh 492010</div>
+      <div style="border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:10px"><iframe title="NIT Raipur campus map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=National+Institute+of+Technology+Raipur&amp;output=embed" style="width:100%;height:320px;border:0;display:block"></iframe></div>
+      <div class="chips" style="margin-top:10px"><a class="chip cat" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=National+Institute+of+Technology+Raipur" style="text-decoration:none">Open in Google Maps</a><a class="chip cat" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=National+Institute+of+Technology+Raipur" style="text-decoration:none">Directions</a></div>
     </div>
-    <div id="mvbox"><img id="mvimg" alt="Floor map" src="map-ground.png"></div>
+    <div class="panel" id="rpanel" style="display:none">
+      <b>Find a classroom</b>
+      <div class="meta">Type a room or hall name (for example S12 or LH-1)</div>
+      <input type="text" id="rq" placeholder="Room / hall name…" autocomplete="off" style="margin-top:10px">
+      <div id="rlist" style="margin-top:8px"></div>
+    </div>
+    <div class="panel">
+      <b>Find a place</b>
+      <div class="meta">Tap a place to find it on Google Maps</div>
+      <input type="text" id="mq" placeholder="Library, hostel, canteen…" autocomplete="off" style="margin-top:10px">
+      <div class="bar"><span id="mcount"></span></div>
+    </div>
+    <div id="mlist"></div>
+  </div>
+  <div id="kv" style="display:none">
+    <div class="panel">
+      <b>SPI &amp; CPI Calculator</b>
+      <div class="meta">NIT Raipur grades: O = 10 · A = 9 · B = 8 · C = 7 · D = 6 · E = 5 · F = 0 (fail)</div>
+      <div class="grid"><div style="grid-column:1/-1"><label>Branch</label><select id="kb"></select></div><div style="grid-column:1/-1"><label>Semester</label><select id="kse"></select></div></div>
+      <div class="meta" id="knote" style="margin-top:8px"></div>
+    </div>
+    <div id="klist"></div>
+    <div class="panel">
+      <b>Add a subject</b>
+      <div class="meta">Use this for semesters 5 to 8, backlog papers or extra courses</div>
+      <input type="text" id="kn" placeholder="Subject name" autocomplete="off" style="margin-top:10px">
+      <div class="grid"><div><label>Credits</label><input type="number" id="kc" value="3" min="0" max="10" step="0.5"></div><div><label>Grade</label><select id="kg"><option value="">Select</option><option>O</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div></div>
+      <div class="bar"><span></span><button id="kadd">Add subject</button></div>
+    </div>
+    <div class="panel">
+      <b>CPI (all semesters)</b>
+      <div class="meta">Semesters you graded above are counted automatically. For other semesters, type your SPI and credits.</div>
+      <div id="ktab" style="margin-top:10px"></div>
+      <div class="bar"><span></span><button id="kclear">Clear all</button></div>
+    </div>
+    <div id="kbar"><div><span class="kl">SPI</span><span class="kv" id="kspi">–</span></div><div><span class="kl">CPI</span><span class="kv" id="kcpi">–</span></div><div><span class="kl">Credits</span><span class="kv" id="kcr">0</span></div><div><span class="kl">Backlogs</span><span class="kv" id="kback">0</span></div></div>
   </div>
   <p class="credit">Student lists are taken from the NIT Raipur website or student groups. Faculty details are taken from the NIT Raipur website. Question papers (PYQs) are taken from the NIT Raipur website or student groups. Notes are shared by students. Pay levels are from the NIT Raipur regular faculty list for FY 2025-26. Salary figures are approximate monthly ranges.</p>
   <footer class="credit" style="margin-top:4px">MADE BY <a href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener"><b>ARYAN TRIPATHI</b></a></footer>
@@ -262,11 +297,11 @@ function tab(n){
   cur=n;ss("sc_tab",n);
   if($("gs").value){$("gs").value=""}
   $("gv").style.display="none";
-  $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";$("mv").style.display=n==5?"":"none";
-  [1,2,3,4,5].forEach(function(i){$("t"+i).className="tab"+(n==i?" on":"")});
+  $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";$("mv").style.display=n==5?"":"none";$("kv").style.display=n==6?"":"none";
+  [1,2,3,4,5,6].forEach(function(i){$("t"+i).className="tab"+(n==i?" on":"")});
   if(n==2)frender();
 }
-[1,2,3,4,5].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
+[1,2,3,4,5,6].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
 var NOTES=[["Data Structures","Unit 1 · Arrays, Sparse Matrix, Recursion, Searching & Sorting","notes-data-structures-unit-1.pdf",9,"2026-12-11"],["Data Structures","Unit 3 · Stack, Infix to Postfix, Queue & Priority Queue","notes-data-structures-unit-3.pdf",12,"2026-12-11"],["Data Structures","Unit 4 · Trees, Graphs & Hashing","notes-data-structures-unit-4.pdf",11,"2026-12-11"],["Physics-II","Unit 1 · Crystalline Solids","notes-physics-ii-unit-1.pdf",20,"2026-12-11"],["Physics-II","Unit 2 · Transistors, Oscillator & FETs","notes-physics-ii-unit-2.pdf",9,"2026-12-11"],["Physics-II","Unit 3 · Vector Calculus & Maxwell's Equations","notes-physics-ii-unit-3.pdf",10,"2026-12-11"],["Physics-II","Unit 4 · Laser & Optical Fiber","notes-physics-ii-unit-4.pdf",10,"2026-12-11"],["Mathematics-II","Unit 1 · Vector Space & Transformations","notes-mathematics-ii-unit-1.pdf",28,"2026-12-11"],["Mathematics-II","Unit 2 · Differential Equations","notes-mathematics-ii-unit-2.pdf",12,"2026-12-11"],["Mathematics-II","Unit 2 · Assignment (20 problems)","notes-mathematics-ii-unit-2-assignment.pdf",1,"2026-12-11"],["Mathematics-II","Unit 3 · Beta & Gamma Functions, Integration","notes-mathematics-ii-unit-3.pdf",15,"2026-12-11"],["Mathematics-II","Unit 4 · Divergence, Curl & Theorems","notes-mathematics-ii-unit-4.pdf",22,"2026-12-11"],["Environment & Ecology","Unit 1 · Environment, Ecosystem & EIA","notes-environment-ecology-unit-1.pdf",9,"2026-12-11"],["Environment & Ecology","Unit 2 · Material Cycles & Energy Resources","notes-environment-ecology-unit-2.pdf",7,"2026-12-11"],["Computer Programming","Mid Sem · OOP, Classes & Functions","notes-computer-programming-mid-sem.pdf",23,"2026-12-11"],["Computer Programming","End Sem · Inheritance, Virtual Functions, Exceptions, Templates & Files","notes-computer-programming-end-sem.pdf",11,"2026-12-11"],["Engineering Mechanics","Lab Manual (scanned)","notes-engineering-mechanics-lab.pdf",13,"2026-12-11"]];
 function nrender(){
   var j=$("ns").value;
@@ -305,7 +340,7 @@ pfill("ps",2,"semesters");pfill("pj",0,"subjects");pfill("py",4,"years",true);
 $("preset").onclick=function(){["ps","pj","py"].forEach(function(i){$(i).value=""});$("pe0").onclick()};
 
 /* ---- v4: search, memory, contribute ---- */
-var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSeEMSjvAX89sccgQNVG1Uo6VM8LC7Kmex-vQBmyGrwPm_MkSg/viewform"; /* paste your Google Form link between the quotes to show the "Share" card */
+var FORM_URL=""; /* paste your Google Form link between the quotes to show the "Share" card */
 function nb(d){if(!d)return"";var t=Date.parse(d);if(isNaN(t))return"";var days=(Date.now()-t)/864e5;return days<=30?'<span class="chip" style="background:#ef4444;color:#fff;font-weight:700">NEW</span>':""}
 function contrib(){return FORM_URL?'<a class="card" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="nm">Share your papers &amp; notes</div><div class="meta">Help juniors \u2014 send question papers or notes (takes 1 minute)</div><div class="chips"><span class="chip cat">Open form</span></div></a>':""}
 $("cc1").innerHTML=contrib();$("cc2").innerHTML=contrib();
@@ -318,12 +353,14 @@ function gsearch(){
   function ok(h){h=h.toLowerCase();return tk.every(function(t){return h.indexOf(t)>-1})}
   var ps=PYQ.filter(function(r){return ok([r[0],r[1],r[2],r[3],r[4],r[6],"pyq question paper"].join(" "))});
   var ns=NOTES.filter(function(r){return ok([r[0],r[1],"notes"].join(" "))});
-  ["sv","fv","cv","nv","mv"].forEach(function(i){$(i).style.display="none"});
-  [1,2,3,4,5].forEach(function(i){$("t"+i).className="tab"});
-  var h='<div class="meta" style="margin:4px 2px 8px">'+(ps.length+ns.length)+' result'+(ps.length+ns.length==1?"":"s")+'</div>';
+  var pl=PLACES.filter(function(r){return ok([r[0],r[1],r[2],"map campus place"].join(" "))});
+  ["sv","fv","cv","nv","mv","kv"].forEach(function(i){$(i).style.display="none"});
+  [1,2,3,4,5,6].forEach(function(i){$("t"+i).className="tab"});
+  var h='<div class="meta" style="margin:4px 2px 8px">'+(ps.length+ns.length+pl.length)+' result'+(ps.length+ns.length+pl.length==1?"":"s")+'</div>';
   if(ps.length)h+='<div class="meta" style="margin:10px 2px 6px;font-weight:650">PYQs</div>'+ps.slice(0,30).map(gpcard).join("");
   if(ns.length)h+='<div class="meta" style="margin:14px 2px 6px;font-weight:650">Notes</div>'+ns.slice(0,30).map(gncard).join("");
-  if(!ps.length&&!ns.length)h+='<div class="empty">Nothing found. Try a subject name like "physics" or "data structures".</div>'+contrib();
+  if(pl.length)h+='<div class="meta" style="margin:14px 2px 6px;font-weight:650">Campus places</div>'+pl.map(function(r){return '<a class="card" href="'+esc(r[3]||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(r[0]+" NIT Raipur")))+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="top"><span class="nm">'+esc(r[0])+'</span><span class="roll">'+esc(r[1])+'</span></div><div class="meta">'+esc(r[2])+'</div><div class="chips"><span class="chip cat">'+(r[3]?"Open on Google Play":"Open in Maps")+'</span></div></a>'}).join("");
+  if(!ps.length&&!ns.length&&!pl.length)h+='<div class="empty">Nothing found. Try a subject name like "physics" or "data structures".</div>'+contrib();
   $("gv").innerHTML=h;$("gv").style.display="";
 }
 $("gs").oninput=gsearch;
@@ -331,31 +368,130 @@ function mem(id,key){var el=$(id);var v=ls(key);if(v){for(var i=0;i<el.options.l
 mem("ps","sc_ps");mem("pj","sc_pj");mem("ns","sc_ns");mem("fb","sc_fb");
 [["preset",["sc_ps","sc_pj"]],["nreset",["sc_ns"]],["reset",["sc_fb"]]].forEach(function(a){$(a[0]).addEventListener("click",function(){a[1].forEach(function(k){ss(k,"")})})});
 nrender();
-prender();
-render();
-var st=parseInt(ls("sc_tab"),10);if(st>=1&&st<=5)tab(st);
-})();
 
 /* ---- v5: campus map ---- */
-(function(){
-var $=function(i){return document.getElementById(i)};
-function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var MF=["map-ground.png","map-first.png","map-second.png","map-backside.png"],mz=1,img=$("mvimg");
-function mset(z){mz=Math.max(1,Math.min(4,z));img.style.width=(mz*100)+"%"}
-function mfl(n){img.src=MF[n];[0,1,2,3].forEach(function(i){$("mf"+i).className=i==n?"on":""});ss("sc_floor",n);mset(1);$("mvbox").scrollLeft=0;$("mvbox").scrollTop=0}
-[0,1,2,3].forEach(function(i){$("mf"+i).onclick=function(){mfl(i)}});
-$("mzi").onclick=function(){mset(mz+0.5)};$("mzo").onclick=function(){mset(mz-0.5)};$("mzr").onclick=function(){mset(1)};
-var f=parseInt(ls("sc_floor"),10);mfl(f>=0&&f<=3?f:0);
-})();
+var PLACES=[["Class Locator app","App","Find the path to any classroom (Android)","https://play.google.com/store/apps/details?id=com.classlocator.nitrr"],["Central Library","Library","Main library of the institute"],["Central Computing Centre","Computing","Central Computer Centre (CCC)"],["Lecture Halls","Academics","Main lecture hall complex (lecture halls and drawing halls)"],["Student Activity Centre","Student life","Clubs and student activities"],["Canteen","Food","Campus canteen and juice corner"],["Co-operative Store","Shop","Campus co-operative store"],["Dispensary","Medical","Located next to the NCC office"],["NCC Office","Student life","NCC unit of the institute"],["Guest House","Stay","Institute guest house"],["Sports Ground","Sports","Grounds for cricket, football, volleyball and more"],["Gymnasium","Sports","Campus gym"],["Boys' Hostels","Hostel","Boys' hostel blocks"],["Girls' Hostels","Hostel","Girls' hostel blocks"],["Main Gate","Entry","G.E. Road entrance"]];
+var ROOMS=[]; /* [room,building,floor,note] -- add real room data here to switch on the classroom finder */
+function mrender(){
+  var q=$("mq").value.trim().toLowerCase();
+  var rs=PLACES.filter(function(r){return!q||(r[0]+" "+r[1]+" "+r[2]).toLowerCase().indexOf(q)>-1});
+  $("mcount").textContent=rs.length+" of "+PLACES.length+" places";
+  $("mlist").innerHTML=rs.map(function(r){
+    var u=r[3]||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(r[0]+" NIT Raipur");
+    return '<a class="card" href="'+esc(u)+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="top"><span class="nm">'+esc(r[0])+'</span><span class="roll">'+esc(r[1])+'</span></div><div class="meta">'+esc(r[2])+'</div><div class="chips"><span class="chip cat">'+(r[3]?"Open on Google Play":"Open in Maps")+'</span></div></a>'
+  }).join("")||'<div class="empty">No place found.</div>';
+}
+$("mq").oninput=mrender;mrender();
+if(ROOMS.length){
+  $("rpanel").style.display="";
+  var rr=function(){var q=$("rq").value.trim().toLowerCase();$("rlist").innerHTML=ROOMS.filter(function(r){return!q||r.join(" ").toLowerCase().indexOf(q)>-1}).slice(0,40).map(function(r){return '<div class="card"><div class="nm">'+esc(r[0])+'</div><div class="meta">'+esc(r[1])+(r[2]?' \u00b7 '+esc(r[2]):'')+(r[3]?' \u00b7 '+esc(r[3]):'')+'</div></div>'}).join("")||'<div class="empty">No room found.</div>'};
+  $("rq").oninput=rr;rr();
+}
 
-/* ---- v6: installable app ---- */
+/* ---- v6: SPI / CPI calculator ---- */
+var GP={O:10,A:9,B:8,C:7,D:6,E:5,F:0};
+var K_BR=[["Biomedical Engineering",null,["Basic Biomedical Engineering","Data Structures"]],["Biotechnology",null,["Basic Bio-Sciences","Data Structures"]],["Chemical Engineering",null,["Engineering Mechanics","Data Structures"]],["Civil Engineering",null,["Engineering Mechanics","Engineering Graphics"]],["Mining Engineering",null,["Engineering Mechanics","Basic Electrical Engineering"]],["Computer Science & Engineering","Engineering Graphics",null],["Electrical Engineering","Basic Electrical Engineering",null],["Electronics & Communication","Basic Electrical Engineering",null],["Information Technology","Engineering Graphics",null],["Mechanical Engineering","Basic Electrical Engineering",null],["Metallurgical & Materials","Engineering Graphics",null]];
+var K_SEM={"1":{"3":[["Mathematics III",4],["Biochemistry",4],["Cell & Molecular Biology",4],["Object Oriented Programming",4],["Biophysics",4],["Stoichiometric Calculations",5],["Biochem Lab",2],["Cell & Molecular Biology Lab",2],["Programming Language Lab",2],["Value Education",1],["Discipline",1]],"4":[["Microbiology",4],["Plant Biotechnology",4],["Food Biotechnology",4],["Recombinant DNA Technology",4],["Numerical Analysis",4],["Thermodynamics & Reaction Engineering",5],["Plant Biotechnology Lab",2],["Microbiology Lab",2],["Recombinant DNA Technology Lab",2],["Personality Development",1],["Discipline",1]]},"2":{"3":[["Mathematics-III",5],["Strength of Materials",4],["Computer Programming in C++",4],["Inorganic Process Technology",4],["Industrial Process Calculation",4],["Material Technology",4],["Inorganic Process Lab",2],["Computer Lab",2]],"4":[["Mechanical Operations",4],["Chemical Engineering Thermodynamics",4],["Process Economics & Management",4],["Fuel Technology",4],["Instrumentation & Measurement",4],["Applied Physical & Organic Chemistry",4],["Mechanical Operations Laboratory",2],["Fuel Technology Lab",2],["Physical and Organic Chemistry Lab",2]]},"3":{"3":[["Fluid Mechanics-I",4],["Mechanics of Solids",4],["Surveying",4],["Civil Engineering Construction and Materials",4],["Concrete Technology",4],["Mathematics III",4],["Material Testing Lab & Concrete Lab",1],["Surveying Lab",1]],"4":[["Structural Analysis I",4],["Fluid Mechanics II",4],["Geotechnical Engineering-I",4],["Civil Engineering Drawing",4],["Water Resource Engineering",4],["Mathematics IV",4],["Geotechnical Engineering Lab",1],["Fluid Mechanics Lab",1]]},"4":{"3":[["Geology-I",4],["Underground Mining Machinery-I",4],["Basics of Mining Engineering",4],["Engineering Materials",4],["Mining Environment-I",4],["Mathematics III",4],["Geology-I Lab",1],["Underground Mining Machinery-I Lab",1]],"4":[["Mining Environment-II",4],["Basic Mine Surveying",4],["Geology-II",4],["Underground Coal Mining",4],["Surface Mining",4],["Mathematics IV (Numerical Methods)",4],["Basic Mine Surveying Lab",1],["Mining Environment-II Lab",1]]},"5":{"3":[["Computational Mathematics",4],["Digital Logic & Design",4],["Principles of Management",4],["Problem Solving & Logic Building Using C",4],["Mathematics III",4],["Computer Fundamentals",5],["Digital Logic & Design Lab",2],["Problem Solving & Logic Building Using C Lab",2],["Programming Lab",2],["Value Education",1],["Discipline",1]],"4":[["Microprocessor & Interface",4],["Data Structure",4],["Object Oriented Concepts & Programming & C++",4],["Discrete Mathematics Structure",4],["Computer System Architecture",4],["Principles of Communication System",5],["Microprocessor & Interface Lab",2],["Data Structure Lab",2],["Object Oriented Concepts & Programming & C++ Lab",2],["Personality Development",1],["Discipline",1]]},"6":{"3":[["Solid State Devices",4],["Numerical Method and Computer Programming",4],["Electrical Circuits",4],["Mathematics III",4],["Generation of Electrical Energy",4],["Electrical Machines-I",5],["Solid State Devices Lab",2],["Numerical Analysis and Computer Programming Lab",2],["Electrical Machine-I Lab",2],["Value Education",1],["Discipline",1]],"4":[["Electrical Power System",4],["Electrical Engineering Materials & Semiconductor Device",4],["Electromagnetic Fields",4],["Digital Electronics and Logic Design",4],["Electrical Measurements and Instrumentation",4],["Electrical Network Analysis and Synthesis",5],["Electrical Network Analysis and Synthesis Lab",2],["Electrical Measurement & Instrumentation Lab",2],["Digital Electronics and Logic Design Lab",2],["Personality Development",1],["Discipline",1]]},"7":{"3":[["Mathematics-III",4],["Signals and Systems",4],["Digital Logic Design",4],["Electronic Measurements and Instrumentation",4],["Network Analysis and Synthesis",4],["Devices and Circuits-I",5],["Data Structures Lab",2],["Devices and Circuits-I Lab",2],["Digital Logic Design Lab",2],["Value Education",1],["Discipline",1]],"4":[["Probability and Stochastic Process",4],["Analog Communication",4],["Computer Organization and Architecture",4],["Electromagnetic Waves and Antennas",4],["Devices and Circuits-II",4],["Microprocessors (8085/86)",5],["Communication System-I Lab",2],["Devices and Circuits-II Lab",2],["Microprocessors (8085/86) Lab",2],["Personality Development",1],["Discipline",1]]},"8":{"3":[["Computational Mathematics",4],["Basic Electronics",4],["Data Structures",5],["Maths-III",4],["Object Oriented Programming Methodologies",4],["Digital Electronics and Logic Design",4],["Data Structure Lab",2],["Basic Electronics Lab",2],["Computer Programming Lab (C++)",2],["Value Education",1],["Discipline",1]],"4":[["Statistical Method & Probability",4],["Discrete Structures",4],["Computer Organization",4],["Principles of Communication System",4],["Theory of Computation",5],["Operating Systems",4],["Operating Systems Lab (Unix)",2],["Computer Programming (Theory of Computation) Lab",2],["Communication Lab",2],["Personality Development",1],["Discipline",1]]},"9":{"3":[["Mathematics-II",4],["Numerical Techniques",4],["Material Science",4],["Mechanics of Solids-I",4],["Applied Thermodynamics",4],["Machine Drawing",5],["Numerical Techniques Lab",2],["Material Testing Lab",2],["Thermodynamics Lab",2],["Value Education",1],["Discipline",1]],"4":[["Internal Combustion Engine",4],["Fluid Mechanics",4],["Mechanics of Solids-II",4],["Measurement & Control",4],["Manufacturing Science-I",4],["Kinematics of Machines",5],["I. C. Engine Lab",2],["Fluid Mechanics Lab",2],["Manufacturing Practice / Measurement Lab",2],["Personality Development",1],["Discipline",1]]},"10":{"3":[["Numerical Analysis and Computer Programming",4],["Fundamentals of Electrical Technology and Electronics",4],["Introduction to Materials Science",4],["Metallurgical Thermodynamics",5],["Fuel, Furnaces and Refractory",4],["Minerals and Ores Beneficiation",4],["Numerical Analysis and Computer Programming Lab",2],["Minerals and Ores Beneficiation Lab",2],["Fuel, Furnaces and Refractory Lab",2],["Value Education",1],["Discipline",1]],"4":[["Testing of Materials",4],["Physical Metallurgy",4],["Ferrous Extractive Metallurgy I (Iron Making)",4],["Engineering of Non-metallic Materials",4],["Principles of Non Ferrous Extractive Metallurgy",4],["Transport Phenomena in Metallurgical Processes",5],["Physical Metallurgy Lab",2],["Testing of Materials Lab",2],["Transport Phenomena in Metallurgical Processes Lab",2],["Personality Development",1],["Discipline",1]]}};
+var K_WARN={"6":"Credits for Electrical Engineering were not printed in the syllabus file, so the standard scheme (4 / 5 / 2 / 1 credits) is assumed. Please check with your department."};
+var KS={b:0,sem:1,g:{},c:{},m:{}};
+(function(){try{var x=JSON.parse(ls("sc_k")||"null");if(x&&typeof x==="object"){KS.b=x.b|0;KS.sem=x.sem|0||1;KS.g=x.g||{};KS.c=x.c||{};KS.m=x.m||{}}}catch(e){}})();
+if(KS.b<0||KS.b>=K_BR.length)KS.b=0;if(KS.sem<1||KS.sem>8)KS.sem=1;
+function ksave(){ss("sc_k",JSON.stringify(KS))}
+function kbec(n){var b=K_BR[KS.b];var nm=n==1?b[1]:(b[2]?b[2][n-2]:null);return nm?nm+" (Basic Engg. Course "+["","I","II","III"][n]+")":"Basic Engineering Course "+["","I","II","III"][n]+" (your branch course)"}
+function kbase(sem){
+  if(sem==1){var a=kbec(1);return[["Mathematics I",4],["Physics I",3],["Chemistry",3],["Communication Skills",3],[a,3],["Value Education",1],["Chemistry Lab",1],["Communication Skills Lab",1],["Workshop",2],["Physics Lab",1],[a+" Lab",1],["Yoga & Health",1]]}
+  if(sem==2){var b=kbec(2),c=kbec(3);return[["Mathematics II",4],["Physics II",3],["Environment and Ecology",3],[b,3],["Computer Programming",3],[c,3],["Computer Programming Lab",1],["Physics Lab",1],[b+" Lab",1],["Environment and Ecology Lab",1],[c+" Lab",1],["NCC / NSS",0]]}
+  var d=K_SEM[KS.b]&&K_SEM[KS.b][sem];if(d)return d.map(function(r){return[r[0],r[1]]});
+  return[];
+}
+function krows(sem){
+  var out=[],base=kbase(sem),g=KS.g[sem]||{};
+  base.forEach(function(r,i){out.push({n:r[0],c:r[1],g:g[i]||"",id:"b"+i,custom:false})});
+  (KS.c[sem]||[]).forEach(function(r,i){out.push({n:r[0],c:+r[1],g:r[2]||"",id:"c"+i,custom:true})});
+  return out;
+}
+function ksem(sem){
+  var pts=0,cr=0,back=0,tot=0,gr=0;
+  krows(sem).forEach(function(r){if(r.c>0)tot++;if(r.g&&r.c>0){pts+=r.c*GP[r.g];cr+=r.c;gr++;if(r.g==="F")back++}});
+  return{pts:pts,cr:cr,back:back,spi:cr?pts/cr:null,graded:gr,total:tot};
+}
+function f2(x){return x==null?"–":(Math.round(x*100)/100).toFixed(2)}
+function kcpi(){
+  var pts=0,cr=0,rows=[];
+  for(var s=1;s<=8;s++){
+    var r=ksem(s);
+    if(r.cr>0){pts+=r.pts;cr+=r.cr;rows.push([s,r.spi,r.cr,true])}
+    else{var m=KS.m[s];var sp=m?parseFloat(m[0]):NaN,c=m?parseFloat(m[1]):NaN;if(sp>=0&&sp<=10&&c>0){pts+=sp*c;cr+=c;rows.push([s,sp,c,false])}else rows.push([s,null,null,false])}
+  }
+  return{cpi:cr?pts/cr:null,cr:cr,rows:rows};
+}
+function kupdate(){
+  var r=ksem(KS.sem),c=kcpi();
+  $("kspi").textContent=f2(r.spi);$("kcpi").textContent=f2(c.cpi);$("kcr").textContent=r.cr;$("kback").textContent=r.back;
+}
+function krender(){
+  var sem=KS.sem,rows=krows(sem);
+  var h="";
+  if(!rows.length)h='<div class="empty">Subjects for this semester are not added yet. Use "Add a subject" below to enter your subjects and credits.</div>';
+  rows.forEach(function(r){
+    var sel=r.c>0?'<select class="gsel" data-id="'+r.id+'"><option value="">Grade</option>'+["O","A","B","C","D","E","F"].map(function(x){return'<option'+(r.g===x?" selected":"")+'>'+x+'</option>'}).join("")+'</select>':'<span class="chip">No credit</span>';
+    h+='<div class="card krow"><div class="kinfo"><div class="nm" style="font-size:.95rem">'+esc(r.n)+'</div><div class="meta">'+r.c+(r.c==1?" credit":" credits")+'</div></div>'+sel+(r.custom?'<button class="kdel" data-id="'+r.id+'" aria-label="Remove">\u00d7</button>':'')+'</div>';
+  });
+  $("klist").innerHTML=h;
+  var has=!!(K_SEM[KS.b]&&K_SEM[KS.b][sem]);
+  $("knote").textContent=sem<=2?"Credits follow the first-year scheme. Basic Engineering course names are from the 2026 timetable \u2014 credits are the same for every branch (3 + 1 lab).":(has?"Subjects and credits are from the NIT Raipur scheme for your branch."+(K_WARN[KS.b]?" "+K_WARN[KS.b]:""):(sem<=4?"Subjects for this branch are not added yet. Add yours below.":"Add your subjects and credits for this semester."));
+  var c=kcpi(),t="";
+  c.rows.forEach(function(r){
+    var s=r[0];
+    if(r[3])t+='<div class="ktr"><b>Sem '+s+'</b><div class="kdone">SPI '+f2(r[1])+' \u00b7 '+r[2]+' credits <span class="meta">(from your grades)</span></div></div>';
+    else{var m=KS.m[s]||["",""];t+='<div class="ktr"><b>Sem '+s+'</b><input type="number" inputmode="decimal" placeholder="SPI" min="0" max="10" step="0.01" data-s="'+s+'" data-k="0" value="'+esc(m[0])+'"><input type="number" inputmode="decimal" placeholder="Credits" min="0" step="0.5" data-s="'+s+'" data-k="1" value="'+esc(m[1])+'"></div>'}
+  });
+  $("ktab").innerHTML=t;
+  kupdate();
+}
 (function(){
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
-var dp=null,b=document.getElementById("inst");
-window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(b)b.style.display="block"});
-if(b)b.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display="none"})};
-window.addEventListener("appinstalled",function(){if(b)b.style.display="none"});
+  $("kb").innerHTML=K_BR.map(function(b,i){return'<option value="'+i+'">'+esc(b[0])+'</option>'}).join("");
+  $("kse").innerHTML=[1,2,3,4,5,6,7,8].map(function(i){return'<option value="'+i+'">Semester '+i+'</option>'}).join("");
+  $("kb").value=KS.b;$("kse").value=KS.sem;
+  $("kb").onchange=function(){KS.b=+this.value;ksave();krender()};
+  $("kse").onchange=function(){KS.sem=+this.value;ksave();krender()};
+  $("klist").addEventListener("change",function(e){
+    var el=e.target;if(!el.classList.contains("gsel"))return;
+    var id=el.getAttribute("data-id"),i=+id.slice(1),sem=KS.sem;
+    if(id[0]==="b"){KS.g[sem]=KS.g[sem]||{};KS.g[sem][i]=el.value}
+    else if(KS.c[sem]&&KS.c[sem][i])KS.c[sem][i][2]=el.value;
+    ksave();kupdate();krenderCpi();
+  });
+  $("klist").addEventListener("click",function(e){
+    var el=e.target;if(!el.classList.contains("kdel"))return;
+    var i=+el.getAttribute("data-id").slice(1);(KS.c[KS.sem]||[]).splice(i,1);ksave();krender();
+  });
+  $("ktab").addEventListener("input",function(e){
+    var el=e.target;if(!el.getAttribute("data-s"))return;
+    var s=el.getAttribute("data-s"),k=+el.getAttribute("data-k");KS.m[s]=KS.m[s]||["",""];KS.m[s][k]=el.value;ksave();kupdate();
+  });
+  $("kadd").onclick=function(){
+    var n=$("kn").value.trim(),c=parseFloat($("kc").value);
+    if(!n){$("kn").focus();return}
+    if(!(c>=0)){$("kc").focus();return}
+    (KS.c[KS.sem]=KS.c[KS.sem]||[]).push([n,c,$("kg").value]);
+    $("kn").value="";$("kg").value="";ksave();krender();
+  };
+  $("kclear").onclick=function(){if(confirm("Clear all saved grades and SPI/CPI entries?")){KS.g={};KS.c={};KS.m={};ksave();krender()}};
+  krender();
+})();
+function krenderCpi(){
+  var c=kcpi(),t="";
+  c.rows.forEach(function(r){
+    var s=r[0];
+    if(r[3])t+='<div class="ktr"><b>Sem '+s+'</b><div class="kdone">SPI '+f2(r[1])+' \u00b7 '+r[2]+' credits <span class="meta">(from your grades)</span></div></div>';
+    else{var m=KS.m[s]||["",""];t+='<div class="ktr"><b>Sem '+s+'</b><input type="number" inputmode="decimal" placeholder="SPI" min="0" max="10" step="0.01" data-s="'+s+'" data-k="0" value="'+esc(m[0])+'"><input type="number" inputmode="decimal" placeholder="Credits" min="0" step="0.5" data-s="'+s+'" data-k="1" value="'+esc(m[1])+'"></div>'}
+  });
+  $("ktab").innerHTML=t;
+}
+prender();
+render();
+var st=parseInt(ls("sc_tab"),10);if(st>=1&&st<=6)tab(st);
 })();
 </script>
 </body>
