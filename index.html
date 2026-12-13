@@ -103,6 +103,44 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 .ktr{display:grid;grid-template-columns:54px 1fr 1fr;gap:6px;align-items:center;margin-bottom:6px}
 .ktr input{padding:8px 10px}
 .kdone{grid-column:2 / 4;font-size:.9rem}
+
+/* ---- v7: Updates tab ---- */
+.wrap>.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#t7{--c:#ef4444}#uv{--sec:#ef4444}
+#uv{--accent:var(--sec);--chip:color-mix(in srgb,var(--sec) 18%,transparent);--chipt:var(--sec)}
+#uv .panel{border-top:4px solid var(--sec)}
+#uv .card{border-left:4px solid var(--sec)}
+#uv button{color:var(--sec)}
+#uv details{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--bg)}
+#uv summary{cursor:pointer;font-weight:650}
+#uv details p{margin:8px 0 0;color:var(--muted);font-size:.88rem}
+#uv a.card{display:block;text-decoration:none;color:inherit}
+
+/* ---- v8: Attendance tab ---- */
+#t8{--c:#0ea5e9;font-size:clamp(.55rem,2.7vw,.72rem)}#av{--sec:#0ea5e9}
+#av{--accent:var(--sec);--chip:color-mix(in srgb,var(--sec) 18%,transparent);--chipt:var(--sec)}
+#av .panel{border-top:4px solid var(--sec)}
+#av .card{border-left:4px solid var(--sec)}
+#av button{color:var(--sec)}
+#av .tabs .tab.on{color:#fff}
+.abar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.abar i{display:block;height:100%;border-radius:99px}
+.aact{display:grid;grid-template-columns:1fr 1fr auto auto;gap:6px;margin-top:10px}
+.aact button{padding:9px 6px;font-weight:700}
+#av button.ap{background:#16a34a;color:#fff;border:0}
+#av button.aa{background:#ef4444;color:#fff;border:0}
+.apct{font-weight:800;font-size:1.1rem}
+.dact{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.dact button{padding:9px 4px;font-weight:700}
+#av .dact button.on.p{background:#16a34a;color:#fff;border-color:#16a34a}
+#av .dact button.on.a{background:#ef4444;color:#fff;border-color:#ef4444}
+#av .dact button.on.c{background:#64748b;color:#fff;border-color:#64748b}
+.dnav{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;margin-top:8px}
+.dnav input{text-align:center}
+#av details.tt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+#av details.tt summary{cursor:pointer;font-weight:700}
+.ttd{margin-top:10px}.ttd b.dn{font-size:.85rem}
+.ttx{cursor:pointer;font-weight:800;margin-left:4px}
 </style>
 </head>
 <body>
@@ -110,7 +148,7 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
   <h1>Student Corner</h1>
   <p class="sub">Students (1st Year B.Tech 2026), faculty directory, PYQs, notes, campus map and SPI/CPI calculator</p>
   <input type="search" id="gs" placeholder="Search PYQs, notes, places…" autocomplete="off" style="margin:6px 0 10px">
-  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button><button class="tab" id="t6">SPI/CPI</button></div>
+  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button><button class="tab" id="t6">SPI/CPI</button><button class="tab" id="t7">Updates</button><button class="tab" id="t8">Attendance</button></div>
 
   <div id="gv" style="display:none"></div>
   <div id="sv">
@@ -206,6 +244,43 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
     </div>
     <div id="kbar"><div><span class="kl">SPI</span><span class="kv" id="kspi">–</span></div><div><span class="kl">CPI</span><span class="kv" id="kcpi">–</span></div><div><span class="kl">Credits</span><span class="kv" id="kcr">0</span></div><div><span class="kl">Backlogs</span><span class="kv" id="kback">0</span></div></div>
   </div>
+  <div id="av" style="display:none">
+    <div class="panel">
+      <b>Attendance tracker</b>
+      <div class="meta">Pick your branch and year, then tap Present or Absent after each class. Saved on this phone only.</div>
+      <div class="grid"><div style="grid-column:1/-1"><label>Branch</label><select id="ab"></select></div></div>
+      <label style="margin-top:10px">Year</label>
+      <div class="tabs" id="ay"><button class="tab" data-y="1">1st</button><button class="tab" data-y="2">2nd</button><button class="tab" data-y="3">3rd</button><button class="tab" data-y="4">4th</button></div>
+      <label style="margin-top:10px">Semester</label>
+      <div class="tabs" id="as"><button class="tab" data-s="0"></button><button class="tab" data-s="1"></button></div>
+      <div class="grid"><div style="grid-column:1/-1"><label>Required attendance</label><select id="at"><option>60</option><option>65</option><option>70</option><option>75</option><option>80</option><option>85</option><option>90</option></select></div></div>
+    </div>
+    <div class="panel" id="aover"></div>
+    <div class="tabs" id="am" style="margin:0 0 12px"><button class="tab" data-m="0">Day-wise</button><button class="tab" data-m="1">Subject-wise</button></div>
+    <div id="aday">
+      <div class="panel">
+        <b>Day-wise attendance</b>
+        <div class="dnav"><button id="adprev">&lsaquo;</button><input type="date" id="adt"><button id="adnext">&rsaquo;</button></div>
+        <div class="bar"><span id="adname"></span><button id="adtoday">Today</button></div>
+        <details class="tt" id="attd"><summary>My weekly timetable</summary><div class="meta" style="margin-top:6px">Add your classes for each day, in order. Repeat a subject if it has two periods that day.</div><div id="att_tt"></div><div class="bar"><span></span><button id="attclear">Clear timetable</button></div></details>
+      </div>
+      <div id="adlist"></div>
+    </div>
+    <div id="asub">
+    <div id="alist"></div>
+    <div class="panel"><div class="bar"><button id="aadd">+ Add subject</button><button id="aclear">Reset this semester</button></div></div>
+    </div>
+  </div>
+  <div id="uv" style="display:none">
+    <div class="panel"><b>Notices &amp; updates</b><div class="meta">Latest news for students</div><div id="u_notices" style="margin-top:10px"></div></div>
+    <div class="panel"><b>Timetable &amp; calendar</b><div class="meta">Class schedule, exam dates and holidays</div><div id="u_cal" style="margin-top:10px"></div></div>
+    <div class="panel"><b>First-year guide</b><div class="meta">Tap a topic to open it</div><div id="u_guide"></div></div>
+    <div class="panel"><b>Important contacts</b><div class="meta">Tap a number to call</div><div id="u_contacts" style="margin-top:10px"></div></div>
+    <div class="panel"><b>Clubs &amp; events</b><div class="meta">Technical and cultural clubs, upcoming events</div><div id="u_clubs" style="margin-top:10px"></div></div>
+    <div class="panel"><b>Placement &amp; internship help</b><div class="meta">Resume tips, interview experiences, prep notes</div><div id="u_place" style="margin-top:10px"></div></div>
+    <div class="panel"><b>Contribute &amp; feedback</b><div class="meta">Help us keep this site useful</div><div id="u_help" style="margin-top:10px"></div></div>
+    <div class="panel"><b>Add to home screen</b><div class="meta">Open this site like an app</div><div id="u_install"></div></div>
+  </div>
   <p class="credit">Student lists are taken from the NIT Raipur website or student groups. Faculty details are taken from the NIT Raipur website. Question papers (PYQs) are taken from the NIT Raipur website or student groups. Notes are shared by students. Pay levels are from the NIT Raipur regular faculty list for FY 2025-26. Salary figures are approximate monthly ranges.</p>
   <footer class="credit" style="margin-top:4px">MADE BY <a href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener"><b>ARYAN TRIPATHI</b></a></footer>
 </div>
@@ -297,11 +372,11 @@ function tab(n){
   cur=n;ss("sc_tab",n);
   if($("gs").value){$("gs").value=""}
   $("gv").style.display="none";
-  $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";$("mv").style.display=n==5?"":"none";$("kv").style.display=n==6?"":"none";
-  [1,2,3,4,5,6].forEach(function(i){$("t"+i).className="tab"+(n==i?" on":"")});
+  $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";$("mv").style.display=n==5?"":"none";$("kv").style.display=n==6?"":"none";$("uv").style.display=n==7?"":"none";$("av").style.display=n==8?"":"none";
+  [1,2,3,4,5,6,7,8].forEach(function(i){$("t"+i).className="tab"+(n==i?" on":"")});
   if(n==2)frender();
 }
-[1,2,3,4,5,6].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
+[1,2,3,4,5,6,7,8].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
 var NOTES=[["Data Structures","Unit 1 · Arrays, Sparse Matrix, Recursion, Searching & Sorting","notes-data-structures-unit-1.pdf",9,"2026-12-11"],["Data Structures","Unit 3 · Stack, Infix to Postfix, Queue & Priority Queue","notes-data-structures-unit-3.pdf",12,"2026-12-11"],["Data Structures","Unit 4 · Trees, Graphs & Hashing","notes-data-structures-unit-4.pdf",11,"2026-12-11"],["Physics-II","Unit 1 · Crystalline Solids","notes-physics-ii-unit-1.pdf",20,"2026-12-11"],["Physics-II","Unit 2 · Transistors, Oscillator & FETs","notes-physics-ii-unit-2.pdf",9,"2026-12-11"],["Physics-II","Unit 3 · Vector Calculus & Maxwell's Equations","notes-physics-ii-unit-3.pdf",10,"2026-12-11"],["Physics-II","Unit 4 · Laser & Optical Fiber","notes-physics-ii-unit-4.pdf",10,"2026-12-11"],["Mathematics-II","Unit 1 · Vector Space & Transformations","notes-mathematics-ii-unit-1.pdf",28,"2026-12-11"],["Mathematics-II","Unit 2 · Differential Equations","notes-mathematics-ii-unit-2.pdf",12,"2026-12-11"],["Mathematics-II","Unit 2 · Assignment (20 problems)","notes-mathematics-ii-unit-2-assignment.pdf",1,"2026-12-11"],["Mathematics-II","Unit 3 · Beta & Gamma Functions, Integration","notes-mathematics-ii-unit-3.pdf",15,"2026-12-11"],["Mathematics-II","Unit 4 · Divergence, Curl & Theorems","notes-mathematics-ii-unit-4.pdf",22,"2026-12-11"],["Environment & Ecology","Unit 1 · Environment, Ecosystem & EIA","notes-environment-ecology-unit-1.pdf",9,"2026-12-11"],["Environment & Ecology","Unit 2 · Material Cycles & Energy Resources","notes-environment-ecology-unit-2.pdf",7,"2026-12-11"],["Computer Programming","Mid Sem · OOP, Classes & Functions","notes-computer-programming-mid-sem.pdf",23,"2026-12-11"],["Computer Programming","End Sem · Inheritance, Virtual Functions, Exceptions, Templates & Files","notes-computer-programming-end-sem.pdf",11,"2026-12-11"],["Engineering Mechanics","Lab Manual (scanned)","notes-engineering-mechanics-lab.pdf",13,"2026-12-11"]];
 function nrender(){
   var j=$("ns").value;
@@ -354,8 +429,8 @@ function gsearch(){
   var ps=PYQ.filter(function(r){return ok([r[0],r[1],r[2],r[3],r[4],r[6],"pyq question paper"].join(" "))});
   var ns=NOTES.filter(function(r){return ok([r[0],r[1],"notes"].join(" "))});
   var pl=PLACES.filter(function(r){return ok([r[0],r[1],r[2],"map campus place"].join(" "))});
-  ["sv","fv","cv","nv","mv","kv"].forEach(function(i){$(i).style.display="none"});
-  [1,2,3,4,5,6].forEach(function(i){$("t"+i).className="tab"});
+  ["sv","fv","cv","nv","mv","kv","uv","av"].forEach(function(i){$(i).style.display="none"});
+  [1,2,3,4,5,6,7,8].forEach(function(i){$("t"+i).className="tab"});
   var h='<div class="meta" style="margin:4px 2px 8px">'+(ps.length+ns.length+pl.length)+' result'+(ps.length+ns.length+pl.length==1?"":"s")+'</div>';
   if(ps.length)h+='<div class="meta" style="margin:10px 2px 6px;font-weight:650">PYQs</div>'+ps.slice(0,30).map(gpcard).join("");
   if(ns.length)h+='<div class="meta" style="margin:14px 2px 6px;font-weight:650">Notes</div>'+ns.slice(0,30).map(gncard).join("");
@@ -492,7 +567,207 @@ function krenderCpi(){
 }
 prender();
 render();
-var st=parseInt(ls("sc_tab"),10);if(st>=1&&st<=6)tab(st);
+/* ---- v7: Updates tab (edit the lists below to change what students see) ---- */
+/* NOTICES: [date YYYY-MM-DD, title, details, optional link] -- newest first */
+var NOTICES=[
+ ["2026-12-11","New notes added","Data Structures and Physics-II unit notes are now in the Notes tab.",""]
+];
+/* CAL: [title, details, link]  -- paste your Google Drive / Calendar link; leave "" to show "Coming soon" */
+var CAL=[
+ ["Class timetable","Weekly schedule for 1st year",""],
+ ["Academic calendar","Exam dates, holidays and important deadlines",""]
+];
+/* GUIDE: [title, text] */
+var GUIDE=[
+ ["Hostel rules","Add hostel timings, visitor rules and room allotment steps here."],
+ ["Mess timings and menu","Add mess timings, fee and menu details here."],
+ ["ID card and documents","Add how and where to collect the ID card and which documents to carry."],
+ ["Library rules","Add issue limits, timings and membership steps here."],
+ ["Anti-ragging","Ragging is banned and punishable. Report it at once to the institute authorities or the UGC anti-ragging helpline."]
+];
+/* CONTACTS: [name, phone, note] */
+var CONTACTS=[
+ ["Emergency (all services)","112","National emergency number"],
+ ["Ambulance","108","Medical emergency"],
+ ["UGC anti-ragging helpline","18001805522","Toll free, 24x7"]
+ /* add more: ["Hostel warden","98XXXXXXXX","Boys hostel"] */
+];
+/* CLUBS: [name, type, details, link] */
+var CLUBS=[];
+/* PLACE: [title, details, link] */
+var PLACE=[
+ ["Resume checklist","One page, clear projects and skills, no spelling mistakes, links that work.",""],
+ ["Interview experiences","Add links to experiences shared by seniors.",""],
+ ["Company-wise prep notes","Add links to aptitude, coding and HR prep material.",""]
+];
+var FEEDBACK_URL=""; /* paste a Google Form link for feedback / reporting wrong info */
+function ucard(t,d,u,ch){
+ var inner='<div class="nm">'+esc(t)+'</div>'+(d?'<div class="meta">'+esc(d)+'</div>':'')+'<div class="chips"><span class="chip cat">'+(u?(ch||"Open"):"Coming soon")+'</span></div>';
+ return u?'<a class="card" href="'+esc(u)+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="card">'+inner+'</div>';
+}
+function uempty(m){return '<div class="meta" style="text-align:center;padding:8px 0">'+m+'</div>'}
+function urender(){
+ $("u_notices").innerHTML=NOTICES.length?NOTICES.map(function(n){
+  var c='<div class="top"><span class="nm">'+esc(n[1])+'</span><span class="roll">'+esc(n[0])+'</span></div><div class="meta">'+esc(n[2])+'</div>'+(n[3]?'<div class="chips"><span class="chip cat">Open</span></div>':'');
+  return n[3]?'<a class="card" href="'+esc(n[3])+'" target="_blank" rel="noopener">'+c+'</a>':'<div class="card">'+c+'</div>';
+ }).join(""):uempty("No notices yet.");
+ $("u_cal").innerHTML=CAL.map(function(r){return ucard(r[0],r[1],r[2],"Open")}).join("");
+ $("u_guide").innerHTML=GUIDE.map(function(g){return '<details><summary>'+esc(g[0])+'</summary><p>'+esc(g[1])+'</p></details>'}).join("");
+ $("u_contacts").innerHTML=CONTACTS.map(function(c){
+  return '<a class="card" href="tel:'+esc(c[1])+'"><div class="top"><span class="nm">'+esc(c[0])+'</span><span class="roll">'+esc(c[1])+'</span></div><div class="meta">'+esc(c[2])+'</div><div class="chips"><span class="chip cat">Call</span></div></a>';
+ }).join("");
+ $("u_clubs").innerHTML=CLUBS.length?CLUBS.map(function(c){return ucard(c[0]+" \u00b7 "+c[1],c[2],c[3],"Know more")}).join(""):uempty("Club list coming soon.");
+ $("u_place").innerHTML=PLACE.map(function(r){return ucard(r[0],r[1],r[2],"Open")}).join("");
+ $("u_help").innerHTML=ucard("Share your papers & notes","Send question papers or notes for juniors",FORM_URL,"Open form")+ucard("Feedback / report wrong info","Tell us what is missing or incorrect",FEEDBACK_URL,"Open form");
+ $("u_install").innerHTML='<div class="card" style="margin-top:10px"><div class="meta"><b>Android (Chrome):</b> tap the three-dot menu, then <b>Add to Home screen</b>.<br><b>iPhone (Safari):</b> tap the Share icon, then <b>Add to Home Screen</b>.</div></div>';
+}
+urender();
+
+/* ---- v8: Attendance tracker ---- */
+var AT={b:0,y:1,s:0,tg:75,d:{},x:{},l:{},tt:{},m:0};
+/* TIMETABLE (optional): official timetables. Key = "branchIndex|semester", days Mon=1 .. Sat=6.
+   branchIndex follows the Branch list order (Biomedical=0, Biotechnology=1, Chemical=2, Civil=3, Mining=4, CSE=5, EE=6, ECE=7, IT=8, Mechanical=9, Metallurgical=10).
+   Example: var TIMETABLE={"5|3":{"1":["Data Structures","Mathematics III"],"2":["Digital Electronics"]}}; */
+var TIMETABLE={};
+(function(){try{var z=JSON.parse(ls("sc_att")||"null");if(z&&typeof z==="object"){AT.b=z.b|0;AT.y=z.y|0||1;AT.s=z.s|0;AT.tg=z.tg|0||75;AT.d=z.d||{};AT.x=z.x||{};AT.l=z.l||{};AT.tt=z.tt||{};AT.m=z.m|0}}catch(e){}})();
+if(AT.b<0||AT.b>=K_BR.length)AT.b=0;if(AT.y<1||AT.y>4)AT.y=1;if(AT.s!==0&&AT.s!==1)AT.s=0;if(AT.m!==1)AT.m=0;
+function asave(){ss("sc_att",JSON.stringify(AT))}
+function asem(){return (AT.y-1)*2+1+AT.s}
+function asubs(b,sem){var o=KS.b,r=[];KS.b=b;try{r=kbase(sem).map(function(x){return x[0]})}catch(e){}KS.b=o;return r}
+var ALIST=[];
+function atot(k,ex){
+  var d=AT.d[k]||{a:0,t:0},a=d.a,t=d.t;
+  Object.keys(AT.l).forEach(function(dt){var e=AT.l[dt];Object.keys(e).forEach(function(ek){
+    if(ex&&ex[0]===dt&&ex[1]===ek)return;
+    if(ek.indexOf(k+"#")!==0)return;
+    var v=e[ek];if(v==="P"){a++;t++}else if(v==="A")t++;
+  })});
+  return[a,t];
+}
+function afind(k){return AT.d[k]||(AT.d[k]={a:0,t:0,h:""})}
+function arender(){
+  var sem=asem(),pre=AT.b+"|"+sem+"|";
+  var base=asubs(AT.b,sem),cu=AT.x[AT.b+"|"+sem]||[];
+  ALIST=base.map(function(n){return{n:n,k:pre+n,c:false}}).concat(cu.map(function(n){return{n:n,k:pre+"c:"+n,c:true}}));
+  Array.prototype.forEach.call($("ay").children,function(b){b.className="tab"+(+b.getAttribute("data-y")===AT.y?" on":"")});
+  Array.prototype.forEach.call($("as").children,function(b){var v=+b.getAttribute("data-s");b.textContent="Sem "+((AT.y-1)*2+1+v);b.className="tab"+(v===AT.s?" on":"")});
+  $("ab").value=AT.b;$("at").value=String(AT.tg);
+  var ta=0,tt=0;
+  var h=ALIST.map(function(r,i){
+    var tv=atot(r.k),a=tv[0],t=tv[1];ta+=a;tt+=t;
+    var pc=t?a*100/t:0,col=!t?"var(--muted)":pc>=AT.tg?"#16a34a":pc>=AT.tg-10?"#f59e0b":"#ef4444",msg;
+    if(!t)msg="Tap Present or Absent to start.";
+    else if(pc>=AT.tg){var sk=Math.floor(a*100/AT.tg-t);msg=sk>0?"You can miss "+sk+" more class"+(sk>1?"es":"")+" and stay above "+AT.tg+"%.":"You are right at the limit. Do not miss the next class."}
+    else{var nd=Math.ceil((AT.tg*t-100*a)/(100-AT.tg));msg="Attend the next "+nd+" class"+(nd>1?"es":"")+" in a row to reach "+AT.tg+"%."}
+    return '<div class="card"><div class="top"><span class="nm">'+esc(r.n)+'</span><span class="apct" style="color:'+col+'">'+(t?pc.toFixed(1)+"%":"\u2013")+'</span></div><div class="meta">Attended '+a+' of '+t+' classes</div><div class="abar"><i style="width:'+Math.min(100,pc)+'%;background:'+col+'"></i></div><div class="meta" style="margin-top:6px">'+msg+'</div><div class="aact"><button class="ap" data-act="p" data-i="'+i+'">Present</button><button class="aa" data-act="a" data-i="'+i+'">Absent</button><button data-act="u" data-i="'+i+'" title="Undo">Undo</button><button data-act="s" data-i="'+i+'" title="Edit totals">Edit</button></div>'+(r.c?'<div class="chips"><button data-act="r" data-i="'+i+'" style="padding:3px 10px;font-size:.8rem">Remove subject</button></div>':'')+'</div>';
+  }).join("");
+  $("alist").innerHTML=h||'<div class="empty">No subjects found for this semester yet.<br>Tap "+ Add subject" to add your own.</div>';
+  var op=tt?ta*100/tt:0,oc=!tt?"var(--muted)":op>=AT.tg?"#16a34a":op>=AT.tg-10?"#f59e0b":"#ef4444";
+  Array.prototype.forEach.call($("am").children,function(b){b.className="tab"+(+b.getAttribute("data-m")===AT.m?" on":"")});
+  $("aday").style.display=AT.m===0?"":"none";$("asub").style.display=AT.m===1?"":"none";
+  aday();
+  $("aover").innerHTML='<b>Overall</b><div class="top" style="margin-top:6px"><span class="meta">'+ta+' of '+tt+' classes attended</span><span class="apct" style="color:'+oc+'">'+(tt?op.toFixed(1)+"%":"\u2013")+'</span></div><div class="abar"><i style="width:'+Math.min(100,op)+'%;background:'+oc+'"></i></div>';
+}
+$("ab").innerHTML=K_BR.map(function(b,i){return'<option value="'+i+'">'+esc(b[0])+'</option>'}).join("");
+$("ab").onchange=function(){AT.b=+this.value;asave();arender()};
+$("at").onchange=function(){AT.tg=+this.value;asave();arender()};
+$("ay").onclick=function(e){var y=+e.target.getAttribute("data-y");if(y){AT.y=y;asave();arender()}};
+$("as").onclick=function(e){var v=e.target.getAttribute("data-s");if(v!==null){AT.s=+v;asave();arender()}};
+$("alist").onclick=function(e){
+  var bt=e.target.closest?e.target.closest("button"):e.target,act=bt&&bt.getAttribute("data-act");if(!act)return;
+  var r=ALIST[+bt.getAttribute("data-i")];if(!r)return;var d=afind(r.k);
+  if(act==="p"){d.a++;d.t++;d.h=(d.h+"P").slice(-60)}
+  else if(act==="a"){d.t++;d.h=(d.h+"A").slice(-60)}
+  else if(act==="u"){var l=d.h.slice(-1);if(!l||d.t<1)return;if(l==="P")d.a=Math.max(0,d.a-1);d.t--;d.h=d.h.slice(0,-1)}
+  else if(act==="s"){
+    var a=prompt("Classes attended BEFORE day-wise marking for "+r.n+"?",d.a);if(a===null)return;
+    var t=prompt("Total classes held BEFORE day-wise marking?",d.t);if(t===null)return;
+    a=Math.max(0,parseInt(a,10)||0);t=Math.max(0,parseInt(t,10)||0);if(a>t){alert("Attended cannot be more than total classes.");return}
+    d.a=a;d.t=t;d.h="";
+  }
+  else if(act==="r"){
+    if(!confirm("Remove "+r.n+"?"))return;
+    var ck=AT.b+"|"+asem();AT.x[ck]=(AT.x[ck]||[]).filter(function(n){return n!==r.n});delete AT.d[r.k];
+  }
+  asave();arender();
+};
+$("aadd").onclick=function(){
+  var n=prompt("Subject name?");if(!n)return;n=n.trim();if(!n)return;
+  var ck=AT.b+"|"+asem(),l=AT.x[ck]||(AT.x[ck]=[]);
+  if(l.indexOf(n)<0)l.push(n);asave();arender();
+};
+$("aclear").onclick=function(){
+  if(!confirm("Reset all attendance for this semester?"))return;
+  var pre=AT.b+"|"+asem()+"|";Object.keys(AT.d).forEach(function(k){if(k.indexOf(pre)===0)delete AT.d[k]});Object.keys(AT.l).forEach(function(dt){Object.keys(AT.l[dt]).forEach(function(ek){if(ek.indexOf(pre)===0)delete AT.l[dt][ek]});if(!Object.keys(AT.l[dt]).length)delete AT.l[dt]});asave();arender();
+};
+/* day-wise */
+var DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function p2(n){return n<10?"0"+n:""+n}
+function dstr(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+var adate=dstr(new Date());
+function ttkey(){return AT.b+"|"+asem()}
+function rtt(){return AT.tt[ttkey()]||TIMETABLE[ttkey()]||{}}
+function wtt(){var k=ttkey();if(!AT.tt[k])AT.tt[k]=JSON.parse(JSON.stringify(TIMETABLE[k]||{}));return AT.tt[k]}
+function ttrender(){
+  var t=rtt(),names=ALIST.map(function(r){return r.n});
+  $("att_tt").innerHTML=[1,2,3,4,5,6].map(function(d){
+    var arr=t[d]||[];
+    return '<div class="ttd"><b class="dn">'+DN[d]+'</b><div class="chips">'+arr.map(function(n,i){return '<span class="chip">'+esc(n)+'<span class="ttx" data-tdel="'+d+'_'+i+'">&times;</span></span>'}).join("")+'</div><select data-tadd="'+d+'" style="margin-top:6px"><option value="">+ Add class</option>'+names.map(function(n,i){return '<option value="'+i+'">'+esc(n)+'</option>'}).join("")+'</select></div>';
+  }).join("");
+}
+function aday(){
+  var dt=new Date(adate+"T00:00:00"),wd=dt.getDay();
+  $("adt").value=adate;$("adname").textContent=DN[wd];
+  ttrender();
+  var arr=(rtt()[wd]||[]),occ={},items=[];
+  arr.forEach(function(n){
+    var r=ALIST.filter(function(x){return x.n===n})[0];if(!r)return;
+    occ[n]=(occ[n]||0)+1;items.push({r:r,ek:r.k+"#"+occ[n]});
+  });
+  var log=AT.l[adate]||{},h="";
+  if(wd===0)h='<div class="empty">Sunday: no classes.</div>';
+  else if(!items.length)h='<div class="empty">No classes set for '+DN[wd]+'.<br>Open <b>My weekly timetable</b> above and add your classes.</div>';
+  else h=items.map(function(it,i){
+    var v=log[it.ek]||"",ex=[adate,it.ek],tv=atot(it.r.k,ex),a0=tv[0],t0=tv[1];
+    var cur=atot(it.r.k),cp=cur[1]?cur[0]*100/cur[1]:0;
+    var pP=(a0+1)*100/(t0+1),pA=a0*100/(t0+1);
+    var hint='If present: <b>'+pP.toFixed(1)+'%</b> &middot; If absent: <b style="color:'+(pA>=AT.tg?"#16a34a":"#ef4444")+'">'+pA.toFixed(1)+'%</b>'+(pA<AT.tg?' (below '+AT.tg+'%)':'');
+    return '<div class="card"><div class="top"><span class="nm">'+esc(it.r.n)+'</span><span class="meta">Now '+(cur[1]?cp.toFixed(1)+"%":"\u2013")+'</span></div><div class="meta">'+hint+'</div><div class="dact"><button class="p'+(v==="P"?" on":"")+'" data-dact="P" data-i="'+i+'">Present</button><button class="a'+(v==="A"?" on":"")+'" data-dact="A" data-i="'+i+'">Absent</button><button class="c'+(v==="C"?" on":"")+'" data-dact="C" data-i="'+i+'">No class</button></div></div>';
+  }).join("");
+  $("adlist").innerHTML=h;
+  aday.items=items;
+}
+$("am").onclick=function(e){var m=e.target.getAttribute("data-m");if(m!==null){AT.m=+m;asave();arender()}};
+function ashift(n){var d=new Date(adate+"T00:00:00");d.setDate(d.getDate()+n);adate=dstr(d);aday()}
+$("adprev").onclick=function(){ashift(-1)};
+$("adnext").onclick=function(){ashift(1)};
+$("adtoday").onclick=function(){adate=dstr(new Date());aday()};
+$("adt").onchange=function(){if(this.value){adate=this.value;aday()}};
+$("adlist").onclick=function(e){
+  var bt=e.target.closest?e.target.closest("button"):null,v=bt&&bt.getAttribute("data-dact");if(!v)return;
+  var it=aday.items[+bt.getAttribute("data-i")];if(!it)return;
+  var L=AT.l[adate]||(AT.l[adate]={});
+  if(L[it.ek]===v)delete L[it.ek];else L[it.ek]=v;
+  if(!Object.keys(L).length)delete AT.l[adate];
+  asave();arender();
+};
+$("att_tt").onclick=function(e){
+  var x=e.target.getAttribute("data-tdel");if(!x)return;
+  var q=x.split("_"),t=wtt();(t[q[0]]||[]).splice(+q[1],1);asave();arender();
+};
+$("att_tt").onchange=function(e){
+  var d=e.target.getAttribute("data-tadd");if(!d||e.target.value==="")return;
+  var r=ALIST[+e.target.value];if(!r)return;
+  var t=wtt();(t[d]||(t[d]=[])).push(r.n);asave();arender();
+  $("attd").open=true;
+};
+$("attclear").onclick=function(){
+  if(!confirm("Clear the weekly timetable for this semester?"))return;
+  AT.tt[ttkey()]={};asave();arender();
+};
+arender();
+
+var st=parseInt(ls("sc_tab"),10);if(st>=1&&st<=8)tab(st);
 })();
 </script>
 </body>
