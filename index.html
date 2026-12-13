@@ -378,8 +378,9 @@ function mrender(){
   $("mcount").textContent=rs.length+" of "+PLACES.length+" places";
   $("mlist").innerHTML=rs.map(function(r){
     var u=r[3]||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(r[0]+" NIT Raipur");
-    return '<a class="card" href="'+esc(u)+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="top"><span class="nm">'+esc(r[0])+'</span><span class="roll">'+esc(r[1])+'</span></div><div class="meta">'+esc(r[2])+'</div><div class="chips"><span class="chip cat">'+(r[3]?"Open on Google Play":"Open in Maps")+'</span></div></a>'
+    return '<a class="card" href="'+esc(u)+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="top"><span class="nm">'+esc(r[0])+'</span><span class="roll">'+esc(r[1])+'</span></div><div class="meta">'+esc(r[2])+'</div><div class="chips"><span class="chip cat">'+(r[3]?"Open on Google Play":"Open in Maps")+'</span>'+(r[3]?'':'<span class="chip cat" data-dir="'+esc("https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(r[0]+" NIT Raipur")+"&travelmode=walking")+'">Directions</span>')+'</div></a>'
   }).join("")||'<div class="empty">No place found.</div>';
+  Array.prototype.forEach.call($("mlist").querySelectorAll("[data-dir]"),function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();window.open(b.getAttribute("data-dir"),"_blank","noopener")}});
 }
 $("mq").oninput=mrender;mrender();
 if(ROOMS.length){
