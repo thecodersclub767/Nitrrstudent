@@ -153,6 +153,17 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 #av details.tt summary{cursor:pointer;font-weight:700}
 .ttd{margin-top:10px}.ttd b.dn{font-size:.85rem}
 .ttx{cursor:pointer;font-weight:800;margin-left:4px}
+
+/* ---- v9: AI Tutor ---- */
+.wrap>.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#t9{--c:#8b5cf6}#xv{--sec:#8b5cf6;--accent:var(--sec);--chip:color-mix(in srgb,var(--sec) 18%,transparent);--chipt:var(--sec)}
+#xv .panel{border-top:4px solid var(--sec)}#xv .card{border-left:4px solid var(--sec)}#xv button{color:var(--sec)}
+#xv ol{margin:8px 0 0 18px;padding:0}#xv li{margin:3px 0}
+#xv .xm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+#xv .xm button.on{background:var(--sec);color:#fff;border-color:var(--sec)}
+#xv .ask{display:flex;gap:6px;margin-top:10px}#xv .ask button{white-space:nowrap}
+#xv details{margin-top:8px}#xv summary{cursor:pointer;color:var(--sec);font-weight:650}
+.xb{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.xb i{display:block;height:100%;background:var(--sec)}
 </style>
 </head>
 <body>
@@ -161,7 +172,7 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
   <p class="sub">Students (1st Year B.Tech 2026), faculty directory, PYQs, notes, campus map and SPI/CPI calculator</p>
   <div class="appbar"><a class="ig" href="https://www.instagram.com/studentcorner.official4" target="_blank" rel="noopener">Follow on Instagram</a><button class="inst" id="instbtn" style="display:none">Install app</button></div>
   <input type="search" id="gs" placeholder="Search PYQs, notes, places…" autocomplete="off" style="margin:6px 0 10px">
-  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button><button class="tab" id="t6">SPI/CPI</button><button class="tab" id="t7">Updates</button><button class="tab" id="t8">Attendance</button></div>
+  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button><button class="tab" id="t6">SPI/CPI</button><button class="tab" id="t7">Updates</button><button class="tab" id="t8">Attendance</button><button class="tab" id="t9">AI Tutor</button></div>
 
   <div id="gv" style="display:none"></div>
   <div id="sv">
@@ -285,6 +296,17 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
     <div class="panel"><div class="bar"><button id="aadd">+ Add subject</button><button id="aclear">Reset this semester</button></div></div>
     </div>
   </div>
+  <div id="xv" style="display:none">
+    <div class="panel">
+      <b>AI Study Tutor</b>
+      <div class="meta">Pick a subject, then tap what you need. Or type a question / paste a PYQ.</div>
+      <div class="grid"><div><label>Subject</label><select id="xsub"></select></div><div><label>Exam</label><select id="xex"><option value="">Any</option><option>Mid Sem</option><option>End Sem</option></select></div></div>
+      <div class="xm" id="xm"><button data-m="best">Best paper</button><button data-m="hot">Hot topics</button><button data-m="solve">Solve in steps</button><button data-m="extra">Extra questions</button><button data-m="hots">HOTS</button><button data-m="plan">1-day plan</button></div>
+      <div class="ask"><input id="xq" placeholder="e.g. how to solve eigenvalues…" autocomplete="off"><button id="xgo">Ask</button></div>
+      <div class="meta" style="margin-top:8px">Chances are estimates from the syllabus pattern and the papers listed in this app. They are not read from the PDFs.</div>
+    </div>
+    <div id="xout"></div>
+  </div>
   <div id="uv" style="display:none">
     <div class="panel"><b>Notices &amp; updates</b><div class="meta">Latest news for students</div><div id="u_notices" style="margin-top:10px"></div></div>
     <div class="panel"><b>Timetable &amp; calendar</b><div class="meta">Class schedule, exam dates and holidays</div><div id="u_cal" style="margin-top:10px"></div></div>
@@ -386,11 +408,11 @@ function tab(n){
   cur=n;ss("sc_tab",n);
   if($("gs").value){$("gs").value=""}
   $("gv").style.display="none";
-  $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";$("mv").style.display=n==5?"":"none";$("kv").style.display=n==6?"":"none";$("uv").style.display=n==7?"":"none";$("av").style.display=n==8?"":"none";
-  [1,2,3,4,5,6,7,8].forEach(function(i){$("t"+i).className="tab"+(n==i?" on":"")});
+  $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";$("mv").style.display=n==5?"":"none";$("kv").style.display=n==6?"":"none";$("uv").style.display=n==7?"":"none";$("av").style.display=n==8?"":"none";$("xv").style.display=n==9?"":"none";
+  [1,2,3,4,5,6,7,8,9].forEach(function(i){$("t"+i).className="tab"+(n==i?" on":"")});
   if(n==2)frender();
 }
-[1,2,3,4,5,6,7,8].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
+[1,2,3,4,5,6,7,8,9].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
 var NOTES=[["Data Structures","Unit 1 · Arrays, Sparse Matrix, Recursion, Searching & Sorting","notes-data-structures-unit-1.pdf",9,"2026-12-11"],["Data Structures","Unit 3 · Stack, Infix to Postfix, Queue & Priority Queue","notes-data-structures-unit-3.pdf",12,"2026-12-11"],["Data Structures","Unit 4 · Trees, Graphs & Hashing","notes-data-structures-unit-4.pdf",11,"2026-12-11"],["Physics-II","Unit 1 · Crystalline Solids","notes-physics-ii-unit-1.pdf",20,"2026-12-11"],["Physics-II","Unit 2 · Transistors, Oscillator & FETs","notes-physics-ii-unit-2.pdf",9,"2026-12-11"],["Physics-II","Unit 3 · Vector Calculus & Maxwell's Equations","notes-physics-ii-unit-3.pdf",10,"2026-12-11"],["Physics-II","Unit 4 · Laser & Optical Fiber","notes-physics-ii-unit-4.pdf",10,"2026-12-11"],["Mathematics-II","Unit 1 · Vector Space & Transformations","notes-mathematics-ii-unit-1.pdf",28,"2026-12-11"],["Mathematics-II","Unit 2 · Differential Equations","notes-mathematics-ii-unit-2.pdf",12,"2026-12-11"],["Mathematics-II","Unit 2 · Assignment (20 problems)","notes-mathematics-ii-unit-2-assignment.pdf",1,"2026-12-11"],["Mathematics-II","Unit 3 · Beta & Gamma Functions, Integration","notes-mathematics-ii-unit-3.pdf",15,"2026-12-11"],["Mathematics-II","Unit 4 · Divergence, Curl & Theorems","notes-mathematics-ii-unit-4.pdf",22,"2026-12-11"],["Environment & Ecology","Unit 1 · Environment, Ecosystem & EIA","notes-environment-ecology-unit-1.pdf",9,"2026-12-11"],["Environment & Ecology","Unit 2 · Material Cycles & Energy Resources","notes-environment-ecology-unit-2.pdf",7,"2026-12-11"],["Computer Programming","Mid Sem · OOP, Classes & Functions","notes-computer-programming-mid-sem.pdf",23,"2026-12-11"],["Computer Programming","End Sem · Inheritance, Virtual Functions, Exceptions, Templates & Files","notes-computer-programming-end-sem.pdf",11,"2026-12-11"],["Engineering Mechanics","Lab Manual (scanned)","notes-engineering-mechanics-lab.pdf",13,"2026-12-11"]];
 function nrender(){
   var j=$("ns").value;
@@ -443,8 +465,8 @@ function gsearch(){
   var ps=PYQ.filter(function(r){return ok([r[0],r[1],r[2],r[3],r[4],r[6],"pyq question paper"].join(" "))});
   var ns=NOTES.filter(function(r){return ok([r[0],r[1],"notes"].join(" "))});
   var pl=PLACES.filter(function(r){return ok([r[0],r[1],r[2],"map campus place"].join(" "))});
-  ["sv","fv","cv","nv","mv","kv","uv","av"].forEach(function(i){$(i).style.display="none"});
-  [1,2,3,4,5,6,7,8].forEach(function(i){$("t"+i).className="tab"});
+  ["sv","fv","cv","nv","mv","kv","uv","av","xv"].forEach(function(i){$(i).style.display="none"});
+  [1,2,3,4,5,6,7,8,9].forEach(function(i){$("t"+i).className="tab"});
   var h='<div class="meta" style="margin:4px 2px 8px">'+(ps.length+ns.length+pl.length)+' result'+(ps.length+ns.length+pl.length==1?"":"s")+'</div>';
   if(ps.length)h+='<div class="meta" style="margin:10px 2px 6px;font-weight:650">PYQs</div>'+ps.slice(0,30).map(gpcard).join("");
   if(ns.length)h+='<div class="meta" style="margin:14px 2px 6px;font-weight:650">Notes</div>'+ns.slice(0,30).map(gncard).join("");
@@ -807,6 +829,62 @@ $("adopts").onclick=function(e){
 };
 arender();
 
+var BANK={
+"Physics-I":[["Interference & Diffraction",5,"Fringe width in Young's double slit: wavelength 600 nm, d = 1 mm, D = 1 m.","Write β = λD/d|Convert to metres: λ = 600e-9, d = 1e-3|Substitute|β = 0.6 mm","Why do fringes vanish if one slit is covered, yet light still reaches the screen?"],["Quantum Mechanics",5,"Energy levels of a particle in a 1-D box of width L.","Inside the box V = 0, solve Schrödinger equation|ψ = A sin(kx)|Boundary: ψ(L) = 0 gives kL = nπ|E = n²h²/8mL²","If L doubles, how do E1 and the gap E2 − E1 change?"],["Special Relativity",4,"A 1 m rod moves at 0.6c. Find its length.","Use L = L0·√(1 − v²/c²)|√(1 − 0.36) = 0.8|L = 0.8 m","A traveller moves at 0.8c for 5 years (Earth time). How much does the traveller age?"]],
+"Mathematics-I":[["Matrices: eigenvalues",5,"Find eigenvalues of [[2,1],[1,2]].","Form |A − λI| = 0|(2 − λ)² − 1 = 0|λ = 1 and 3|Eigenvectors from (A − λI)x = 0","Use Cayley–Hamilton to find the inverse of the same matrix."],["Partial derivatives & maxima-minima",5,"Find the stationary point of f = x² + y² − 2x.","fx = 2x − 2 = 0 and fy = 2y = 0|Point (1, 0)|r = 2, t = 2, s = 0, so rt − s² = 4 > 0 and r > 0|Minimum, f = −1","Maximise xyz subject to x + y + z = 12 using Lagrange multipliers."],["Series: Taylor and Maclaurin",4,"Expand e^x up to x³.","f(0) = 1 and every derivative is 1|Use f(0) + f'(0)x + f''(0)x²/2! + …|1 + x + x²/2 + x³/6","Find the first three non-zero terms of e^x sin x."]],
+"Mathematics-II":[["Differential equations",5,"Solve dy/dx + y = e^(−x).","Linear form with P = 1|Integrating factor = e^x|d(y·e^x)/dx = 1|y = (x + C)e^(−x)","Solve y'' + 4y = sin 2x (resonance case)."],["Laplace transforms",5,"Find L{t·e^(2t)}.","L{e^(2t)} = 1/(s − 2)|Multiplying by t means −d/ds|Answer 1/(s − 2)²","Solve y' + y = 1, y(0) = 0 using Laplace transforms."],["Multiple integrals and vector calculus",4,"Evaluate ∬ xy dx dy for 0 ≤ x ≤ 1, 0 ≤ y ≤ 2.","Separate: (∫x dx)(∫y dy)|(1/2)(2)|Value = 1","Verify Green's theorem for a unit square with F = (−y, x)."]],
+"Applied Chemistry":[["Water hardness and treatment",5,"Water has 162 mg/L Ca(HCO3)2. Find hardness as CaCO3.","Hardness = mass × 100 / molar mass of salt|162 × 100 / 162|100 ppm as CaCO3","Why is zeolite softening better than lime-soda for very low hardness?"],["Electrochemistry and corrosion",4,"EMF of Zn|Zn²⁺(1 M)||Cu²⁺(1 M)|Cu. E°(Zn) = −0.76 V, E°(Cu) = +0.34 V.","E°cell = E°cathode − E°anode|0.34 − (−0.76)|1.10 V","How does EMF change if [Cu²⁺] = 0.01 M? (Nernst, n = 2)"],["Spectroscopy and polymers",4,"Why does UV-Vis absorption occur? Name the transitions.","Light excites an electron to a higher level|Transitions: π→π* and n→π*|Beer–Lambert: A = εcl|Give one use","Why does conjugation shift λmax to a longer wavelength?"]],
+"Engineering Graphics":[["Projection of lines",5,"Draw a 60 mm line parallel to VP and inclined 30° to HP.","Draw the xy line and mark A|Front view: 60 mm true length at 30° to xy|Project up to get the top view, parallel to xy|Top view length = 60 cos 30° ≈ 52 mm","A line is inclined to both planes. Find the true length by the rotating-line method."],["Projection of solids",4,"Hexagonal prism, side 30 mm, axis 60 mm, base on HP.","Draw the hexagon (top view)|Project up, height 60 mm (front view)|Show hidden edges dashed","Redraw the prism with its axis tilted 45° to HP."],["Orthographic and isometric views",5,"Isometric view of a cube of side 40 mm.","Draw 30° isometric axes|Mark 40 mm on each axis|Complete the parallel edges","Convert a given isometric block into front, top and side views."]],
+"Communication Skills":[["Letters, emails and reports",5,"Write a formal leave application.","Sender's address and date|Receiver|Subject line|Body: reason, dates, request|Close: Yours faithfully/sincerely","Rewrite a rude email in a formal, polite tone."],["Grammar and vocabulary",4,"Correct: He do not know the answer.","Find the subject: He (third person singular)|Use does|He does not know the answer.","Find tense and agreement errors in a short paragraph."],["Comprehension and précis",4,"Write a précis of a passage in one-third of its length.","Read twice|Underline main ideas|Rewrite in your own words, third person|Add a title and word count","How is a précis different from a summary?"]],
+"Basic Electrical Engineering":[["DC circuits and theorems",5,"4 Ω and 6 Ω in series across 20 V. Find the current.","R = 4 + 6 = 10 Ω|I = V/R = 2 A|V across 6 Ω = 12 V","Find the Thevenin equivalent across the load in a bridge circuit."],["AC single and three phase",5,"R = 30 Ω, XL = 40 Ω in series. Find Z and the phase angle.","Z = √(R² + XL²)|√(900 + 1600) = 50 Ω|φ = tan⁻¹(40/30) = 53.1° lagging","Star-connected 3-phase, 400 V line, 10 Ω per phase: find the line current."],["Transformers and machines",4,"2200/220 V transformer, 1000 primary turns. Find secondary turns.","V1/V2 = N1/N2|10 = 1000/N2|N2 = 100","Why is core loss constant while copper loss varies with load?"]],
+"Engineering Mechanics":[["Equilibrium and friction",5,"A 100 N block on a rough floor, μ = 0.3. Force to just slide it?","F = μN|N = 100 N|F = 30 N","Find the minimum μ for a block to stay at rest on a 30° incline."],["Trusses and beams",5,"Simply supported 6 m beam with 12 kN at mid-span. Find reactions.","Take moments about A|RB × 6 = 12 × 3|RB = 6 kN, so RA = 6 kN","Find the maximum bending moment and where it occurs."],["Kinematics and kinetics",4,"A car goes from 0 to 20 m/s in 5 s. Find a and distance.","a = (v − u)/t = 4 m/s²|s = ½at² = 50 m","Find the projectile angle for maximum range and justify it."]],
+"Computer Programming":[["Loops, arrays and patterns",5,"Print the sum of the digits of a number.","Read n|While n > 0: add n % 10, then n = n / 10|Print the sum","Reverse an array in place without a second array."],["Functions and recursion",4,"Factorial using recursion.","Base case: n == 0 returns 1|Else return n * fact(n − 1)|Dry-run for n = 3","Write Fibonacci recursively and compare its cost with a loop."],["Pointers, strings and structures",5,"Swap two numbers using pointers.","Pass addresses &a and &b|t = *x; *x = *y; *y = t|Print in main","Reverse a string using pointers only."]],
+"Data Structures":[["Stack: infix to postfix",5,"Convert A + B * C to postfix.","Scan left to right|Operands go straight to output|Operators wait on the stack by precedence|Result: ABC*+","Evaluate the postfix expression 5 3 + 2 *."],["Sorting and searching",5,"Binary search for 23 in [5, 12, 23, 31, 40].","low = 0, high = 4, mid = 2|a[2] = 23, found","Compare worst-case time of bubble sort and merge sort."],["Trees and graphs",4,"Inorder traversal of a BST with root 10, left 5, right 15.","Inorder = Left, Root, Right|Output: 5, 10, 15","Build a BST from 50, 30, 70, 20, 40 and give its preorder."]],
+"Environment & Ecology":[["Ecosystem and biodiversity",5,"Explain energy flow in an ecosystem (10% law).","Producers capture solar energy|About 10% passes to each next level|Rest is lost as heat|Draw a food chain","Why is an energy pyramid always upright?"],["Pollution and control",5,"Causes and control of air pollution.","Name pollutants: SO2, NOx, PM|Sources|Effects|Controls: ESP, scrubbers, emission norms","Explain how acid rain forms, with reactions."],["Resources and sustainability",4,"Differentiate renewable and non-renewable resources.","Define each|Give two examples each|Table with three differences","Compare solar and coal for one state."]],
+"Physics-II":[["Crystalline solids",5,"Packing fraction of FCC.","Atoms per cell = 4|a = 2√2 r|Packing = 4 × (4/3)πr³ / a³|= 0.74","Find the interplanar spacing of (110) planes in a cubic crystal."],["Transistors, oscillators and FETs",5,"Find IC if β = 100 and IB = 20 µA.","IC = β·IB|100 × 20 µA|IC = 2 mA","Why does an oscillator need positive feedback with loop gain of at least 1?"],["Maxwell's equations and vector calculus",5,"State the four Maxwell equations and what each means.","Gauss law (E)|Gauss law (B): no monopoles|Faraday's law|Ampère–Maxwell law","Show how displacement current fixes Ampère's law for a charging capacitor."]]};
+var xm="best";
+function xol(a){return '<ol>'+a.split("|").map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ol>'}
+function xc(t,m,b){return '<div class="card"><div class="top"><span class="nm">'+esc(t)+'</span>'+(m?'<span class="roll">'+esc(m)+'</span>':'')+'</div>'+b+'</div>'}
+function xtop(){return(BANK[$("xsub").value]||[]).slice().sort(function(a,b){return b[1]-a[1]})}
+function xfind(q){var w=q.toLowerCase().split(/\W+/).filter(function(x){return x.length>3}),b=null,bs=0;xtop().forEach(function(t){var h=(t[0]+" "+t[2]+" "+t[3]).toLowerCase(),n=0;w.forEach(function(x){if(h.indexOf(x)>-1)n++});if(n>bs){bs=n;b=t}});return b}
+function xbest(){
+  var sub=$("xsub").value,ex=$("xex").value;
+  var rs=PYQ.filter(function(r){return r[0]===sub&&(!ex||r[1]===ex)}).sort(function(a,b){return psk(b)-psk(a)});
+  if(!rs.length)return xc("No paper found",sub,'<div class="meta">No '+(ex||"")+' paper for this subject is listed yet. Try Exam = Any.</div>');
+  return rs.slice(0,3).map(function(r,i){
+    return '<a class="card" href="'+esc(r[7])+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div class="top"><span class="nm">'+(i?"Then solve":"Start here")+': '+esc(r[1])+' \u00b7 '+esc(r[3])+'</span><span class="roll">'+r[5]+' marks</span></div><div class="meta">'+(i?"Next most recent paper":"Most recent paper, so it matches the current pattern best")+' \u00b7 '+rs.length+' papers for this subject</div><div class="chips"><span class="chip cat">Open PDF</span></div></a>';
+  }).join("");
+}
+function xhot(){
+  var n=PYQ.filter(function(r){return r[0]===$("xsub").value}).length;
+  return '<div class="meta" style="margin:6px 2px">Ranked using '+n+' listed papers and the syllabus pattern</div>'+xtop().map(function(t,i){
+    var L=t[1]>=5?"High chance":"Medium chance";
+    return xc((i+1)+". "+t[0],L,'<div class="xb"><i style="width:'+t[1]*20+'%"></i></div><div class="meta">Revise this first. Practise: '+esc(t[2])+'</div>');
+  }).join("");
+}
+function xsolve(q){
+  var f=q&&xfind(q),ts=f?[f]:xtop();
+  return ts.map(function(t){return xc(t[0],"Solve in steps",'<div class="meta"><b>Q.</b> '+esc(t[2])+'</div>'+xol(t[3]))}).join("");
+}
+function xextra(){return xtop().map(function(t){return xc(t[0],"Practice",'<div class="meta"><b>Q.</b> '+esc(t[2])+'</div><details><summary>Show steps</summary>'+xol(t[3])+'</details>')}).join("")}
+function xhots(){return xtop().map(function(t){return xc(t[0],"HOTS",'<div class="meta"><b>Q.</b> '+esc(t[4])+'</div><div class="meta">Hint: first solve the basic question "'+esc(t[2])+'", then extend it.</div>')}).join("")}
+function xplan(){var ts=xtop();return xc("1-day plan",$("xsub").value,xol("Open the best paper (Best paper button) and read it for 10 minutes|Revise "+ts[0][0]+" and solve its practice question|Revise "+ts[1][0]+" and solve its practice question|Do one HOTS question from "+ts[0][0]+"|Skim "+ts[2][0]+" in the last hour|Attempt the best paper under exam time"))}
+function xrun(){
+  var q=$("xq").value.trim(),l=q.toLowerCase(),m=xm;
+  Object.keys(BANK).forEach(function(k){if(l.indexOf(k.toLowerCase())>-1)$("xsub").value=k});
+  if(l.indexOf("mid")>-1&&l.indexOf("sem")>-1)$("xex").value="Mid Sem";else if(l.indexOf("end")>-1&&l.indexOf("sem")>-1)$("xex").value="End Sem";
+  if(q){m=/best|which paper/.test(l)?"best":/hots|hard|tough/.test(l)?"hots":/extra|practice/.test(l)?"extra":/plan/.test(l)?"plan":/important|probab|chance|expect|likely|hot/.test(l)?"hot":"solve"}
+  [].forEach.call($("xm").children,function(b){b.className=b.getAttribute("data-m")===m?"on":""});
+  ss("sc_xs",$("xsub").value);
+  $("xout").innerHTML=m==="best"?xbest():m==="hot"?xhot():m==="extra"?xextra():m==="hots"?xhots():m==="plan"?xplan():xsolve(q);
+}
+$("xsub").innerHTML=Object.keys(BANK).map(function(k){return '<option>'+esc(k)+'</option>'}).join("");
+if(BANK[ls("sc_xs")])$("xsub").value=ls("sc_xs");
+$("xm").onclick=function(e){var m=e.target.getAttribute("data-m");if(m){xm=m;$("xq").value="";xrun()}};
+$("xgo").onclick=xrun;$("xq").onkeydown=function(e){if(e.key==="Enter")xrun()};
+$("xsub").onchange=$("xex").onchange=function(){xrun()};
+xrun();
+
 /* ---- install as app (Chrome) ---- */
 var DEFER=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();DEFER=e;$("instbtn").style.display=""});
@@ -814,7 +892,7 @@ $("instbtn").onclick=function(){if(!DEFER)return;DEFER.prompt();DEFER.userChoice
 window.addEventListener("appinstalled",function(){DEFER=null;$("instbtn").style.display="none"});
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 
-var st=parseInt(ls("sc_tab"),10);if(st>=1&&st<=8)tab(st);
+var st=parseInt(ls("sc_tab"),10);if(st>=1&&st<=9)tab(st);
 })();
 </script>
 </body>
