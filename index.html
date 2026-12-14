@@ -222,7 +222,7 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
     </div>
     <div class="panel" id="rpanel" style="display:none">
       <b>Find a classroom</b>
-      <div class="meta">Type a room or hall name (for example S12 or LH-1)</div>
+      <div class="meta">Type a room (FN-1, SN-3) or your branch. G = ground floor, FN = first floor, SN = second floor.</div>
       <input type="text" id="rq" placeholder="Room / hall name…" autocomplete="off" style="margin-top:10px">
       <div id="rlist" style="margin-top:8px"></div>
     </div>
@@ -290,7 +290,7 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
     <div class="panel"><b>Timetable &amp; calendar</b><div class="meta">Class schedule, exam dates and holidays</div><div id="u_cal" style="margin-top:10px"></div></div>
     <div class="panel"><b>First-year guide</b><div class="meta">Tap a topic to open it</div><div id="u_guide"></div></div>
     <div class="panel"><b>Important contacts</b><div class="meta">Tap a number to call</div><div id="u_contacts" style="margin-top:10px"></div></div>
-    <div class="panel"><b>Clubs &amp; events</b><div class="meta">Technical and cultural clubs, upcoming events</div><div id="u_clubs" style="margin-top:10px"></div></div>
+    <div class="panel"><b>Clubs &amp; events</b><div class="meta">Clubs and committees with their professor in charge (list from Dec 2022, may have changed)</div><div id="u_clubs" style="margin-top:10px"></div></div>
     <div class="panel"><b>Placement &amp; internship help</b><div class="meta">Resume tips, interview experiences, prep notes</div><div id="u_place" style="margin-top:10px"></div></div>
     <div class="panel"><b>Contribute &amp; feedback</b><div class="meta">Help us keep this site useful</div><div id="u_help" style="margin-top:10px"></div></div>
     <div class="panel"><b>Add to home screen</b><div class="meta">Open this site like an app</div><div id="u_install"></div></div>
@@ -460,7 +460,8 @@ nrender();
 
 /* ---- v5: campus map ---- */
 var PLACES=[["Class Locator app","App","Find the path to any classroom (Android)","https://play.google.com/store/apps/details?id=com.classlocator.nitrr"],["Central Library","Library","Main library of the institute"],["Central Computing Centre","Computing","Central Computer Centre (CCC)"],["Lecture Halls","Academics","Main lecture hall complex (lecture halls and drawing halls)"],["Student Activity Centre","Student life","Clubs and student activities"],["Canteen","Food","Campus canteen and juice corner"],["Co-operative Store","Shop","Campus co-operative store"],["Dispensary","Medical","Located next to the NCC office"],["NCC Office","Student life","NCC unit of the institute"],["Guest House","Stay","Institute guest house"],["Sports Ground","Sports","Grounds for cricket, football, volleyball and more"],["Gymnasium","Sports","Campus gym"],["Boys' Hostels","Hostel","Boys' hostel blocks"],["Girls' Hostels","Hostel","Girls' hostel blocks"],["Main Gate","Entry","G.E. Road entrance"]];
-var ROOMS=[]; /* [room,building,floor,note] -- add real room data here to switch on the classroom finder */
+/* Rooms from the 1st-sem timetable (Autumn 2026). Floor comes from the code: G = ground, FN = first, SN = second. */
+var ROOMS=[["FN-1", "Main building", "First floor", "Sections A and B: Biomedical, Biotech"],["FN-2", "Main building", "First floor", "Sections L and M: combined classes (CSE, IT, Metallurgy / Electrical, Electronics, Mechanical)"],["FN-4", "Main building", "First floor", "Sections C and F: Chemical, Computer Science"],["F-39", "Main building", "Floor not confirmed yet", "Sections D and E: Civil, Mining"],["SN-2", "Main building", "Second floor", "Section I: Information Technology. Metallurgy (Section K) also uses it"],["SN-3", "Main building", "Second floor", "Sections G and J: Electrical, Mechanical"],["SN-4", "Main building", "Second floor", "Section H: Electronics & Communication. Metallurgy (Section K) also uses it"],["CCC (Language Lab)", "Main building", "Ground floor", "Communication Skills lab for combined and Metallurgy sections"]];
 function mrender(){
   var q=$("mq").value.trim().toLowerCase();
   var rs=PLACES.filter(function(r){return!q||(r[0]+" "+r[1]+" "+r[2]).toLowerCase().indexOf(q)>-1});
@@ -474,7 +475,7 @@ function mrender(){
 $("mq").oninput=mrender;mrender();
 if(ROOMS.length){
   $("rpanel").style.display="";
-  var rr=function(){var q=$("rq").value.trim().toLowerCase();$("rlist").innerHTML=ROOMS.filter(function(r){return!q||r.join(" ").toLowerCase().indexOf(q)>-1}).slice(0,40).map(function(r){return '<div class="card"><div class="nm">'+esc(r[0])+'</div><div class="meta">'+esc(r[1])+(r[2]?' \u00b7 '+esc(r[2]):'')+(r[3]?' \u00b7 '+esc(r[3]):'')+'</div></div>'}).join("")||'<div class="empty">No room found.</div>'};
+  var rr=function(){var q=$("rq").value.trim().toLowerCase();$("rlist").innerHTML=ROOMS.filter(function(r){var n=function(x){return x.toLowerCase().replace(/[\s-]/g,"")};return!q||n(r.join(" ")).indexOf(n(q))>-1}).slice(0,40).map(function(r){return '<div class="card"><div class="nm">'+esc(r[0])+'</div><div class="meta">'+esc(r[1])+(r[2]?' \u00b7 '+esc(r[2]):'')+(r[3]?' \u00b7 '+esc(r[3]):'')+'</div></div>'}).join("")||'<div class="empty">No room found.</div>'};
   $("rq").oninput=rr;rr();
 }
 
@@ -595,7 +596,7 @@ var CAL=[
 ];
 /* GUIDE: [title, text] */
 var GUIDE=[
- ["Hostel rules","Add hostel timings, visitor rules and room allotment steps here."],
+ ["Hostel rules","• Hostel closing time: Boys 10:00 PM (summer) / 9:00 PM (winter). Girls 7:30 PM (summer) / 7:00 PM (winter).\n• Always carry your ID card.\n• Ragging is banned. It leads to expulsion from the hostel, can lead to expulsion from the institute, and is reported to the police.\n• Smoking, alcohol, narcotics and drugs are not allowed.\n• Hostel students cannot keep motorbikes, cars or other powered vehicles on the premises.\n• You cannot swap rooms after final allotment unless the warden allows it.\n• Overnight guests need the warden's written permission. Meet guests in the canteen. Visitors of the opposite gender can sit in the visitor's lounge for one hour at most.\n• Mess: dinner attendance is compulsory. Absence needs the warden's written permission. No shorts or baniyans. No guests in the mess.\n• Leave the hostel for holidays only after classes end, with the warden's permission.\n• Switch off lights and fans when you leave the room.\n• Fees are paid yearly in advance. Admission total is Rs 10,000: rent 1,200, electricity (minimum) 1,200, water 100, maintenance 1,000, caution money 500 (refundable) and mess advance 6,000 per semester (refundable). Electricity is billed on actual use after each semester.\n• You need a clearance certificate from the warden to get your final exam admit card.\nRules can change. Check with your warden for the latest.","hostel-rules.pdf"],
  ["Mess timings and menu","Add mess timings, fee and menu details here."],
  ["ID card and documents","Add how and where to collect the ID card and which documents to carry."],
  ["Library rules","Add issue limits, timings and membership steps here."],
@@ -609,7 +610,7 @@ var CONTACTS=[
  /* add more: ["Hostel warden","98XXXXXXXX","Boys hostel"] */
 ];
 /* CLUBS: [name, type, details, link] */
-var CLUBS=[];
+var CLUBS=[["The Technocracy", "Under CDC", "In charge: Dr. S. Bhowmick, Mechanical dept. sbhowmick.mech@nitrr.ac.in · 9575955040", "mailto:sbhowmick.mech@nitrr.ac.in"], ["Robotics Club", "Under CDC", "In charge: Dr. Rajesh Doriya, Information Technology dept. rajdor.it@nitrr.ac.in · 7805984189", "mailto:rajdor.it@nitrr.ac.in"], ["NITRR Moto Sports", "Under CDC", "In charge: Dr. S.P.S. Matharu, Mechanical dept. spsm.mech@nitrr.ac.in · 9229322422", "mailto:spsm.mech@nitrr.ac.in"], ["Innovation Cell", "Under CDC", "In charge: Dr. Sourabh Gupta, Bio-Medical dept. sgupta.bme@nitrr.ac.in · 7389727963", "mailto:sgupta.bme@nitrr.ac.in"], ["E-Cell", "Under CDC", "In charge: Dr. Chandrakant Thakur, Chemical dept. Contact details to be confirmed.", ""], ["Cultural Committee", "Club or committee", "In charge: Dr. Lata Upadhyay, Bio-Technology dept. lupadhyay.bt@nitrr.ac.in · 09752510082", "mailto:lupadhyay.bt@nitrr.ac.in"], ["Sports Committee", "Club or committee", "In charge: Dr. Rajesh Doriya, Information Technology dept. rajeshdoriya.it@nitrr.ac.in · 7805984189", "mailto:rajeshdoriya.it@nitrr.ac.in"], ["Literary Committee", "Club or committee", "In charge: Dr. Sanjay Kumar, Information Technology dept. sanjaykumar.anjan@gmail.com · 9407714701", "mailto:sanjaykumar.anjan@gmail.com"], ["Click Club", "Club or committee", "In charge: Dr. S. Sanyal, Mechanical dept. ssanyal.mech@nitrr.ac.in · 09826425326", "mailto:ssanyal.mech@nitrr.ac.in"], ["Sahyog, the Mentorship Club", "Club or committee", "In charge: Dr. Ravi K. Jade, Mining dept. ravikjade@gmail.com · 07869481022", "mailto:ravikjade@gmail.com"], ["Raaga, the Music Club", "Club or committee", "In charge: Dr. S. Sanyal, Mechanical dept. ssanyal.mech@nitrr.ac.in · 09826425326", "mailto:ssanyal.mech@nitrr.ac.in"], ["Go Green Club", "Club or committee", "In charge: Dr. D.C. Jhariya, Applied Geology dept. dcjhariya.geo@nitrr.ac.in · 09754244867", "mailto:dcjhariya.geo@nitrr.ac.in"], ["Rajbhasha Samiti", "Club or committee", "In charge: Dr. S.M. Saini, Physics dept. smsaini.phy@nitrr.ac.in · 09179193464", "mailto:smsaini.phy@nitrr.ac.in"], ["TEDxNITRaipur", "Club or committee", "In charge: Dr. Sanjeev Das, Metallurgical and Materials Engg. dept. sdas.met@nitrr.ac.in · 09436735328", "mailto:sdas.met@nitrr.ac.in"], ["NCC", "Club or committee", "In charge: Dr. Neeraj Manhas, Mathematics dept. nmanhas.maths@nitrr.ac.in · 7006143838", "mailto:nmanhas.maths@nitrr.ac.in"], ["Dance Club", "Club or committee", "In charge: Dr. Moksha Singh, Humanities and Social Sciences dept. mokshassingh@gmail.com · 09977958789", "mailto:mokshassingh@gmail.com"], ["Interact Club", "Club or committee", "In charge: Dr. Ayush Khare, Physics dept. akhare.phy@nitrr.ac.in · 9425213445", "mailto:akhare.phy@nitrr.ac.in"], ["Abhinay", "Club or committee", "In charge: Dr. Govardhan Bhat, Civil dept. gov.ce@nitrr.ac.in · 7773835379", "mailto:gov.ce@nitrr.ac.in"], ["NSS", "Club or committee", "In charge: Dr. Govardhan Bhat, Civil dept. gov.ce@nitrr.ac.in · 7773835379", "mailto:gov.ce@nitrr.ac.in"], ["SPIC MACAY", "Club or committee", "In charge: Dr. Ayush Khare, Physics dept. akhare.phy@nitrr.ac.in · 9425213445", "mailto:akhare.phy@nitrr.ac.in"], ["Ethics Club", "Club or committee", "In charge: Dr. Lalit Kumar Sahu, Electrical dept. lkumar.ele@nitrr.ac.in · 9752314242", "mailto:lkumar.ele@nitrr.ac.in"], ["UBA (Unnat Bharat Abhiyan)", "Club or committee", "In charge: Dr. Sudhakar Pandey, Information Technology dept. uba@nitrr.ac.in · 7974763176", "mailto:uba@nitrr.ac.in"], ["Finance & Consulting Club", "Club or committee", "In charge: Dr. A.K. Tiwari, Humanities and Social Sciences dept. aktiwari.eng@nitrr.ac.in · 9424668749", "mailto:aktiwari.eng@nitrr.ac.in"]];
 /* PLACE: [title, details, link] */
 var PLACE=[
  ["Resume checklist","One page, clear projects and skills, no spelling mistakes, links that work.",""],
@@ -628,11 +629,11 @@ function urender(){
   return n[3]?'<a class="card" href="'+esc(n[3])+'" target="_blank" rel="noopener">'+c+'</a>':'<div class="card">'+c+'</div>';
  }).join(""):uempty("No notices yet.");
  $("u_cal").innerHTML=CAL.map(function(r){return ucard(r[0],r[1],r[2],"Open")}).join("");
- $("u_guide").innerHTML=GUIDE.map(function(g){return '<details><summary>'+esc(g[0])+'</summary><p>'+esc(g[1])+'</p></details>'}).join("");
+ $("u_guide").innerHTML=GUIDE.map(function(g){return '<details><summary>'+esc(g[0])+'</summary><p>'+esc(g[1]).replace(/\n/g,'<br>')+'</p>'+(g[2]?'<p><a href="'+esc(g[2])+'" target="_blank" rel="noopener">Open the full rules (PDF)</a></p>':'')+'</details>'}).join("");
  $("u_contacts").innerHTML=CONTACTS.map(function(c){
   return '<a class="card" href="tel:'+esc(c[1])+'"><div class="top"><span class="nm">'+esc(c[0])+'</span><span class="roll">'+esc(c[1])+'</span></div><div class="meta">'+esc(c[2])+'</div><div class="chips"><span class="chip cat">Call</span></div></a>';
  }).join("");
- $("u_clubs").innerHTML=CLUBS.length?CLUBS.map(function(c){return ucard(c[0]+" \u00b7 "+c[1],c[2],c[3],"Know more")}).join(""):uempty("Club list coming soon.");
+ $("u_clubs").innerHTML=CLUBS.length?CLUBS.map(function(c){return ucard(c[0]+" \u00b7 "+c[1],c[2],c[3],"Email in-charge")}).join(""):uempty("Club list coming soon.");
  $("u_place").innerHTML=PLACE.map(function(r){return ucard(r[0],r[1],r[2],"Open")}).join("");
  $("u_help").innerHTML=ucard("Follow us on Instagram","@studentcorner.official4 \u00b7 updates, notes and notices","https://www.instagram.com/studentcorner.official4","Open Instagram")+ucard("Share your papers & notes","Send question papers or notes for juniors",FORM_URL,"Open form")+ucard("Feedback / report wrong info","Tell us what is missing or incorrect",FEEDBACK_URL,"Open form");
  $("u_install").innerHTML='<div class="card" style="margin-top:10px"><div class="meta"><b>Android (Chrome):</b> tap <b>Install app</b> at the top of the page, or the three-dot menu, then <b>Install app</b> / <b>Add to Home screen</b>.<br><b>iPhone (Safari):</b> tap the Share icon, then <b>Add to Home Screen</b>.</div></div>';
