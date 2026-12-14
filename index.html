@@ -5,6 +5,13 @@
 <title>STUDENT CORNER</title>
 <meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory and a PYQs section of previous year question papers (mid sem and end sem) by subject and year. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f5bea">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Student Corner">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#18202f;--muted:#667085;--accent:#2f5bea;--accent-t:#fff;--line:#e2e6ef;--chip:#eaf0ff;--chipt:#2446b8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -116,6 +123,11 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 #uv details p{margin:8px 0 0;color:var(--muted);font-size:.88rem}
 #uv a.card{display:block;text-decoration:none;color:inherit}
 
+/* ---- app bar: Instagram + install ---- */
+.appbar{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.appbar a,.appbar button{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:650;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.appbar a.ig{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4);color:#fff;border:0}
+.appbar button.inst{background:var(--accent);color:var(--accent-t);border:0}
 /* ---- v8: Attendance tab ---- */
 #t8{--c:#0ea5e9;font-size:clamp(.55rem,2.7vw,.72rem)}#av{--sec:#0ea5e9}
 #av{--accent:var(--sec);--chip:color-mix(in srgb,var(--sec) 18%,transparent);--chipt:var(--sec)}
@@ -147,6 +159,7 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 <div class="wrap">
   <h1>Student Corner</h1>
   <p class="sub">Students (1st Year B.Tech 2026), faculty directory, PYQs, notes, campus map and SPI/CPI calculator</p>
+  <div class="appbar"><a class="ig" href="https://www.instagram.com/studentcorner.official4" target="_blank" rel="noopener">Follow on Instagram</a><button class="inst" id="instbtn" style="display:none">Install app</button></div>
   <input type="search" id="gs" placeholder="Search PYQs, notes, places…" autocomplete="off" style="margin:6px 0 10px">
   <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button><button class="tab" id="t6">SPI/CPI</button><button class="tab" id="t7">Updates</button><button class="tab" id="t8">Attendance</button></div>
 
@@ -620,8 +633,8 @@ function urender(){
  }).join("");
  $("u_clubs").innerHTML=CLUBS.length?CLUBS.map(function(c){return ucard(c[0]+" \u00b7 "+c[1],c[2],c[3],"Know more")}).join(""):uempty("Club list coming soon.");
  $("u_place").innerHTML=PLACE.map(function(r){return ucard(r[0],r[1],r[2],"Open")}).join("");
- $("u_help").innerHTML=ucard("Share your papers & notes","Send question papers or notes for juniors",FORM_URL,"Open form")+ucard("Feedback / report wrong info","Tell us what is missing or incorrect",FEEDBACK_URL,"Open form");
- $("u_install").innerHTML='<div class="card" style="margin-top:10px"><div class="meta"><b>Android (Chrome):</b> tap the three-dot menu, then <b>Add to Home screen</b>.<br><b>iPhone (Safari):</b> tap the Share icon, then <b>Add to Home Screen</b>.</div></div>';
+ $("u_help").innerHTML=ucard("Follow us on Instagram","@studentcorner.official4 \u00b7 updates, notes and notices","https://www.instagram.com/studentcorner.official4","Open Instagram")+ucard("Share your papers & notes","Send question papers or notes for juniors",FORM_URL,"Open form")+ucard("Feedback / report wrong info","Tell us what is missing or incorrect",FEEDBACK_URL,"Open form");
+ $("u_install").innerHTML='<div class="card" style="margin-top:10px"><div class="meta"><b>Android (Chrome):</b> tap <b>Install app</b> at the top of the page, or the three-dot menu, then <b>Install app</b> / <b>Add to Home screen</b>.<br><b>iPhone (Safari):</b> tap the Share icon, then <b>Add to Home Screen</b>.</div></div>';
 }
 urender();
 
@@ -791,6 +804,13 @@ $("adopts").onclick=function(e){
   if(sc){AT.sec=sc;asave();arender()}else if(bt){AT.bt=+bt;asave();arender()}
 };
 arender();
+
+/* ---- install as app (Chrome) ---- */
+var DEFER=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();DEFER=e;$("instbtn").style.display=""});
+$("instbtn").onclick=function(){if(!DEFER)return;DEFER.prompt();DEFER.userChoice.then(function(){DEFER=null;$("instbtn").style.display="none"})};
+window.addEventListener("appinstalled",function(){DEFER=null;$("instbtn").style.display="none"});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 
 var st=parseInt(ls("sc_tab"),10);if(st>=1&&st<=8)tab(st);
 })();
