@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>STUDENT CORNER</title>
-<meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory and a PYQs section of previous year question papers (mid sem and end sem) by subject and year. Also has an arcade tab with live multiplayer games (Backlog Runner, Scary Teacher, Gun Arena) where other players appear live and scores go to a shared leaderboard. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
+<meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory and a PYQs section of previous year question papers (mid sem and end sem) by subject and year. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2f5bea">
+<meta name="theme-color" content="#2563eb">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Student Corner">
@@ -164,67 +164,183 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 #xv .ask{display:flex;gap:6px;margin-top:10px}#xv .ask button{white-space:nowrap}
 #xv details{margin-top:8px}#xv summary{cursor:pointer;color:var(--sec);font-weight:650}
 .xb{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.xb i{display:block;height:100%;background:var(--sec)}
+/* ---- v10: chatbot ---- */
+#xv .cbtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#xv .aiqs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#xv .aiqb{background:var(--chip);border:0;border-radius:999px;padding:7px 13px;font-weight:700;font-size:.82rem;color:var(--sec)}
+#cb_log{max-height:62vh;min-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0;padding-right:2px}
+.aim{padding:10px 12px;border-radius:12px;font-size:.92rem;line-height:1.5;max-width:96%;overflow-wrap:anywhere}
+.aiu{align-self:flex-end;background:var(--sec);color:#fff}
+.aia{align-self:flex-start;background:var(--bg);border:1px solid var(--line);width:100%}
+.aim p{margin:0 0 8px}.aim p:last-child{margin-bottom:0}
+.aim h4{margin:10px 0 4px;font-size:.95rem}
+.aim ul,.aim ol{margin:4px 0 8px 18px;padding:0}.aim li{margin:2px 0}
+.aim code{background:var(--chip);padding:0 4px;border-radius:4px;font-size:.85em}
+.aim pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;overflow-x:auto;margin:6px 0}
+.aim pre code{background:none;padding:0}
+.tw{overflow-x:auto;margin:6px 0}
+.aim table{border-collapse:collapse;font-size:.82rem;min-width:100%}
+.aim th,.aim td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.aim th{background:var(--chip);color:var(--sec)}
+.cbact{display:flex;gap:6px;margin-top:8px}.cbact button{padding:4px 10px;font-size:.78rem}
+.airow{display:flex;gap:8px;align-items:flex-end}
+.airow textarea{flex:1;min-height:44px;max-height:120px;resize:vertical;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+#xv button.aisend{background:var(--sec);color:#fff;border:0;padding:11px 16px;font-weight:700}
+#xv details.panel>summary{color:var(--text)}
 
-/* ---- v10: NITRR Gaming Zone ---- */
-#t10{--c:#f59e0b;grid-column:1/-1}
-#zv .panel{border-top:4px solid #f59e0b}
-#zhud{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;font-weight:700;font-size:.88rem;font-variant-numeric:tabular-nums;margin-bottom:8px}
-#zhud button,.zrow button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:5px 10px}
-#zob{font-size:.82rem;color:var(--muted);text-align:center;margin:0 0 8px}
-#zg.off,#zs.off,#zq.off{display:none}
-#zwrap{position:relative;max-width:480px;margin:0 auto}
-#zc{display:block;width:100%;height:auto;border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid #0b2a6f;background:#357f45}
-#zt{position:absolute;left:8px;right:8px;top:8px;pointer-events:none;display:flex;flex-direction:column;gap:6px;align-items:center}
-#zt div{background:rgba(11,42,111,.94);color:#fff;border-radius:99px;padding:6px 14px;font-size:.82rem;font-weight:700;animation:zp .35s}
-@keyframes zp{from{transform:translateY(-10px) scale(.9);opacity:0}}
-@keyframes zf{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes zg{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,.6)}50%{box-shadow:0 0 0 10px rgba(245,179,1,0)}}
-.zbox{max-width:480px;margin:0 auto;background:linear-gradient(160deg,#0b2a6f,#1d4ed8 62%,#7c3aed);color:#fff;border-radius:18px;padding:18px 16px;text-align:center}
-.zlogo{font-size:1.65rem;font-weight:900;letter-spacing:.03em;line-height:1.1;background:linear-gradient(90deg,#fde047,#fff,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent;animation:zf 3s ease-in-out infinite}
-.zsub{opacity:.85;font-size:.85rem;margin:4px 0 14px}
-.zbtns{display:grid;gap:8px}
-.zb{display:block;width:100%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;border-radius:14px;padding:11px;font-weight:800;font-size:1rem;transition:transform .12s,background .12s}
-.zb:active{transform:scale(.97)}.zb:hover{background:rgba(255,255,255,.24)}
-.zb small{display:block;font-weight:500;opacity:.8;font-size:.75rem;margin-top:2px}
-.zb.go{background:#f5b301;color:#1b1b1b;border:0;animation:zg 2s infinite}
-.zbox .zrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.zbox .zrow button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
-.zbox .zrow button.sel{background:#f5b301;color:#111;border-color:#f5b301}
-.zbox .zrow button:disabled{opacity:.5}
-.zst{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0;font-weight:700}
-.zst div{background:rgba(255,255,255,.12);border-radius:10px;padding:6px}
-.zst small{display:block;font-weight:500;opacity:.8;font-size:.7rem}
-.zl{text-align:left;font-size:.88rem;line-height:1.5;margin:8px 0}
-.zl li{margin:3px 0}
-.zbd{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left}
-.zbd div{background:rgba(255,255,255,.12);border-radius:10px;padding:8px;font-size:.78rem}
-.zbd div.lk{opacity:.4;filter:grayscale(1)}
-.zbd b{display:block;font-size:.88rem}
-.zbox input{width:100%;margin:8px 0;text-align:center;background:rgba(255,255,255,.95);color:#111}
-#zq{max-width:480px;margin:10px auto 0;background:var(--card);border:2px solid #f59e0b;border-radius:16px;padding:14px}
-.zqc{font-size:.72rem;font-weight:800;color:#f59e0b;text-transform:uppercase;letter-spacing:.06em}
-.zqq{font-weight:700;font-size:1.02rem;margin:6px 0 10px}
-.zqb{display:grid;gap:7px}
-.zqb button{text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-weight:600}
-.zqb button.ok{background:#16a34a;color:#fff;border-color:#16a34a}.zqb button.no{background:#dc2626;color:#fff;border-color:#dc2626}
-.zbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.zbar i{display:block;height:100%;width:100%;background:#f59e0b}
-.zqe{font-size:.85rem;margin-top:8px;min-height:1.2em}
-
-#zx.off{display:none}
-.xh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;margin-bottom:6px}
-.xh button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:5px 10px}
+/* ===== v11: premium dashboard redesign (blue & white) ===== */
+:root{--bg:#f3f7ff;--card:#fff;--text:#0f1b3d;--muted:#5b6b8c;--accent:#2563eb;--accent-t:#fff;--line:#e1e9f7;--chip:#e8f0ff;--chipt:#1d4ed8;
+--brand:#2563eb;--sky:#38bdf8;--sh:0 1px 2px rgba(15,27,61,.05),0 10px 28px rgba(37,99,235,.08);--sh2:0 2px 4px rgba(15,27,61,.06),0 18px 38px rgba(37,99,235,.17)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--brand:#6b9bff;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28);--sh2:0 2px 4px rgba(0,0,0,.35),0 18px 38px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--brand:#6b9bff;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28);--sh2:0 2px 4px rgba(0,0,0,.35),0 18px 38px rgba(0,0,0,.4)}
+body{background:radial-gradient(900px 420px at 88% -90px,color-mix(in srgb,var(--brand) 15%,transparent),transparent),radial-gradient(700px 380px at -10% 0,color-mix(in srgb,var(--sky) 18%,transparent),transparent),var(--bg) no-repeat;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;padding:14px 14px 120px!important}
+.wrap>.tabs{display:none!important}
+/* calm, readable headings everywhere (replaces the rainbow headings) */
+h1,h2,h3,.panel>b,#plist>.meta,#nlist>.meta{background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important;color:var(--text)!important;text-transform:none!important;letter-spacing:-.01em!important;text-align:left}
+.panel>b,#plist>.meta,#nlist>.meta{font-size:1.05rem!important;font-weight:800!important}
+label{text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:.78rem}
+.tab{text-transform:none!important;letter-spacing:0!important}
+#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv{--sec:#2563eb;animation:vin .3s ease both}
+#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv{--accent:var(--sec);--chip:color-mix(in srgb,var(--sec) 14%,transparent);--chipt:var(--sec)}
+#xv{--sec:#2563eb}
+.panel{border-radius:20px;box-shadow:var(--sh);border-color:var(--line)}
+.card{border-radius:16px}
+#kbar{bottom:96px!important}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* hero */
+#hero{animation:up .5s both}
+.hr-top{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:0 0 auto;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 10px 22px rgba(37,99,235,.38)}
+.logo svg{width:28px;height:28px}
+#hero h1{font-size:clamp(1.4rem,6vw,1.9rem);font-weight:800;margin:0;line-height:1.1;display:block}
+#hero .sub{margin:3px 0 0;text-align:left;font-size:.82rem}
+.lead{margin:16px 2px 14px;font-size:clamp(1.05rem,4.4vw,1.3rem);font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.lead em{font-style:normal;color:var(--brand)}
+.sbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 16px;box-shadow:var(--sh);transition:box-shadow .2s,border-color .2s}
+.sbox:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent),var(--sh)}
+.sbox svg{width:22px;height:22px;color:var(--brand);flex:0 0 auto}
+.sbox input{border:0!important;background:transparent!important;padding:17px 0!important;font-size:1rem;outline:none!important;min-width:0;box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 6px;text-align:center;box-shadow:var(--sh)}
+.stat b{display:block;font-size:1.2rem;font-weight:800;color:var(--brand)}
+.stat span{font-size:.72rem;color:var(--muted)}
+#hero .appbar{margin:12px 0 0}
+.appbar a,.appbar button{box-shadow:var(--sh)}
+.appbar a.ig{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.appbar a.ig::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)}
+.appbar button.inst{background:var(--brand);color:#fff}
+/* home dashboard */
+#hv{margin-top:20px}
+.zone{margin-bottom:24px;scroll-margin-top:14px;animation:up .55s both}
+.zone:nth-child(2){animation-delay:.07s}.zone:nth-child(3){animation-delay:.14s}.zone:nth-child(4){animation-delay:.21s}.zone:nth-child(5){animation-delay:.28s}
+.zh{display:flex;align-items:center;gap:12px;margin:0 2px 12px}
+.zi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--chip);color:var(--brand);flex:0 0 auto}
+.zi svg{width:22px;height:22px}
+.zh h2{font-size:1.12rem;font-weight:800;margin:0}
+.zh p{margin:1px 0 0;font-size:.8rem;color:var(--muted)}
+.zg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);color:var(--text);text-align:left;text-decoration:none;cursor:pointer;min-width:0;transition:transform .2s,box-shadow .2s,border-color .2s}
+.fc:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+.fc:active{transform:scale(.97)}
+.fc:focus-visible,#bnav button:focus-visible,#fbar button:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:2px}
+.fc .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto;color:var(--brand);background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,transparent),color-mix(in srgb,var(--sky) 24%,transparent))}
+.fc .ic svg{width:25px;height:25px}
+.fc b{display:block;font-size:.98rem;font-weight:750;line-height:1.2}
+.fc small{display:block;margin-top:3px;font-size:.78rem;line-height:1.35;color:var(--muted)}
+.fc .go{position:absolute;right:14px;top:18px;width:18px;height:18px;color:var(--muted);opacity:.6;transition:transform .2s,opacity .2s}
+.fc:hover .go{transform:translateX(3px);opacity:1}
+.fc.wide,.fc.feat{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
+.fc.wide .go,.fc.feat .go{position:static;margin-left:auto}
+.fc.feat{color:#fff;border:0;background:linear-gradient(135deg,#1e40af,#2563eb 55%,#38bdf8);box-shadow:0 14px 32px rgba(37,99,235,.36)}
+.fc.feat:hover{box-shadow:0 18px 40px rgba(37,99,235,.46)}
+.fc.feat .ic{background:rgba(255,255,255,.2);color:#fff}
+.fc.feat small{color:rgba(255,255,255,.9)}
+.fc.feat .go{color:#fff;opacity:.95}
+.fc .tag{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:rgba(255,255,255,.22);padding:2px 9px;border-radius:99px;margin-bottom:5px}
+.fc.game{color:#fff;border:0;background:linear-gradient(135deg,#0b1b4d,#1d3fa8 60%,#2563eb)}
+.fc.game .ic{background:rgba(255,255,255,.14);color:#ffd166}
+.fc.game small{color:rgba(255,255,255,.85)}
+.fc.game .go{color:#fff}
+.fc.game .tag{background:#ffd166;color:#3a2600}
+/* inner-page top bar */
+#fbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:8px;padding:10px 2px;margin:0 0 8px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#fbar button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:14px;padding:9px 13px;font-weight:700;box-shadow:var(--sh)}
+#fbar button svg{width:18px;height:18px}
+#fbar b{flex:1;text-align:center;font-size:1.02rem;font-weight:800;text-transform:none}
+#gv{margin-top:16px}
+/* bottom navigation */
+#bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100% - 20px));z-index:40;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 14px 38px rgba(15,27,61,.2)}
+#bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--muted);padding:8px 2px 7px;border-radius:20px;font-size:.66rem;font-weight:700;transition:background .2s,color .2s}
+#bnav button svg{width:22px;height:22px;transition:transform .2s}
+#bnav button.on{background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand)}
+#bnav button.on svg{transform:translateY(-1px) scale(1.08)}
+@media (min-width:900px){
+  .wrap{max-width:1040px}
+  #hv{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;align-items:start}
+  #hero{max-width:760px}
+  #sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv,#fbar,#gv{max-width:860px;margin-left:auto;margin-right:auto}
+  .fc{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.go svg{width:18px;height:18px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Student Corner</h1>
-  <p class="sub">Students (1st Year B.Tech 2026), faculty directory, PYQs, notes, campus map and SPI/CPI calculator</p>
-  <div class="appbar"><a class="ig" href="https://www.instagram.com/studentcorner.official4" target="_blank" rel="noopener">Follow on Instagram</a><button class="inst" id="instbtn" style="display:none">Install app</button></div>
-  <input type="search" id="gs" placeholder="Search PYQs, notes, places…" autocomplete="off" style="margin:6px 0 10px">
-  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button><button class="tab" id="t6">SPI/CPI</button><button class="tab" id="t7">Updates</button><button class="tab" id="t8">Attendance</button><button class="tab" id="t9">AI Tutor</button><button class="tab" id="t10">🎮 NITRR Gaming Zone</button></div>
+  <header id="hero">
+    <div class="hr-top"><div class="brand"><span class="logo" data-i="cap"></span><div><h1>Student Corner</h1><p class="sub">NIT Raipur · 1st Year B.Tech 2026</p></div></div></div>
+    <p class="tag-line" style="margin:12px 2px 0;font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--muted)">Your Campus. Your Resources. Your Success.</p>
+    <p class="lead">Papers, notes, grades and an AI tutor, <em>all in one place.</em></p>
+    <div class="sbox"><span data-i="search" style="display:grid"></span><input type="search" id="gs" placeholder="Search PYQs, notes, places…" autocomplete="off" aria-label="Search PYQs, notes and campus places"></div>
+    <div class="stats"><div class="stat"><b id="n_pyq">-</b><span>Past papers</span></div><div class="stat"><b id="n_notes">-</b><span>Study notes</span></div><div class="stat"><b id="n_stu">-</b><span>Students listed</span></div></div>
+    <div class="appbar"><a class="ig" href="https://www.instagram.com/studentcorner.official4" target="_blank" rel="noopener">Follow on Instagram</a><button class="inst" id="instbtn" style="display:none">Install app</button></div>
+  </header>
+  <div id="fbar" style="display:none"><button id="fback" aria-label="Back to home"><span data-i="back" style="display:grid"></span>Home</button><b id="ftitle"></b><button id="fsearch" aria-label="Search"><span data-i="search" style="display:grid"></span></button></div>
+  <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button><button class="tab" id="t6">SPI/CPI</button><button class="tab" id="t7">Updates</button><button class="tab" id="t8">Attendance</button><button class="tab" id="t9">AI Tutor</button><button class="tab" id="t10">Opportunities</button></div>
 
   <div id="gv" style="display:none"></div>
-  <div id="sv">
+  <main id="hv">
+    <section class="zone" id="z-academic">
+      <div class="zh"><span class="zi" data-i="book"></span><div><h2>Academic Zone</h2><p>Papers, notes and faculty</p></div></div>
+      <div class="zg">
+        <button class="fc feat" data-go="3"><span class="ic" data-i="file"></span><span><span class="tag">Featured</span><b>PYQ Library</b><small id="d3">Previous year question papers</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc" data-go="4"><span class="ic" data-i="book"></span><span><b>Notes</b><small id="d4">Study notes shared by students</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc" data-go="2"><span class="ic" data-i="user"></span><span><b>Faculty</b><small>Faculty directory</small></span><span class="go" data-i="next"></span></button>
+      </div>
+    </section>
+    <section class="zone" id="z-perf">
+      <div class="zh"><span class="zi" data-i="chart"></span><div><h2>Performance Zone</h2><p>Track your grades and attendance</p></div></div>
+      <div class="zg">
+        <button class="fc feat" data-go="6"><span class="ic" data-i="calc"></span><span><span class="tag">Featured</span><b>SPI / CPI Calculator</b><small>Work out your semester and cumulative grades</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc wide" data-go="8"><span class="ic" data-i="cal"></span><span><b>Attendance</b><small>Mark classes and stay above the limit</small></span><span class="go" data-i="next"></span></button>
+      </div>
+    </section>
+    <section class="zone" id="z-ai">
+      <div class="zh"><span class="zi" data-i="spark"></span><div><h2>AI &amp; Learning Zone</h2><p>Learn faster with your AI tutor</p></div></div>
+      <div class="zg">
+        <button class="fc feat" data-go="9"><span class="ic" data-i="spark"></span><span><span class="tag">Featured</span><b>AI Assistant</b><small>Solve PYQs, HOTS questions, exam pattern and most repeated topics</small></span><span class="go" data-i="next"></span></button>
+      </div>
+    </section>
+    <section class="zone" id="z-campus">
+      <div class="zh"><span class="zi" data-i="campus"></span><div><h2>Campus Zone</h2><p>Find your way around campus</p></div></div>
+      <div class="zg">
+        <button class="fc" data-go="1"><span class="ic" data-i="users"></span><span><b>Students</b><small>Find batchmates by name and branch</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc" data-go="5"><span class="ic" data-i="map"></span><span><b>Campus Map</b><small>Places, rooms and routes</small></span><span class="go" data-i="next"></span></button>
+      </div>
+    </section>
+    <section class="zone" id="z-community">
+      <div class="zh"><span class="zi" data-i="users"></span><div><h2>Community &amp; Career Zone</h2><p>Clubs, placements, games and more</p></div></div>
+      <div class="zg">
+        <button class="fc wide" data-go="7"><span class="ic" data-i="bell"></span><span><b>Updates</b><small>Latest news, clubs and links</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc wide" data-go="10"><span class="ic" data-i="spark"></span><span><b>Internships &amp; Hackathons</b><small>Find openings, competitions and coding contests</small></span><span class="go" data-i="next"></span></button>
+        <a class="fc wide game" href="game.html"><span class="ic" data-i="game"></span><span><span class="tag">New</span><b>Gaming Zone</b><small>NITRR Campus Legends: run, quiz and compete</small></span><span class="go" data-i="next"></span></a>
+      </div>
+    </section>
+  </main>
+  <div id="sv" style="display:none">
   <div class="panel">
     <input type="text" id="q" placeholder="Type student name…" autocomplete="off">
     <div class="grid">
@@ -347,29 +463,30 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
   </div>
   <div id="xv" style="display:none">
     <div class="panel">
-      <b>AI Study Tutor</b>
+      <div class="cbtop"><b>AI Tutor</b><button id="cb_clear">New chat</button></div>
+      <div class="meta">Select a subject, then tap a button or ask anything. Answers are AI generated: double-check important steps.</div>
+      <div class="grid"><div style="grid-column:1/-1"><label>Subject</label><select id="cb_s"></select></div></div>
+      <div class="meta" id="cb_info"></div>
+      <div class="aiqs" id="cb_q"></div>
+      <div id="cb_log"></div>
+      <div class="airow"><textarea id="cb_t" rows="1" placeholder="Ask any question, or paste a PYQ to solve…"></textarea><button class="aisend" id="cb_send">Send</button><button id="cb_stop" style="display:none">Stop</button></div>
+      <div class="meta" style="margin-top:8px">Chances are estimates from how often topics appeared in the papers, not guarantees.</div>
+    </div>
+    <details class="panel" id="xoff"><summary><b>Offline helper</b> (works without AI)</summary><div style="margin-top:8px">
+      <b>Quick tips</b>
       <div class="meta">Pick a subject, then tap what you need. Or type a question / paste a PYQ.</div>
       <div class="grid"><div><label>Subject</label><select id="xsub"></select></div><div><label>Exam</label><select id="xex"><option value="">Any</option><option>Mid Sem</option><option>End Sem</option></select></div></div>
       <div class="xm" id="xm"><button data-m="best">Best paper</button><button data-m="hot">Hot topics</button><button data-m="solve">Solve in steps</button><button data-m="extra">Extra questions</button><button data-m="hots">HOTS</button><button data-m="plan">1-day plan</button></div>
       <div class="ask"><input id="xq" placeholder="e.g. how to solve eigenvalues…" autocomplete="off"><button id="xgo">Ask</button></div>
       <div class="meta" style="margin-top:8px">Chances are estimates from the syllabus pattern and the papers listed in this app. They are not read from the PDFs.</div>
     </div>
-    <div id="xout"></div>
+    <div id="xout"></div></details>
   </div>
-  <div id="zv" style="display:none">
-    <div class="panel">
-      <b>NITRR Gaming Zone</b>
-      <div class="meta">Campus Quest: explore the campus, collect coins, beat the quizzes and dodge the F-grade backlogs.</div>
-      <div id="zs" style="margin-top:10px"></div>
-      <div id="zg" class="off" style="margin-top:10px">
-        <div id="zhud"><span id="zl"></span><span id="zsc"></span><span id="zco"></span><span id="ztm"></span><span id="zlv"></span><span><button id="zmu" aria-label="Sound">🔊</button> <button id="zpa" aria-label="Pause">⏸</button></span></div>
-        <div id="zob"></div>
-        <div id="zwrap"><canvas id="zc" width="480" height="540"></canvas><div id="zt"></div></div>
-        <div class="meta" style="text-align:center;margin-top:8px">Move: WASD / arrows, or touch and drag on the map · Pause: P / Esc</div>
-      </div>
-      <div id="zq" class="off"></div>
-      <div id="zx" class="off" style="margin-top:10px"><div class="xh"><span id="xa"></span><span id="xb"></span><span id="xcn"></span><button id="xpa" aria-label="Pause">⏸</button></div><div id="xm" class="meta" style="text-align:center;min-height:1.3em;margin:0 0 6px"></div><div style="max-width:480px;margin:0 auto"><canvas id="xc" width="480" height="540" style="display:block;width:100%;height:auto;border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid #0b2a6f;background:#111"></canvas></div><div class="meta" id="xi" style="text-align:center;margin-top:8px"></div></div>
+  <div id="ov" style="display:none">
+    <div class="panel"><b>Internships &amp; hackathons</b><div class="meta">Trusted platforms to find openings. Deadlines change often, so always check the official page before applying.</div>
+      <div class="tabs" id="otabs" style="margin:12px 0 0"><button class="tab on" data-o="">All</button><button class="tab" data-o="Internships">Internships</button><button class="tab" data-o="Hackathons">Hackathons</button><button class="tab" data-o="Contests">Coding contests</button></div>
     </div>
+    <div id="olist"></div>
   </div>
   <div id="uv" style="display:none">
     <div class="panel"><b>Notices &amp; updates</b><div class="meta">Latest news for students</div><div id="u_notices" style="margin-top:10px"></div></div>
@@ -385,6 +502,14 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
   <footer class="credit" style="margin-top:4px">MADE BY <a href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener"><b>ARYAN TRIPATHI</b></a></footer>
 </div>
 
+<nav id="bnav" aria-label="Main navigation">
+  <button data-z="home" class="on"><span data-i="home" style="display:grid"></span>Home</button>
+  <button data-z="z-academic"><span data-i="book" style="display:grid"></span>Academic</button>
+  <button data-z="z-perf"><span data-i="chart" style="display:grid"></span>Perform</button>
+  <button data-z="z-ai"><span data-i="spark" style="display:grid"></span>AI</button>
+  <button data-z="z-campus"><span data-i="campus" style="display:grid"></span>Campus</button>
+  <button data-z="z-community"><span data-i="users" style="display:grid"></span>Community</button>
+</nav>
 <script>
 var D=[["26111001","ABHISHEK KUMAR","BIO MEDICAL ENGINEERING","MALE","SC"],["26111002","ABHISHEK SONI","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111003","ADDEPALLI DIVYA SOJITA","BIO MEDICAL ENGINEERING","FEMALE","OBC"],["26111004","ADITYA","BIO MEDICAL ENGINEERING","MALE","SC"],["26111005","ADITYA AGRAWAL","BIO MEDICAL ENGINEERING","MALE","Open"],["26111006","AFIF HOSSAIN","BIO MEDICAL ENGINEERING","MALE","Open"],["26111007","AJAY KUMAR","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111008","ALEESHA SINGH YADUVANSHI","BIO MEDICAL ENGINEERING","FEMALE","Open"],["26111009","ANIKET GOVIND GORE","BIO MEDICAL ENGINEERING","MALE","GEN-EWS"],["26111010","ANISH JOSHI","BIO MEDICAL ENGINEERING","MALE","SC"],["26111011","ANSHU","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111012","ANSUMKUMAR HARICHANDRA SARVE","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111013","ARADHY DWIVEDI","BIO MEDICAL ENGINEERING","MALE","Open"],["26111014","ASEEM TIGGA","BIO MEDICAL ENGINEERING","MALE","ST"],["26111015","ASHISH DIWAN","BIO MEDICAL ENGINEERING","MALE","Open"],["26111016","AYAN RAJ","BIO MEDICAL ENGINEERING","MALE","Open"],["26111017","AYUSH BIMAL","BIO MEDICAL ENGINEERING","MALE","UR"],["26111018","AYUSH PAUL MINJ","BIO MEDICAL ENGINEERING","MALE","ST"],["26111019","AYUSH SINGH","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111020","BHAVISHA SINHA","BIO MEDICAL ENGINEERING","FEMALE","OBC"],["26111021","BHUKYA HOMESH NAIK","BIO MEDICAL ENGINEERING","MALE","ST"],["26111022","CHANDRESH SAHU","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111023","CHIRAG KHATKAR","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111024","DEVDUTT GOSWAMI","BIO MEDICAL ENGINEERING","MALE","GEN-EWS"],["26111025","DILKHUSH MEENA","BIO MEDICAL ENGINEERING","MALE","ST"],["26111026","GEETIKA POTNURU","BIO MEDICAL ENGINEERING","FEMALE","Open"],["26111027","GUGAN KALPANA MURUGESAN","BIO MEDICAL ENGINEERING","MALE","Open"],["26111028","HARSHIT KUMAR UPADHYAY","BIO MEDICAL ENGINEERING","MALE","GEN-EWS"],["26111029","HIMANSHU SAHU","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111030","KAMRAN MARKANDE","BIO MEDICAL ENGINEERING","MALE","SC"],["26111031","KEERTHIPATI PRANAVI","BIO MEDICAL ENGINEERING","FEMALE","SC"],["26111032","KHUSHI NARWAR","BIO MEDICAL ENGINEERING","FEMALE","Open"],["26111033","KRANTI KUMAR BANDHE","BIO MEDICAL ENGINEERING","MALE","SC"],["26111034","KRUTI KUKREJA","BIO MEDICAL ENGINEERING","FEMALE","Open"],["26111035","MAYANK NIRMALKAR","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111036","MOHIT JAIN","BIO MEDICAL ENGINEERING","MALE","Open"],["26111037","MS DIVYANSH RAJ PAL","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111038","MUSKAN","BIO MEDICAL ENGINEERING","FEMALE","OBC"],["26111039","NEELAM CHANDRAKAR","BIO MEDICAL ENGINEERING","FEMALE","OBC"],["26111040","NISHIKA KATARE","BIO MEDICAL ENGINEERING","FEMALE","SC"],["26111041","OM AGRAWAL","BIO MEDICAL ENGINEERING","MALE","Open"],["26111042","OM CHANDRAKAR","BIO MEDICAL ENGINEERING","MALE","SC"],["26111043","OM PRAKASH CHOUDHARY","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111044","OMKAR TIWARI","BIO MEDICAL ENGINEERING","MALE","GEN-EWS"],["26111045","PALASH TIWARI","BIO MEDICAL ENGINEERING","MALE","Open"],["26111046","PALIVELA BHARGAVI","BIO MEDICAL ENGINEERING","FEMALE","OBC-PwD"],["26111047","PANKAJ","BIO MEDICAL ENGINEERING","MALE","SC"],["26111048","PRANJAL DUBEY","BIO MEDICAL ENGINEERING","MALE","Open"],["26111049","PRASHANT SRIVASTAVA","BIO MEDICAL ENGINEERING","MALE","Open"],["26111050","PRASHIK AVINASH KATARE","BIO MEDICAL ENGINEERING","MALE","SC"],["26111051","PUSHKARAKSH DWIVEDI","BIO MEDICAL ENGINEERING","MALE","Open"],["26111052","RISHIKESH SUMAN","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111053","RIYA JAISWAL","BIO MEDICAL ENGINEERING","FEMALE","OBC"],["26111054","SACHIN KUMAR","BIO MEDICAL ENGINEERING","MALE","GEN-EWS"],["26111055","SAHIL PRAJAPAT","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111056","SAKSHI PATEL","BIO MEDICAL ENGINEERING","FEMALE","OBC"],["26111057","SATYAM PATEL","BIO MEDICAL ENGINEERING","MALE","Open"],["26111058","SATYENDRA PRATAP YADAV","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111059","SHALU","BIO MEDICAL ENGINEERING","FEMALE","GEN-EWS"],["26111060","SHRAVANI AJIT GHODESWAR","BIO MEDICAL ENGINEERING","FEMALE","SC"],["26111061","SHREESHANTH MALGE","BIO MEDICAL ENGINEERING","MALE","ST"],["26111062","SHUBHAM","BIO MEDICAL ENGINEERING","MALE","GEN-EWS"],["26111063","SHUBHAM JAISWAL","BIO MEDICAL ENGINEERING","MALE","OBC"],["26111064","SUMAN MAITY","BIO MEDICAL ENGINEERING","MALE","Open"],["26111065","SYED AMEER SHAHID","BIO MEDICAL ENGINEERING","MALE","UR"],["26111066","TANUSHREE DAHARWAL","BIO MEDICAL ENGINEERING","FEMALE","Open"],["26111067","TUSHAR UPADHYAY","BIO MEDICAL ENGINEERING","MALE","Open"],["26111068","UMANG TIWARI","BIO MEDICAL ENGINEERING","MALE","Open"],["26111069","VINAY KUMAR PANDEY","BIO MEDICAL ENGINEERING","MALE","GEN-EWS"],["26111070","VINOD KUMAR","BIO MEDICAL ENGINEERING","MALE","ST"],["26111071","VIPUL CHOUDHARY","BIO MEDICAL ENGINEERING","MALE","Open"],["26111072","VRISHANK KIRAN NANDANWAR","BIO MEDICAL ENGINEERING","MALE","Open"],["26111073","YOTISH BHASKAR","BIO MEDICAL ENGINEERING","MALE","SC"],["26112001","AADITYA TIWARY","BIO TECHNOLOGY","MALE","Open"],["26112002","AAKASH JHA","BIO TECHNOLOGY","MALE","Open"],["26112003","ABHAY SAHU","BIO TECHNOLOGY","MALE","OBC"],["26112004","ABHAY TIWARI","BIO TECHNOLOGY","MALE","Open"],["26112005","ABHINAV KUMAR","BIO TECHNOLOGY","MALE","Open"],["26112006","ADVIKA KARUNAA","BIO TECHNOLOGY","FEMALE","Open"],["26112007","AKANKSHA AMBADE","BIO TECHNOLOGY","FEMALE","SC"],["26112008","AKANSHYA SINGH","BIO TECHNOLOGY","FEMALE","Open"],["26112009","AMAN KUMAR","BIO TECHNOLOGY","MALE","SC"],["26112010","ANMOL CHIRAG TIGGA","BIO TECHNOLOGY","MALE","ST"],["26112011","ANUBHAV GAVEL","BIO TECHNOLOGY","MALE","Open"],["26112012","ARJUN SINHA","BIO TECHNOLOGY","MALE","GEN-EWS"],["26112013","ASHISH BAIRAGI","BIO TECHNOLOGY","MALE","OBC"],["26112014","ATHARV CHANDRAKAR","BIO TECHNOLOGY","MALE","OBC"],["26112015","AYUSH KUMAR DAHARIYA","BIO TECHNOLOGY","MALE","SC"],["26112016","AYUSH SONI","BIO TECHNOLOGY","MALE","Open"],["26112017","BHUKYA POOJITHA","BIO TECHNOLOGY","FEMALE","ST"],["26112018","BHUPENDRA PATEL","BIO TECHNOLOGY","MALE","OBC"],["26112019","DAISY CHANDRA","BIO TECHNOLOGY","FEMALE","OBC"],["26112020","DANVAND KRISHNA K.S.","BIO TECHNOLOGY","MALE","OBC"],["26112021","DEEMON NAGDEVE","BIO TECHNOLOGY","MALE","SC"],["26112022","DHAIRYA KASAR","BIO TECHNOLOGY","MALE","OBC"],["26112023","DIBYANSHU VERMA","BIO TECHNOLOGY","MALE","Open"],["26112024","DOMESH KUMAR DEWANGAN","BIO TECHNOLOGY","MALE","Open"],["26112025","GAURAV PATEL","BIO TECHNOLOGY","MALE","Open"],["26112026","HAMZA ASGAR","BIO TECHNOLOGY","MALE","Open"],["26112027","HARSHWARDHAN","BIO TECHNOLOGY","MALE","SC"],["26112028","HEMLATA TAK","BIO TECHNOLOGY","FEMALE","OBC"],["26112029","KETHAVATH SRISHANTH","BIO TECHNOLOGY","MALE","ST"],["26112030","LALIT SHARMA","BIO TECHNOLOGY","MALE","Open"],["26112031","MAHI PANDEY","BIO TECHNOLOGY","FEMALE","GEN-EWS"],["26112032","MANISH ROLANIYA","BIO TECHNOLOGY","MALE","OBC"],["26112033","MANJOT SINGH","BIO TECHNOLOGY","MALE","OBC"],["26112034","MANVENDRA SINGH CHAUHAN","BIO TECHNOLOGY","MALE","OBC"],["26112035","MARAM AKSHAYA","BIO TECHNOLOGY","FEMALE","OPEN-PwD"],["26112036","MAYANK SHARMA","BIO TECHNOLOGY","MALE","Open"],["26112037","MEGHA VIJAY KAWALE","BIO TECHNOLOGY","FEMALE","SC"],["26112038","NEHA","BIO TECHNOLOGY","FEMALE","ST"],["26112039","NEHA KARSH","BIO TECHNOLOGY","FEMALE","OBC"],["26112040","PANKAJ KUMAR","BIO TECHNOLOGY","MALE","OBC"],["26112041","PANKAJ KUMAR SEN","BIO TECHNOLOGY","MALE","OBC"],["26112042","PARASMANI DEWANGAN","BIO TECHNOLOGY","MALE","Open"],["26112043","PETTA ABHINAV","BIO TECHNOLOGY","MALE","SC"],["26112044","PRANAV RUPESH MESHRAM","BIO TECHNOLOGY","MALE","SC"],["26112045","PRANJAL KUMAR SINGH","BIO TECHNOLOGY","MALE","GEN-EWS"],["26112046","PRAVEEN KUMAR SAHU","BIO TECHNOLOGY","MALE","Open"],["26112047","PRIYANSHU SINGH","BIO TECHNOLOGY","MALE","Open"],["26112048","RAMAVATH CHARAN","BIO TECHNOLOGY","MALE","ST"],["26112049","RIDHIMA VERMA","BIO TECHNOLOGY","FEMALE","OBC"],["26112050","ROHIT BASETHIYA","BIO TECHNOLOGY","MALE","SC"],["26112051","ROHIT SINGH","BIO TECHNOLOGY","MALE","Open"],["26112052","SAHIL MAURYA","BIO TECHNOLOGY","MALE","OBC"],["26112053","SAMEER SAHU","BIO TECHNOLOGY","MALE","Open"],["26112054","SAYED AYUB","BIO TECHNOLOGY","MALE","Open"],["26112055","SHAILENDRA KUMAR","BIO TECHNOLOGY","MALE","SC"],["26112056","SHIVAM KUMAR SINGH","BIO TECHNOLOGY","MALE","Open"],["26112057","SHREYA SAHU","BIO TECHNOLOGY","FEMALE","OBC"],["26112058","SHREYAL GUPTA","BIO TECHNOLOGY","FEMALE","Open"],["26112059","SHRISTI VERMA","BIO TECHNOLOGY","FEMALE","OBC"],["26112060","SOURABH JANGID","BIO TECHNOLOGY","MALE","Open"],["26112061","TANMAY YADAV","BIO TECHNOLOGY","MALE","OBC"],["26112062","TANMOY PANDEY","BIO TECHNOLOGY","MALE","GEN-EWS"],["26112063","VADLAMURI SURYA CHAITANYA KISHORE","BIO TECHNOLOGY","MALE","GEN-EWS"],["26112064","VED BADAL GUPTA","BIO TECHNOLOGY","MALE","Open"],["26112065","VINAY KURREY","BIO TECHNOLOGY","MALE","SC"],["26112066","VINITA","BIO TECHNOLOGY","FEMALE","OBC"],["26112067","VINITA KADTI","BIO TECHNOLOGY","FEMALE","ST"],["26113001","AANCHAL SAHU","CHEMICAL ENGINEERING","FEMALE","OBC"],["26113002","ABHAY JAISWAL","CHEMICAL ENGINEERING","MALE","Open"],["26113003","ABHINANDAN RAMPURIYA","CHEMICAL ENGINEERING","MALE","Open"],["26113004","ABHINAV ANAND","CHEMICAL ENGINEERING","MALE","Open"],["26113005","ABHINAV VERMA","CHEMICAL ENGINEERING","MALE","OBC"],["26113006","ABHISHEK GARWA","CHEMICAL ENGINEERING","MALE","SC"],["26113007","ADARSH SHUKLA","CHEMICAL ENGINEERING","MALE","Open"],["26113008","ADITYA KUMAR","CHEMICAL ENGINEERING","MALE","GEN-EWS"],["26113009","ADITYA PRAKASH RAI","CHEMICAL ENGINEERING","MALE","Open"],["26113010","AMOL SHIVAJI LAHANE","CHEMICAL ENGINEERING","MALE","SC"],["26113011","ANIL KUSHWAHA","CHEMICAL ENGINEERING","MALE","OBC"],["26113012","ANKIT RATHOR","CHEMICAL ENGINEERING","MALE","OBC"],["26113013","ARPIT SINGH","CHEMICAL ENGINEERING","MALE","OBC"],["26113014","BHAVIKA NAGLE","CHEMICAL ENGINEERING","FEMALE","SC"],["26113015","BHUKYA MEGHANA","CHEMICAL ENGINEERING","FEMALE","ST"],["26113016","DEVENDRA","CHEMICAL ENGINEERING","MALE","Open"],["26113017","DEVISH GAVEL","CHEMICAL ENGINEERING","MALE","OBC"],["26113018","DEVSHREE RAMTEKE","CHEMICAL ENGINEERING","FEMALE","SC"],["26113019","DIPTI KALYANKAR","CHEMICAL ENGINEERING","FEMALE","Open"],["26113020","GAURAV KRISHNA YADAV","CHEMICAL ENGINEERING","MALE","Open"],["26113021","GOPAL KRISHNA","CHEMICAL ENGINEERING","MALE","OBC"],["26113022","GOVIND SHARMA","CHEMICAL ENGINEERING","MALE","Open"],["26113023","ISRAR","CHEMICAL ENGINEERING","MALE","Open"],["26113024","ITESH KURREY","CHEMICAL ENGINEERING","MALE","SC"],["26113025","JARBALA AKHIL","CHEMICAL ENGINEERING","MALE","ST"],["26113026","JAYDEEP KUMAR","CHEMICAL ENGINEERING","MALE","ST"],["26113027","JAYRAJ PRADIP CHAVAN","CHEMICAL ENGINEERING","MALE","GEN-EWS"],["26113028","KAMBLE PRATIKSHA MAHENDRAKUMAR","CHEMICAL ENGINEERING","FEMALE","SC"],["26113029","KHEMRAJ RATHIYA","CHEMICAL ENGINEERING","MALE","ST"],["26113030","KSHITIZ PRAKASH RAI","CHEMICAL ENGINEERING","MALE","Open"],["26113031","KUNAL SHARMA","CHEMICAL ENGINEERING","MALE","GEN-EWS"],["26113032","LOKSHY JANGHEL","CHEMICAL ENGINEERING","MALE","OBC"],["26113033","MAYANK DIWAKAR","CHEMICAL ENGINEERING","MALE","SC"],["26113034","MAYANK KORI","CHEMICAL ENGINEERING","MALE","SC"],["26113035","MOHIT SAIN","CHEMICAL ENGINEERING","MALE","OBC"],["26113036","MONA PATEL","CHEMICAL ENGINEERING","FEMALE","Open"],["26113037","NAMAN TOPPO","CHEMICAL ENGINEERING","MALE","ST"],["26113038","NANDAM VISHALITHA","CHEMICAL ENGINEERING","FEMALE","OBC"],["26113039","NARAYAN KUMAR CHOUDHARY","CHEMICAL ENGINEERING","MALE","Open"],["26113040","NISHA KUMARI","CHEMICAL ENGINEERING","FEMALE","OBC"],["26113041","PADALA MANI SANDYANA","CHEMICAL ENGINEERING","FEMALE","GEN-EWS"],["26113042","PALAK GUPTA","CHEMICAL ENGINEERING","FEMALE","GEN-EWS"],["26113043","PIYUSH JAISAWAL","CHEMICAL ENGINEERING","MALE","OBC"],["26113044","PRANIT MISHRA","CHEMICAL ENGINEERING","MALE","Open"],["26113045","PREMANJAL JOGI","CHEMICAL ENGINEERING","MALE","SC"],["26113046","PRIYANKA KUMBHKAR","CHEMICAL ENGINEERING","FEMALE","OBC"],["26113047","RAGHVENDRA RATHORE","CHEMICAL ENGINEERING","MALE","OBC"],["26113048","RAJEEV KUMAR","CHEMICAL ENGINEERING","MALE","OBC"],["26113049","RAMAVATH SWAMY","CHEMICAL ENGINEERING","MALE","ST"],["26113050","RIDDHIMA JAIN","CHEMICAL ENGINEERING","FEMALE","Open"],["26113051","RISHAN AHMED QURESHI","CHEMICAL ENGINEERING","MALE","Open"],["26113052","RISHU JAISWAL","CHEMICAL ENGINEERING","MALE","OBC"],["26113053","RITI RATNAKUMAR","CHEMICAL ENGINEERING","FEMALE","DASA(CIWG)"],["26113054","ROMAN BHARTI","CHEMICAL ENGINEERING","MALE","SC"],["26113055","RONIT MISHRA","CHEMICAL ENGINEERING","MALE","Open"],["26113056","SAKSHAM GUPTA","CHEMICAL ENGINEERING","MALE","Open"],["26113057","SAKTHI . S","CHEMICAL ENGINEERING","MALE","OBC-PwD"],["26113058","SANTOSHI PATRO","CHEMICAL ENGINEERING","FEMALE","Open"],["26113059","SHAURYA KUMAR","CHEMICAL ENGINEERING","MALE","OPEN-PwD"],["26113060","SHIV PANDEY","CHEMICAL ENGINEERING","MALE","Open"],["26113061","SHIVAM SAGAR","CHEMICAL ENGINEERING","MALE","SC"],["26113062","SHIVANSH JHA","CHEMICAL ENGINEERING","MALE","Open"],["26113063","SHIVRAJ SINGH","CHEMICAL ENGINEERING","MALE","GEN-EWS"],["26113064","SHREYANK SAHU","CHEMICAL ENGINEERING","MALE","OBC"],["26113065","SHREYANSH VERMA","CHEMICAL ENGINEERING","MALE","OBC"],["26113066","SHRISHA JANA","CHEMICAL ENGINEERING","FEMALE","Open"],["26113067","SHUBHAM CHAUDHARI","CHEMICAL ENGINEERING","MALE","Open"],["26113068","SOMYA AGRAWAL","CHEMICAL ENGINEERING","MALE","Open"],["26113069","SRIJAN CHANDRA","CHEMICAL ENGINEERING","MALE","OBC"],["26113070","SUBHADEEP BISWAS","CHEMICAL ENGINEERING","MALE","Open"],["26113071","SUDIPTA DAS ADHIKARI","CHEMICAL ENGINEERING","FEMALE","Open"],["26113072","SUHANA PATI","CHEMICAL ENGINEERING","FEMALE","Open"],["26113073","SURYA KIRAN SAHOO","CHEMICAL ENGINEERING","MALE","Open"],["26113074","SURYANSH SHAH","CHEMICAL ENGINEERING","MALE","Open"],["26113075","TUSHAR SARDAR","CHEMICAL ENGINEERING","MALE","SC"],["26113076","UMANG VERMA","CHEMICAL ENGINEERING","MALE","Open"],["26113077","VEDANT GUPTA","CHEMICAL ENGINEERING","MALE","Open"],["26113078","VIBHASH MISHRA","CHEMICAL ENGINEERING","MALE","GEN-EWS"],["26113079","VISHAL SAINI","CHEMICAL ENGINEERING","MALE","OBC"],["26113080","VISHAL SINGH","CHEMICAL ENGINEERING","MALE","GEN-EWS"],["26114001","AALEKH DWIVEDI","CIVIL ENGINEERING","MALE","Open"],["26114002","AASHISH GABEL","CIVIL ENGINEERING","MALE","Open"],["26114003","ABHISHEK KUMAR","CIVIL ENGINEERING","MALE","OBC"],["26114004","ADARSH CHOUBEY","CIVIL ENGINEERING","FEMALE","GEN-EWS"],["26114005","ADITYA KUMAR","CIVIL ENGINEERING","MALE","Open"],["26114006","ADITYA PRATAP SINGH","CIVIL ENGINEERING","MALE","GEN-EWS"],["26114007","AKANKSHA","CIVIL ENGINEERING","FEMALE","OBC"],["26114008","ANANYA MAURYA","CIVIL ENGINEERING","MALE","OBC"],["26114009","ANANYA VINAY TIDKE","CIVIL ENGINEERING","FEMALE","OBC"],["26114010","ARNAV SINGH","CIVIL ENGINEERING","MALE","Open"],["26114011","ARYAN YADAV","CIVIL ENGINEERING","MALE","OBC"],["26114012","ASHISH KUMAR BANJARE","CIVIL ENGINEERING","MALE","SC"],["26114013","AYUSH SINGH","CIVIL ENGINEERING","MALE","GEN-EWS"],["26114014","AYUSH VERMA","CIVIL ENGINEERING","MALE","Open"],["26114015","BALAJI BIND","CIVIL ENGINEERING","MALE","OBC"],["26114016","BANOTH SRI SAI CHARAN TEJA","CIVIL ENGINEERING","MALE","ST"],["26114017","BUSI VENKATA SAINADH REDDY","CIVIL ENGINEERING","MALE","Open"],["26114018","CHHAYA","CIVIL ENGINEERING","FEMALE","ST"],["26114019","CHIDURALA SAGAR","CIVIL ENGINEERING","MALE","Open"],["26114020","DEEPAK KESHRI","CIVIL ENGINEERING","MALE","GEN-EWS"],["26114021","DEEPANSHU GUPTA","CIVIL ENGINEERING","MALE","Open"],["26114022","DEVENDRA JAIN","CIVIL ENGINEERING","MALE","Open"],["26114023","DHEERAJ KUMAR","CIVIL ENGINEERING","MALE","Open"],["26114024","DHEERAJ MEENA","CIVIL ENGINEERING","MALE","ST"],["26114025","GARV PATNI","CIVIL ENGINEERING","MALE","Open"],["26114026","GAURAV KUMAR","CIVIL ENGINEERING","MALE","OBC"],["26114027","GAURAV KUMAR","CIVIL ENGINEERING","MALE","OBC"],["26114028","GOVIND","CIVIL ENGINEERING","MALE","OBC"],["26114029","GUNDE SIVA MANI NAIDU","CIVIL ENGINEERING","MALE","OBC-PwD"],["26114030","GUNDU SAI SRI MAHITH","CIVIL ENGINEERING","MALE","OBC"],["26114031","GUNGUN SHARMA","CIVIL ENGINEERING","FEMALE","Open"],["26114032","GURJAS SINGH SALUJA","CIVIL ENGINEERING","MALE","Open"],["26114033","GURRAM JAYANTH NIKHIL","CIVIL ENGINEERING","MALE","SC"],["26114034","HARSH SAHU","CIVIL ENGINEERING","MALE","OBC"],["26114035","HARSHIT SAHU","CIVIL ENGINEERING","MALE","OBC"],["26114036","HEMANG CHANDRAKAR","CIVIL ENGINEERING","MALE","OBC"],["26114037","HIMANSHU MAHENDRA","CIVIL ENGINEERING","MALE","OBC"],["26114038","HIMANSHU TIWARI","CIVIL ENGINEERING","MALE","Open"],["26114039","ISHAN JAISWAL","CIVIL ENGINEERING","MALE","OBC"],["26114040","ITISH RAJPOOT","CIVIL ENGINEERING","MALE","OBC"],["26114041","JANAPATI HARI HARA KUMAR","CIVIL ENGINEERING","MALE","OPEN-PwD"],["26114042","JANHAVI MANGESH BAWANKULE","CIVIL ENGINEERING","FEMALE","Open"],["26114043","KAVYANJALI","CIVIL ENGINEERING","FEMALE","OBC"],["26114044","KHWAISH DEWANGAN","CIVIL ENGINEERING","FEMALE","OBC"],["26114045","KRITIKA PATEL","CIVIL ENGINEERING","FEMALE","Open"],["26114046","KUMARI SARITA SUMAN","CIVIL ENGINEERING","FEMALE","OBC"],["26114047","LUCKY LAHRE","CIVIL ENGINEERING","MALE","SC"],["26114048","MAMIDIPAKA SRI ASWITHA","CIVIL ENGINEERING","FEMALE","Open"],["26114049","MANYA YADAV","CIVIL ENGINEERING","FEMALE","Open"],["26114050","MEHUL BARMAN","CIVIL ENGINEERING","MALE","SC"],["26114051","NAMAN SINGH THAKUR","CIVIL ENGINEERING","MALE","GEN-EWS"],["26114052","NAYAN SONI","CIVIL ENGINEERING","MALE","Open"],["26114053","NIKHIL KUMAR","CIVIL ENGINEERING","MALE","Open"],["26114054","NIRMAL MEENA","CIVIL ENGINEERING","MALE","ST"],["26114055","NISHA KUMARI","CIVIL ENGINEERING","FEMALE","OBC"],["26114056","NISHANT DUBEY","CIVIL ENGINEERING","MALE","Open"],["26114057","NISHANT SHUKLA","CIVIL ENGINEERING","MALE","Open"],["26114058","NISHIKA SINGH","CIVIL ENGINEERING","FEMALE","Open"],["26114059","NITESH KUMAR PRADHAN","CIVIL ENGINEERING","MALE","OBC"],["26114060","PARMENDRA RAJWADE","CIVIL ENGINEERING","MALE","Open"],["26114061","PIYUSH KUMAR SAHU","CIVIL ENGINEERING","MALE","OBC"],["26114062","POSHAK KUMAR SONWANI","CIVIL ENGINEERING","MALE","SC"],["26114063","PRAKHAR DHRUW","CIVIL ENGINEERING","MALE","ST"],["26114064","PRAKRITI VYAS","CIVIL ENGINEERING","FEMALE","SC"],["26114065","PRATEEK CHANDRAKAR","CIVIL ENGINEERING","MALE","OBC"],["26114066","PREITY GAURI","CIVIL ENGINEERING","FEMALE","Open"],["26114067","PRIYANSHU KUMAR","CIVIL ENGINEERING","MALE","Open"],["26114068","PURVI SINGH","CIVIL ENGINEERING","FEMALE","GEN-EWS"],["26114069","PUSHKAR SAHU","CIVIL ENGINEERING","MALE","OBC"],["26114070","RAHUL PATEL","CIVIL ENGINEERING","MALE","OBC"],["26114071","RAJ CHANDRAKAR","CIVIL ENGINEERING","MALE","Open"],["26114072","RAJNISH RAJPUROHIT","CIVIL ENGINEERING","MALE","GEN-EWS"],["26114073","RAJVEER DEWANGAN","CIVIL ENGINEERING","MALE","Open"],["26114074","RATNESH KUMAR SHAKYA","CIVIL ENGINEERING","MALE","SC"],["26114075","SACHIN KUMAR NETAM","CIVIL ENGINEERING","MALE","ST"],["26114076","SAMANTALA HEMA CHANDAR","CIVIL ENGINEERING","MALE","Open"],["26114077","SANSKAR SHARMA","CIVIL ENGINEERING","MALE","GEN-EWS"],["26114078","SARVJEET GANESH PALASE","CIVIL ENGINEERING","MALE","OBC"],["26114079","SAURABH SAHU","CIVIL ENGINEERING","MALE","OBC"],["26114080","SEJAL MAHAKASHYAP WASNIK","CIVIL ENGINEERING","FEMALE","SC"],["26114081","SHIVA GANESH KUMAR SANNAYILA","CIVIL ENGINEERING","MALE","Open"],["26114082","SHRAWANI SONTAKKE","CIVIL ENGINEERING","FEMALE","SC"],["26114083","SOURABH MISHRA","CIVIL ENGINEERING","MALE","Open"],["26114084","SUNKARA SAI ADITYA","CIVIL ENGINEERING","MALE","Open"],["26114085","SURYANSH NAYAK","CIVIL ENGINEERING","MALE","OPEN-PwD"],["26114086","TANISHA MEENA","CIVIL ENGINEERING","FEMALE","ST"],["26114087","THURPATI NAVADEEP","CIVIL ENGINEERING","MALE","SC"],["26114088","VALLURI HARI GANESH","CIVIL ENGINEERING","MALE","Open"],["26114089","VAMSI JAKKAM","CIVIL ENGINEERING","MALE","GEN-EWS"],["26114090","VANDAN JAIN","CIVIL ENGINEERING","MALE","GEN-EWS"],["26114091","VARUN KUMAR","CIVIL ENGINEERING","MALE","SC"],["26114092","VARUN MOTWANI","CIVIL ENGINEERING","MALE","Open"],["26114093","VASU RATHIA","CIVIL ENGINEERING","MALE","ST"],["26114094","VINAYAK CHOUDHARY","CIVIL ENGINEERING","MALE","SC"],["26114095","WASNIK ROHIT RAJESH","CIVIL ENGINEERING","MALE","SC"],["26114096","YOG JAIN","CIVIL ENGINEERING","MALE","General"],["26115001","AADI JAIN","COMPUTER SCIENCE AND ENGINEERING","MALE","GEN-EWS"],["26115002","AASHMAN GUPTA","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115003","ABHISHEK PRAJAPATI","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115004","ADITYA KUMAR","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115005","AKASH PRAJAPATI","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115006","AKASH TANDIA","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115007","AKSHAT AGRAWAL","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115008","AKSHAT SHRIVASTAVA","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115009","AKULA VENKATA SAI ASRITHA","COMPUTER SCIENCE AND ENGINEERING","FEMALE","Open"],["26115010","ALURI SOHITH KUMAR","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115011","AMAN YADAV","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115012","ANIKET DIVYA","COMPUTER SCIENCE AND ENGINEERING","MALE","SC-PwD"],["26115013","ANURAG SINGH","COMPUTER SCIENCE AND ENGINEERING","MALE","SC-PwD"],["26115014","ARYAN HARIYALE","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115015","ASIF RAZA","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115016","AYUSH JENA","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115017","BANALA RAM CHARAN TEJA","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115018","BHAVNA PATIL","COMPUTER SCIENCE AND ENGINEERING","FEMALE","OBC"],["26115019","BHUMIKA CHOPRA","COMPUTER SCIENCE AND ENGINEERING","FEMALE","Open"],["26115020","BIKMANDLA VANDANA","COMPUTER SCIENCE AND ENGINEERING","FEMALE","UR"],["26115021","BIRUDU SHYAM SUNDER","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115022","BONAM SRAVANI REDDY","COMPUTER SCIENCE AND ENGINEERING","FEMALE","Open"],["26115023","BORRA TANISH","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115024","DATTI NAVADURGA","COMPUTER SCIENCE AND ENGINEERING","FEMALE","OBC"],["26115025","DEEPANSHU YADAV","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115026","DEV KUNDNANI","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115027","DEVARAPALLI RAHUL TEJA","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115028","DIPANSHU MEENA","COMPUTER SCIENCE AND ENGINEERING","MALE","ST"],["26115029","DIVYANSH ADWANI","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115030","DURGA JANGHEL","COMPUTER SCIENCE AND ENGINEERING","FEMALE","OBC"],["26115031","FANISH SAHU","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115032","GAGAN JANGDE","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115033","GAURANG SINGHAL","COMPUTER SCIENCE AND ENGINEERING","MALE","GEN-EWS"],["26115034","HARISH B","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115035","HIMESH SINGH","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115036","JAY ADITYA BAWANE","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115037","KALPITA HALDAR","COMPUTER SCIENCE AND ENGINEERING","FEMALE","SC"],["26115038","KARTIKEY","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115039","KAVYA NETAM","COMPUTER SCIENCE AND ENGINEERING","FEMALE","ST"],["26115040","KEMBURU SAI TEJA JAWAHAR","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115041","KESHAR PATEL","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115042","KETAN SARAL","COMPUTER SCIENCE AND ENGINEERING","MALE","ST"],["26115043","KHIMAVATH THARUN NAIK","COMPUTER SCIENCE AND ENGINEERING","MALE","ST"],["26115044","KUDDAPU LAKSHMI KOWSIK","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115045","LAKSHYA HANSRAJANI","COMPUTER SCIENCE AND ENGINEERING","MALE","GEN-EWS"],["26115046","LAKSHYA PATEL","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115047","MAKOLU SATHWIK","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115048","MANISH KUMAR KUSHWAHA","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115049","MANYA JAIN","COMPUTER SCIENCE AND ENGINEERING","FEMALE","Open"],["26115050","MARADANA VAMSI","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC-PwD"],["26115051","MAYANK","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115052","MAYANK KUMAR","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115053","MEHUL AGRAWAL","COMPUTER SCIENCE AND ENGINEERING","MALE","GEN-EWS(PwD)"],["26115054","MOKA DALARNA ROY","COMPUTER SCIENCE AND ENGINEERING","FEMALE","SC"],["26115055","MOTHILAL RAMAVATH","COMPUTER SCIENCE AND ENGINEERING","MALE","ST"],["26115056","MUKUL RAJ YADU","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115057","MURLI DHAR","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115058","NAVYA BANCHHOR","COMPUTER SCIENCE AND ENGINEERING","FEMALE","OBC"],["26115059","NIKHIL GOYAL","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115060","NIKHIL PATEL","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115061","NITI GOYAL","COMPUTER SCIENCE AND ENGINEERING","FEMALE","Open"],["26115062","OM GUPTA","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115063","PATNAM VENKATA PADMESH","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115064","PAYAL SINGH","COMPUTER SCIENCE AND ENGINEERING","FEMALE","GEN-EWS(PwD)"],["26115065","PENDYALA V MANIKANTA CHIRANJEEVI RAGHURAM","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115066","PIYUSH BAGHEL","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115067","PIYUSH SAHU","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115068","PRAFULL KUMAR SONI","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115069","PRAGYAN DIXIT","COMPUTER SCIENCE AND ENGINEERING","MALE","GEN-EWS"],["26115070","PRAKRITI BHALOTIA","COMPUTER SCIENCE AND ENGINEERING","FEMALE","Open"],["26115071","PRARTHANA SAHU","COMPUTER SCIENCE AND ENGINEERING","FEMALE","OBC-PwD"],["26115072","PRASHANT PATEL","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115073","PRATIK SAHU","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115074","PRITI KUMARI","COMPUTER SCIENCE AND ENGINEERING","FEMALE","OBC"],["26115075","PRIYA CHOUDHARY","COMPUTER SCIENCE AND ENGINEERING","FEMALE","OBC"],["26115076","PRIYANSH DEWANGAN","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115077","PRIYANSHI NAGRE","COMPUTER SCIENCE AND ENGINEERING","FEMALE","SC"],["26115078","PRUDHVI TEJAS","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115079","PULKIT","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115080","PURVI DEWANGAN","COMPUTER SCIENCE AND ENGINEERING","FEMALE","OPEN-PwD"],["26115081","RAGNI PRATAP SINGH","COMPUTER SCIENCE AND ENGINEERING","FEMALE","ST"],["26115082","RAM PASTOR","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115083","REMIDI INDU","COMPUTER SCIENCE AND ENGINEERING","FEMALE","GEN-EWS"],["26115084","REPALLE ABHINAV","COMPUTER SCIENCE AND ENGINEERING","MALE","GEN-EWS"],["26115085","RISHIKESH SINGH","COMPUTER SCIENCE AND ENGINEERING","MALE","ST"],["26115086","RIZIT KUMAR RATHORE","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115087","RUDRA PRATAP VERMA","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115088","SABBANA PRUDHVI NAIDU","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115089","SEJAL PUROHIT","COMPUTER SCIENCE AND ENGINEERING","FEMALE","Open"],["26115090","SHAIK AKKAMPETA MOHAMMED FAYAZ","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115091","SHILPA SAHOO","COMPUTER SCIENCE AND ENGINEERING","FEMALE","Open"],["26115092","SHRIRAM GUPTA","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115093","SHUBHAM PATRE","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115094","SIDDHARTH PAREEK","COMPUTER SCIENCE AND ENGINEERING","MALE","GEN-EWS"],["26115095","SIMON DOMINIC VALIYIL","COMPUTER SCIENCE AND ENGINEERING","MALE","DASA(CIWG)"],["26115096","SOUMY CHANDRAKAR","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115097","SRI SAI NAG KAKARLA","COMPUTER SCIENCE AND ENGINEERING","MALE","GEN-EWS"],["26115098","SUDHANSHU","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115099","SUMEET","COMPUTER SCIENCE AND ENGINEERING","MALE","ST"],["26115100","SUSHANT SHANKAR GIRI","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115101","SWARUP PANDA","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115102","TANISHQ SETPAL","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115103","TARUN CHAUDHARY","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115104","TARUN VISHWAKARMA","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115105","TUSHAR BHOI","COMPUTER SCIENCE AND ENGINEERING","MALE","ST"],["26115106","TUSHAR SONI","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115107","VASALA MANIDEEP","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115108","VINAY KRISHNA SAHU","COMPUTER SCIENCE AND ENGINEERING","MALE","OBC"],["26115109","VISHAL KUMAR","COMPUTER SCIENCE AND ENGINEERING","MALE","OPEN-PwD"],["26115110","VOLLALA SRISHANTH GOUD","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115111","YASH CHANDANI","COMPUTER SCIENCE AND ENGINEERING","MALE","Open"],["26115112","YASHIKA GULABANI","COMPUTER SCIENCE AND ENGINEERING","FEMALE","Open"],["26115113","YATIN JONWAL","COMPUTER SCIENCE AND ENGINEERING","MALE","SC"],["26115114","YOGESH AGRAWAL","COMPUTER SCIENCE AND ENGINEERING","MALE","GEN-EWS"],["26117001","AADITYA GRAMOPADHYE","ELECTRICAL ENGINEERING","MALE","Open"],["26117002","AARAV GUPTA","ELECTRICAL ENGINEERING","MALE","Open"],["26117003","ADITI BHAGAT","ELECTRICAL ENGINEERING","FEMALE","ST"],["26117004","ADITI CHANDRAKAR","ELECTRICAL ENGINEERING","FEMALE","OBC"],["26117005","ADITYA KUMAR SAHU","ELECTRICAL ENGINEERING","MALE","OBC"],["26117006","ADITYA PANDEY","ELECTRICAL ENGINEERING","MALE","Open"],["26117007","ADITYA SINGH","ELECTRICAL ENGINEERING","MALE","Open"],["26117008","AJITESH PRAKASH PANDEY","ELECTRICAL ENGINEERING","MALE","Open"],["26117009","AKARSH BAGRI","ELECTRICAL ENGINEERING","MALE","SC"],["26117010","AKASH BANSAL","ELECTRICAL ENGINEERING","MALE","GEN-EWS"],["26117011","AKSHAT","ELECTRICAL ENGINEERING","MALE","Open"],["26117012","AKSHDEEP SINGH CHAWLA","ELECTRICAL ENGINEERING","MALE","Open"],["26117013","ALTAMAS ALI","ELECTRICAL ENGINEERING","MALE","GEN-EWS"],["26117014","AMBUJ YADAW","ELECTRICAL ENGINEERING","MALE","OBC"],["26117015","ANIKET JHA","ELECTRICAL ENGINEERING","MALE","GEN-EWS"],["26117016","ANISH KUMAR PATELY","ELECTRICAL ENGINEERING","MALE","SC"],["26117017","ANKIT KUMAR VERMA","ELECTRICAL ENGINEERING","MALE","Open"],["26117018","ANKIT RAJWADE","ELECTRICAL ENGINEERING","MALE","Open"],["26117019","ANKIT TAMBOLI","ELECTRICAL ENGINEERING","MALE","Open"],["26117020","ANSHIKA","ELECTRICAL ENGINEERING","FEMALE","GEN-EWS"],["26117021","ANUJ VERMA","ELECTRICAL ENGINEERING","MALE","OBC"],["26117022","ANUMOLU SRAVAN","ELECTRICAL ENGINEERING","MALE","Open"],["26117023","ANUSHKA SINGH","ELECTRICAL ENGINEERING","FEMALE","SC"],["26117024","ANVESHA SHARMA","ELECTRICAL ENGINEERING","FEMALE","Open"],["26117025","ARADHYA SAHU","ELECTRICAL ENGINEERING","MALE","OBC"],["26117026","ARVIND SINGH","ELECTRICAL ENGINEERING","MALE","OBC"],["26117027","ASHESH GUPTA","ELECTRICAL ENGINEERING","MALE","Open"],["26117028","ASHUTOSH MISHRA","ELECTRICAL ENGINEERING","MALE","Open"],["26117029","ASHUTOSH SHARMA","ELECTRICAL ENGINEERING","MALE","Open"],["26117030","AVISH ARYAN","ELECTRICAL ENGINEERING","MALE","Open"],["26117031","AYUSH KUMAR","ELECTRICAL ENGINEERING","MALE","OBC"],["26117032","AYUSH KUMAR","ELECTRICAL ENGINEERING","MALE","SC"],["26117033","BANOTH THARUN","ELECTRICAL ENGINEERING","MALE","ST"],["26117034","BHAVYA SURYAVANSHI","ELECTRICAL ENGINEERING","FEMALE","SC"],["26117035","BHOOPENDRA RAJ","ELECTRICAL ENGINEERING","MALE","OBC"],["26117036","BHUPENDRA RATHORE","ELECTRICAL ENGINEERING","MALE","Open"],["26117037","BIKASH RANJAN MISHRA","ELECTRICAL ENGINEERING","MALE","OPEN-PwD"],["26117038","BIKKU MISHRA","ELECTRICAL ENGINEERING","MALE","Open"],["26117039","CHELAMKURI DIVYA SRI VARSHA","ELECTRICAL ENGINEERING","FEMALE","Open"],["26117040","DEVSHREE HISHIKAR","ELECTRICAL ENGINEERING","FEMALE","Open"],["26117041","DIKSHANT KUMAR PATLEY","ELECTRICAL ENGINEERING","MALE","SC"],["26117042","DIPANSHU PATEL","ELECTRICAL ENGINEERING","MALE","OBC"],["26117043","DITI PATEL","ELECTRICAL ENGINEERING","FEMALE","OBC"],["26117044","ELLAPU TARUN SAI","ELECTRICAL ENGINEERING","MALE","OBC"],["26117045","GAJULA HARI CHAKRI SANJAY","ELECTRICAL ENGINEERING","MALE","Open"],["26117046","GEMMELI KIRANMAYI","ELECTRICAL ENGINEERING","FEMALE","ST"],["26117047","HARSH SAHU","ELECTRICAL ENGINEERING","MALE","OBC"],["26117048","HARSHIT JAIN","ELECTRICAL ENGINEERING","MALE","Open"],["26117049","HIMANSHU KUMAR","ELECTRICAL ENGINEERING","MALE","OBC"],["26117050","ISHAAN CHAUDHARY","ELECTRICAL ENGINEERING","MALE","Open"],["26117051","ISHANT DIXENA","ELECTRICAL ENGINEERING","MALE","OBC"],["26117052","JAIPRAKASH VERMA","ELECTRICAL ENGINEERING","MALE","OBC"],["26117053","JAY KUMAR SAHU","ELECTRICAL ENGINEERING","MALE","OBC"],["26117054","K LOKESH KUMAR","ELECTRICAL ENGINEERING","MALE","GEN-EWS"],["26117055","KAKARA SHUHARSHA","ELECTRICAL ENGINEERING","MALE","SC"],["26117056","KANKANALA ANUHYA","ELECTRICAL ENGINEERING","FEMALE","SC"],["26117057","KARANAM VAISHNAVI","ELECTRICAL ENGINEERING","FEMALE","Open"],["26117058","KETHAVATH SIDDARTH NAYAK","ELECTRICAL ENGINEERING","MALE","ST"],["26117059","KOLLI MANI KUMAR","ELECTRICAL ENGINEERING","MALE","OBC"],["26117060","KRISHNA JAISWAL","ELECTRICAL ENGINEERING","MALE","OBC"],["26117061","KUNDAN PRASAD","ELECTRICAL ENGINEERING","MALE","Open"],["26117062","LAKSH DAHANE","ELECTRICAL ENGINEERING","MALE","Open"],["26117063","MADDULA NIKHIL","ELECTRICAL ENGINEERING","MALE","GEN-EWS"],["26117064","MAHANTHI JEGADEESH","ELECTRICAL ENGINEERING","MALE","Open"],["26117065","MAHAVEER SINGH","ELECTRICAL ENGINEERING","MALE","Open"],["26117066","MANISH YADU","ELECTRICAL ENGINEERING","MALE","Open"],["26117067","MANISHA KUMARI","ELECTRICAL ENGINEERING","FEMALE","Open"],["26117068","MAULIK RATHORE","ELECTRICAL ENGINEERING","MALE","Open"],["26117069","MEGHA BARMAN","ELECTRICAL ENGINEERING","FEMALE","SC"],["26117070","MISHTHI VISHAL RANPARIYA","ELECTRICAL ENGINEERING","FEMALE","Open"],["26117071","NAMAN JAISWAL","ELECTRICAL ENGINEERING","MALE","OBC"],["26117072","NAMAN SHUKLA","ELECTRICAL ENGINEERING","MALE","GEN-EWS"],["26117073","NASIB SONWANI","ELECTRICAL ENGINEERING","MALE","SC"],["26117074","NENAVATH SAI TARUN","ELECTRICAL ENGINEERING","MALE","ST"],["26117075","NITESH SAINI","ELECTRICAL ENGINEERING","MALE","OBC"],["26117076","OMPAL SINGH","ELECTRICAL ENGINEERING","MALE","GEN-EWS"],["26117077","PANKAJ PATEL","ELECTRICAL ENGINEERING","MALE","Open"],["26117078","PINAPATRUNI HEMA KARUN","ELECTRICAL ENGINEERING","MALE","OBC"],["26117079","POWER PRINCE BIDDIKA","ELECTRICAL ENGINEERING","MALE","SC"],["26117080","PRAFUL RAVI ZADE","ELECTRICAL ENGINEERING","MALE","SC"],["26117081","PRAVEEN SAHU","ELECTRICAL ENGINEERING","MALE","Open"],["26117082","PRAVESH KUMAR GUPTA","ELECTRICAL ENGINEERING","MALE","Open"],["26117083","PRIYANSHU CHOUHAN","ELECTRICAL ENGINEERING","MALE","SC"],["26117084","PRIYANSHU TIRKEY","ELECTRICAL ENGINEERING","MALE","ST"],["26117085","PURVA LILHARE","ELECTRICAL ENGINEERING","FEMALE","Open"],["26117086","PURVANSH DADSENA","ELECTRICAL ENGINEERING","MALE","OBC-PwD"],["26117087","PUSHPENDRA SINGH","ELECTRICAL ENGINEERING","MALE","Open"],["26117088","RACHANA","ELECTRICAL ENGINEERING","FEMALE","OBC"],["26117089","RAHUL BERVANSHI","ELECTRICAL ENGINEERING","MALE","SC"],["26117090","RAHUL KUMAR SINGH","ELECTRICAL ENGINEERING","MALE","OBC"],["26117091","RAHUL SINGH PAINKRA","ELECTRICAL ENGINEERING","MALE","ST"],["26117092","RISHABH DEO","ELECTRICAL ENGINEERING","MALE","SC"],["26117093","RITIK RAJ","ELECTRICAL ENGINEERING","MALE","OBC"],["26117094","SAGAR PANDIT","ELECTRICAL ENGINEERING","MALE","Open"],["26117095","SAMEER KHAN","ELECTRICAL ENGINEERING","MALE","Open"],["26117096","SARIPILLI ROHITH","ELECTRICAL ENGINEERING","MALE","OBC"],["26117097","SARVESH SAMBHAJI GAIKWAD","ELECTRICAL ENGINEERING","MALE","Open"],["26117098","SHEIKH REHAAN","ELECTRICAL ENGINEERING","MALE","OBC"],["26117099","SHIVANG SINGH","ELECTRICAL ENGINEERING","MALE","Open"],["26117100","SHREY TOPPO","ELECTRICAL ENGINEERING","MALE","ST"],["26117101","SHREYANSH SHARMA","ELECTRICAL ENGINEERING","MALE","GEN-EWS"],["26117102","SHUBHAM GUPTA","ELECTRICAL ENGINEERING","MALE","OBC"],["26117103","SIDDHARTHA RAMPAKA","ELECTRICAL ENGINEERING","MALE","SC"],["26117104","SNEHA JAIN","ELECTRICAL ENGINEERING","FEMALE","GEN-EWS"],["26117105","SUBHAM MANDAL","ELECTRICAL ENGINEERING","MALE","SC"],["26117106","SURABHI CHAURASIYA","ELECTRICAL ENGINEERING","FEMALE","OBC"],["26117107","SUTHAR DEVARAM LALARAM","ELECTRICAL ENGINEERING","MALE","Open"],["26117108","TANMAY SAHU","ELECTRICAL ENGINEERING","MALE","OBC"],["26117109","TEJAL NAMDEV","ELECTRICAL ENGINEERING","FEMALE","GEN-EWS"],["26117110","TINA CHOUDHARY","ELECTRICAL ENGINEERING","FEMALE","OBC"],["26117111","TIWARI ANUBHAV VIJAYKANT","ELECTRICAL ENGINEERING","MALE","Open"],["26117112","VAISHNOV JAISWAL","ELECTRICAL ENGINEERING","MALE","GEN-EWS"],["26117113","VISHAL SAHU","ELECTRICAL ENGINEERING","MALE","Open"],["26117114","YAMINI SAHU","ELECTRICAL ENGINEERING","FEMALE","OBC"],["26118001","AABHAS TIWARI","INFORMATION TECHNOLOGY","MALE","Open"],["26118002","AADI GUPTA","INFORMATION TECHNOLOGY","MALE","Open"],["26118003","AARYAN BANSAL","INFORMATION TECHNOLOGY","MALE","Open"],["26118004","AAYUSH KUMAR SINGH","INFORMATION TECHNOLOGY","MALE","Open"],["26118005","ADITI","INFORMATION TECHNOLOGY","FEMALE","GEN-EWS"],["26118006","ADITYA KUMAR","INFORMATION TECHNOLOGY","MALE","Open"],["26118007","ADITYA NILESH MALI","INFORMATION TECHNOLOGY","MALE","Open"],["26118008","AFZAL KHAN","INFORMATION TECHNOLOGY","MALE","Open"],["26118009","AKSHIT MEENA","INFORMATION TECHNOLOGY","MALE","ST"],["26118010","AMARDAS DAHARIYA","INFORMATION TECHNOLOGY","MALE","SC"],["26118011","AMIT GUPTA","INFORMATION TECHNOLOGY","MALE","Open"],["26118012","ANISHA JAISWAL","INFORMATION TECHNOLOGY","FEMALE","OBC"],["26118013","ANKIT PASWAN","INFORMATION TECHNOLOGY","MALE","SC"],["26118014","ANKUSH SAHU","INFORMATION TECHNOLOGY","MALE","OBC"],["26118015","ANSH DEWANGAN","INFORMATION TECHNOLOGY","MALE","OBC"],["26118016","ANSHUL GUPTA","INFORMATION TECHNOLOGY","MALE","GEN-EWS"],["26118017","ANUJ VIJAY DHAGE","INFORMATION TECHNOLOGY","MALE","OBC"],["26118018","ANUPAM MINJ","INFORMATION TECHNOLOGY","MALE","ST"],["26118019","ANURADHA BAJPAI","INFORMATION TECHNOLOGY","FEMALE","GEN-EWS"],["26118020","ARJUN SINGH","INFORMATION TECHNOLOGY","MALE","Open"],["26118021","ARPIT SINGH RAJPUT","INFORMATION TECHNOLOGY","MALE","GEN-EWS"],["26118022","ARYAN ASHISH SAGARE","INFORMATION TECHNOLOGY","MALE","OBC"],["26118023","ARYAN DEWANGAN","INFORMATION TECHNOLOGY","MALE","OBC"],["26118024","ARYAN GUPTA","INFORMATION TECHNOLOGY","MALE","Open"],["26118025","ARYAN NAYAK","INFORMATION TECHNOLOGY","MALE","Open"],["26118026","ASHISH THAKUR","INFORMATION TECHNOLOGY","MALE","ST"],["26118027","ASHMI AGRAWAL","INFORMATION TECHNOLOGY","FEMALE","Open"],["26118028","ATHARVA PRAVEEN CHOPKAR","INFORMATION TECHNOLOGY","MALE","OBC"],["26118029","AYUSH PANDEY","INFORMATION TECHNOLOGY","MALE","GEN-EWS"],["26118030","AYUSH PATEL","INFORMATION TECHNOLOGY","MALE","OBC"],["26118031","BANAVATH PRAVEEN","INFORMATION TECHNOLOGY","MALE","ST"],["26118032","BANKAPALLI ASWITHA","INFORMATION TECHNOLOGY","FEMALE","SC"],["26118033","BODABALLA KARTHIK","INFORMATION TECHNOLOGY","MALE","OBC"],["26118034","DHAIRYA OJHA","INFORMATION TECHNOLOGY","MALE","Open"],["26118035","DINESH","INFORMATION TECHNOLOGY","MALE","OBC"],["26118036","GOVIND SAHU","INFORMATION TECHNOLOGY","MALE","OBC"],["26118037","HARSH LODHI","INFORMATION TECHNOLOGY","MALE","OBC"],["26118038","HIMANSHI RATHI","INFORMATION TECHNOLOGY","FEMALE","Open"],["26118039","ISHANT SINGH","INFORMATION TECHNOLOGY","MALE","SC"],["26118040","JAVISETTI NAGA VENKATA GOPA KISHORE","INFORMATION TECHNOLOGY","MALE","OBC"],["26118041","KAJAL CHURENDRA","INFORMATION TECHNOLOGY","FEMALE","ST"],["26118042","KANAD NARESH NAKADE","INFORMATION TECHNOLOGY","MALE","OBC"],["26118043","KARTHIK DHANUNJAI","INFORMATION TECHNOLOGY","MALE","SC"],["26118044","KETAN SHANKAR PANMAND","INFORMATION TECHNOLOGY","MALE","OBC"],["26118045","KOUSTUBH TIWARI","INFORMATION TECHNOLOGY","MALE","Open"],["26118046","KRISHNA DHAKREY","INFORMATION TECHNOLOGY","MALE","GEN-EWS"],["26118047","KRISHNA MAHENDRA ADSOD","INFORMATION TECHNOLOGY","MALE","Open"],["26118048","KUDUPUDI ESWARA VENKATA SRI SAI TEJA","INFORMATION TECHNOLOGY","MALE","OBC"],["26118049","LAVKESH KUMAR PAIKRA","INFORMATION TECHNOLOGY","MALE","ST"],["26118050","MAHI DEWANGAN","INFORMATION TECHNOLOGY","FEMALE","OBC"],["26118051","MANOJ NAGARAJ PATTANASHETTI","INFORMATION TECHNOLOGY","MALE","Open"],["26118052","MANTHRI SAHARSH RAJ","INFORMATION TECHNOLOGY","MALE","SC"],["26118053","MD ADIL KHAN","INFORMATION TECHNOLOGY","MALE","GEN-EWS"],["26118054","MOHIT LAHRE","INFORMATION TECHNOLOGY","MALE","SC"],["26118055","MOHIT RUNGTA","INFORMATION TECHNOLOGY","MALE","Open"],["26118056","NAMAN GOSWAMI","INFORMATION TECHNOLOGY","MALE","Open"],["26118057","NAMAN KUMAR","INFORMATION TECHNOLOGY","MALE","OBC"],["26118058","NAVIN AGRAWAL","INFORMATION TECHNOLOGY","MALE","Open"],["26118059","NAVODIT MANGLANI","INFORMATION TECHNOLOGY","MALE","Open"],["26118060","NEERAV AGRAWAL","INFORMATION TECHNOLOGY","MALE","GEN-EWS"],["26118061","NIKHIL KUTIYARE","INFORMATION TECHNOLOGY","MALE","SC"],["26118062","NIKHIL SAI PULLELA","INFORMATION TECHNOLOGY","MALE","Open"],["26118063","NITIN JAKHAR","INFORMATION TECHNOLOGY","MALE","OBC"],["26118064","PALADUGU LAKSHMI SOBHA CHOWDARY","INFORMATION TECHNOLOGY","FEMALE","Open"],["26118065","PALLI KIRAN KUMAR","INFORMATION TECHNOLOGY","MALE","OBC"],["26118066","PRAGYAN MAHULE","INFORMATION TECHNOLOGY","MALE","Open"],["26118067","PRAMOD SINGH","INFORMATION TECHNOLOGY","MALE","OPEN-PwD"],["26118068","PREETHAM P","INFORMATION TECHNOLOGY","MALE","SC"],["26118069","PRIYA JAISWAL","INFORMATION TECHNOLOGY","FEMALE","OBC"],["26118070","PURVA GUPTA","INFORMATION TECHNOLOGY","FEMALE","Open"],["26118071","RAGINI BORKAR","INFORMATION TECHNOLOGY","FEMALE","SC"],["26118072","RAJ SALUNKE","INFORMATION TECHNOLOGY","MALE","GEN-EWS(PwD)"],["26118073","RAJSHEKHAR LACHORIA","INFORMATION TECHNOLOGY","MALE","SC"],["26118074","REBBA SRISHANTH","INFORMATION TECHNOLOGY","MALE","OBC"],["26118075","RITU TRIPATHI","INFORMATION TECHNOLOGY","FEMALE","Open"],["26118076","RITWAN SINGH","INFORMATION TECHNOLOGY","MALE","Open"],["26118077","S CHETAN GUPTA","INFORMATION TECHNOLOGY","MALE","OBC"],["26118078","SABAVATH VIGNESH","INFORMATION TECHNOLOGY","MALE","ST"],["26118079","SAMRIDDHI SWARNKAR","INFORMATION TECHNOLOGY","FEMALE","OBC"],["26118080","SANSKAR CHANDRAKER","INFORMATION TECHNOLOGY","MALE","OBC"],["26118081","SANYAM KANSARI","INFORMATION TECHNOLOGY","MALE","Open"],["26118082","SATEESH KUMAR","INFORMATION TECHNOLOGY","MALE","SC"],["26118083","SHEFALI MISHRA","INFORMATION TECHNOLOGY","FEMALE","General"],["26118084","SHIVAM CHANDRA KUMAR","INFORMATION TECHNOLOGY","MALE","Open"],["26118085","SHREYANSH VISHWAKARMA","INFORMATION TECHNOLOGY","MALE","Open"],["26118086","SHRUTI PATHAK","INFORMATION TECHNOLOGY","FEMALE","Open"],["26118087","SIDDHI SHREE","INFORMATION TECHNOLOGY","FEMALE","OBC"],["26118088","SOHAM SINHA","INFORMATION TECHNOLOGY","MALE","Open"],["26118089","SUBHAJIT SARKAR","INFORMATION TECHNOLOGY","MALE","SC"],["26118090","SURU HARSHA BHAGAVAN","INFORMATION TECHNOLOGY","MALE","Open"],["26118091","SWAYAM GUPTA","INFORMATION TECHNOLOGY","MALE","Open"],["26118092","TANMAY CHATURVEDI","INFORMATION TECHNOLOGY","MALE","SC"],["26118093","TANMAY MISHRA","INFORMATION TECHNOLOGY","MALE","GEN-EWS"],["26118094","TANMAY ROUT","INFORMATION TECHNOLOGY","MALE","Open"],["26118095","TANYA RAO","INFORMATION TECHNOLOGY","FEMALE","SC"],["26118096","UJJAWAL SONI","INFORMATION TECHNOLOGY","MALE","OBC"],["26118097","UPPULURI NAGA SATYA SURYA LAKSHMI PRASANNA","INFORMATION TECHNOLOGY","FEMALE","Open"],["26118098","VAIBHAV KUMAR","INFORMATION TECHNOLOGY","MALE","OBC"],["26118099","VALLABHAREDDY HIMAJA SRI","INFORMATION TECHNOLOGY","FEMALE","Open"],["26118100","VANSH CHAUHAN","INFORMATION TECHNOLOGY","MALE","GEN-EWS"],["26118101","VANSHIKA MANIKPURI","INFORMATION TECHNOLOGY","FEMALE","OBC"],["26118102","VIDISHA DAS","INFORMATION TECHNOLOGY","FEMALE","Open"],["26118103","VIKRANT KUMAR","INFORMATION TECHNOLOGY","MALE","SC"],["26118104","VINEET VINAYAK","INFORMATION TECHNOLOGY","MALE","Open"],["26118105","VIRENDRA KUMAR","INFORMATION TECHNOLOGY","MALE","SC"],["26118106","VISHESH NIRALA","INFORMATION TECHNOLOGY","MALE","Open"],["26118107","YASH PRASAD","INFORMATION TECHNOLOGY","MALE","ST"],["26118108","YASH SUBHASH KALE","INFORMATION TECHNOLOGY","MALE","Open"],["26118109","YASHASVI","INFORMATION TECHNOLOGY","FEMALE","OBC"],["26118110","YEDDI VARUN REDDY","INFORMATION TECHNOLOGY","MALE","Open"],["26118111","YOGESH SAH","INFORMATION TECHNOLOGY","MALE","OBC"],["26118112","YOGYATA BHARGAV","INFORMATION TECHNOLOGY","FEMALE","SC"],["26119001","AARYAN SAHU","MECHANICAL ENGINEERING","MALE","OBC"],["26119002","AAYUSH CHANDRAKANT WAGH","MECHANICAL ENGINEERING","MALE","SC"],["26119003","AAYUSH SHARMA","MECHANICAL ENGINEERING","MALE","Open"],["26119004","ABHIJEET PANDEY","MECHANICAL ENGINEERING","MALE","Open"],["26119005","ABHISHEK KUMAR MODI","MECHANICAL ENGINEERING","MALE","OBC"],["26119006","ABHISHEK MINJ","MECHANICAL ENGINEERING","MALE","ST"],["26119007","ADITI DEWANGAN","MECHANICAL ENGINEERING","FEMALE","OBC"],["26119008","ADITYA KUMAR","MECHANICAL ENGINEERING","MALE","OBC"],["26119009","ADITYA MITTAL","MECHANICAL ENGINEERING","MALE","GEN-EWS"],["26119010","ADITYA PANCHAL","MECHANICAL ENGINEERING","MALE","OBC"],["26119011","AMAR KUMAR","MECHANICAL ENGINEERING","MALE","SC"],["26119012","ANIKET SINGH","MECHANICAL ENGINEERING","MALE","Open"],["26119013","ANISH KUMAR","MECHANICAL ENGINEERING","MALE","OBC"],["26119014","ANJU SINGH","MECHANICAL ENGINEERING","FEMALE","OBC"],["26119015","ANKIT KUMAR","MECHANICAL ENGINEERING","MALE","SC"],["26119016","ANSHUL RAJWADE","MECHANICAL ENGINEERING","MALE","OBC"],["26119017","ARYAN CHANDRAKAR","MECHANICAL ENGINEERING","MALE","Open"],["26119018","ASHISH GUPTA","MECHANICAL ENGINEERING","MALE","Open"],["26119019","ATHARVA YOGESH GHEGADMAL","MECHANICAL ENGINEERING","MALE","SC"],["26119020","ATUL SINGH","MECHANICAL ENGINEERING","MALE","UR"],["26119021","BASIREDDY SUCHIT REDDY","MECHANICAL ENGINEERING","MALE","Open"],["26119022","BHARAT ADITYA TRIPATHI","MECHANICAL ENGINEERING","MALE","Open"],["26119023","BUKYA BABU","MECHANICAL ENGINEERING","MALE","ST"],["26119024","CHEEPURUPALLI CHANDRA MOULI","MECHANICAL ENGINEERING","MALE","OPEN-PwD"],["26119025","DHEERAJ GAHRE","MECHANICAL ENGINEERING","MALE","SC"],["26119026","DHYEY ASHOK BHAGIYA","MECHANICAL ENGINEERING","MALE","GEN-EWS"],["26119027","DIPESH KUMAR VERMA","MECHANICAL ENGINEERING","MALE","OBC"],["26119028","DIVYANSH DEWANGAN","MECHANICAL ENGINEERING","MALE","Open"],["26119029","DIVYANSH SINGH","MECHANICAL ENGINEERING","MALE","SC"],["26119030","DIVYANSHU PATIL","MECHANICAL ENGINEERING","MALE","Open"],["26119031","GAJANAND","MECHANICAL ENGINEERING","MALE","Open"],["26119032","GANGAVATHU GOWTHAM","MECHANICAL ENGINEERING","MALE","ST"],["26119033","GOTTIMUKKALA PERSY LEOMA","MECHANICAL ENGINEERING","FEMALE","SC"],["26119034","HANUMANTHU GIREESH","MECHANICAL ENGINEERING","MALE","Open"],["26119035","HARSHIKESH NARAYAN KRISHNA","MECHANICAL ENGINEERING","MALE","Open"],["26119036","HARSHITA SAHU","MECHANICAL ENGINEERING","FEMALE","OBC"],["26119037","HIMANSHU DAHIYA","MECHANICAL ENGINEERING","MALE","SC"],["26119038","HIMANSHU SINGH","MECHANICAL ENGINEERING","MALE","Open"],["26119039","JANNI NIHAR","MECHANICAL ENGINEERING","MALE","ST"],["26119040","JUNAID ANWAR","MECHANICAL ENGINEERING","MALE","GEN-EWS"],["26119041","JYOTSNA SINGH","MECHANICAL ENGINEERING","FEMALE","Open"],["26119042","KAMIL HUSSAIN","MECHANICAL ENGINEERING","MALE","OPEN-PwD"],["26119043","KANDIKONDA VISHWATEJ","MECHANICAL ENGINEERING","MALE","OBC"],["26119044","KAUSTUV P INDORKAR","MECHANICAL ENGINEERING","MALE","SC"],["26119045","KETHAVATH BINDU","MECHANICAL ENGINEERING","FEMALE","ST"],["26119046","KHAGESH RANE","MECHANICAL ENGINEERING","MALE","OBC"],["26119047","KOTTAPALLI PRAJWAL","MECHANICAL ENGINEERING","MALE","SC"],["26119048","KRISH PATEL","MECHANICAL ENGINEERING","MALE","OBC"],["26119049","KRITIKA MISHRA","MECHANICAL ENGINEERING","FEMALE","GEN-EWS"],["26119050","LOTHUGEDDA JAHNAVI","MECHANICAL ENGINEERING","FEMALE","OBC-PwD"],["26119051","LUCKY SONI","MECHANICAL ENGINEERING","MALE","OBC"],["26119052","M DHANUSH NAIDU","MECHANICAL ENGINEERING","MALE","Open"],["26119053","MAHESH MANIKPURI","MECHANICAL ENGINEERING","MALE","Open"],["26119054","MAKKALA NAGA HAMSINI","MECHANICAL ENGINEERING","FEMALE","Open"],["26119055","MANOJ","MECHANICAL ENGINEERING","MALE","OBC"],["26119056","MANYA MISHRA","MECHANICAL ENGINEERING","FEMALE","Open"],["26119057","MAYANK KUMAR","MECHANICAL ENGINEERING","MALE","GEN-EWS"],["26119058","MD KHURSHID ALAM","MECHANICAL ENGINEERING","MALE","UR"],["26119059","MIHIR DEWANGAN","MECHANICAL ENGINEERING","MALE","Open"],["26119060","MUDAVATH JASWANTH SAI DATTA","MECHANICAL ENGINEERING","MALE","ST"],["26119061","NAYANSI DEWANGAN","MECHANICAL ENGINEERING","FEMALE","Open"],["26119062","NILANCHAL NIRMALKAR","MECHANICAL ENGINEERING","MALE","Open"],["26119063","NILESH KAILAS AHIRRAO","MECHANICAL ENGINEERING","MALE","OBC"],["26119064","NITISH KUMAR BHARTI","MECHANICAL ENGINEERING","MALE","SC"],["26119065","OMPRAKASH","MECHANICAL ENGINEERING","MALE","ST"],["26119066","PARUL THAKUR","MECHANICAL ENGINEERING","FEMALE","Open"],["26119067","PATANGE TANMAY NAVNATH","MECHANICAL ENGINEERING","MALE","Open"],["26119068","PAWAN","MECHANICAL ENGINEERING","MALE","OBC"],["26119069","PEDIREDLA VENKATA KRISHNA KYATHI","MECHANICAL ENGINEERING","FEMALE","OBC"],["26119070","PIYUSH BAGHEL","MECHANICAL ENGINEERING","MALE","SC"],["26119071","PIYUSH KUMAR","MECHANICAL ENGINEERING","MALE","SC"],["26119072","PIYUSH TAMBOLI","MECHANICAL ENGINEERING","MALE","OBC"],["26119073","PRAGYAN SAHU","MECHANICAL ENGINEERING","MALE","Open"],["26119074","PRATIBHA KOLIYARA","MECHANICAL ENGINEERING","FEMALE","ST"],["26119075","PRATIKSHA SAHU","MECHANICAL ENGINEERING","FEMALE","OBC"],["26119076","PRIYANSHU SAHU","MECHANICAL ENGINEERING","MALE","OBC"],["26119077","PUTTAMMAGARI KARTHIK","MECHANICAL ENGINEERING","MALE","SC"],["26119078","RAJ RAMBIRAND YADAV","MECHANICAL ENGINEERING","MALE","Open"],["26119079","RAKSHA KAWRE","MECHANICAL ENGINEERING","FEMALE","SC"],["26119080","RAUNAK RAJ","MECHANICAL ENGINEERING","MALE","Open"],["26119081","RAVI PRAKASH","MECHANICAL ENGINEERING","MALE","Open"],["26119082","RIA MAHLAWAT","MECHANICAL ENGINEERING","FEMALE","Open"],["26119083","RIDDHIMA AGGARWAL","MECHANICAL ENGINEERING","FEMALE","GEN-EWS"],["26119084","RISHABH DUBEY","MECHANICAL ENGINEERING","MALE","Open"],["26119085","ROSHAN LAL SINHA","MECHANICAL ENGINEERING","MALE","OBC"],["26119086","RUSTAM EKKA","MECHANICAL ENGINEERING","MALE","ST"],["26119087","SAMARTH PANDEY","MECHANICAL ENGINEERING","MALE","Open"],["26119088","SARIKA SINGH","MECHANICAL ENGINEERING","FEMALE","OBC"],["26119089","SAURABH KUMAR","MECHANICAL ENGINEERING","MALE","SC"],["26119090","SHASHANK AGRAWAL","MECHANICAL ENGINEERING","MALE","Open"],["26119091","SHASHANK KUMAR THAKUR","MECHANICAL ENGINEERING","MALE","Open"],["26119092","SHASHWAT SHUKLA","MECHANICAL ENGINEERING","MALE","GEN-EWS"],["26119093","SHOURYA ATUL KUMAR SHARMA","MECHANICAL ENGINEERING","MALE","Open"],["26119094","SHRADHANJALI BEHERA","MECHANICAL ENGINEERING","FEMALE","SC"],["26119095","SHRIYANSH SHARMA","MECHANICAL ENGINEERING","MALE","GEN-EWS"],["26119096","SHUBHAM SONKAR","MECHANICAL ENGINEERING","MALE","OBC"],["26119097","SHUBHAYU GUPTA","MECHANICAL ENGINEERING","MALE","Open"],["26119098","SWAPNIL NITIN BHONGALE","MECHANICAL ENGINEERING","MALE","Open"],["26119099","TEJAS SINGH","MECHANICAL ENGINEERING","MALE","Open"],["26119100","TEJASWI CHANDRAKAR","MECHANICAL ENGINEERING","MALE","OBC"],["26119101","THANENDRA SINGH SAHU","MECHANICAL ENGINEERING","MALE","Open"],["26119102","TOYAPURNA BISWAL","MECHANICAL ENGINEERING","FEMALE","Open"],["26119103","TUSHAR VERMA","MECHANICAL ENGINEERING","MALE","OBC"],["26119104","U GOPI CHAND","MECHANICAL ENGINEERING","MALE","Open"],["26119105","UNNATI TIWARI","MECHANICAL ENGINEERING","FEMALE","Open"],["26119106","UTSAV KUMAR SINGH","MECHANICAL ENGINEERING","MALE","GEN-EWS"],["26119107","VAIBHAV BAIS","MECHANICAL ENGINEERING","MALE","GEN-EWS"],["26119108","VAKANVISU SRI MANINDRA","MECHANICAL ENGINEERING","MALE","GEN-EWS"],["26119109","VED DINESH MOHOD","MECHANICAL ENGINEERING","MALE","OBC"],["26119110","VIKASH KUMAR","MECHANICAL ENGINEERING","MALE","OBC"],["26119111","YALALA YASASVI","MECHANICAL ENGINEERING","FEMALE","Open"],["26119112","YASH PATHAK","MECHANICAL ENGINEERING","MALE","Open"],["26119113","YEGIREDDY KARTHIK","MECHANICAL ENGINEERING","MALE","OBC"],["26121001","ABHASH HARDAHA","MINING ENGINEERING","MALE","OBC"],["26121002","ABHINAV CHANDRA","MINING ENGINEERING","MALE","Open"],["26121003","ADITYA BHASKAR BANGAR","MINING ENGINEERING","MALE","OBC"],["26121004","ADITYA KUMAR","MINING ENGINEERING","MALE","Open"],["26121005","ADITYA YADAV","MINING ENGINEERING","MALE","OBC"],["26121006","AKSHARA PIPARA","MINING ENGINEERING","FEMALE","GEN-EWS"],["26121007","AMAN KUMAR","MINING ENGINEERING","MALE","OBC"],["26121008","AMIT MEENA","MINING ENGINEERING","MALE","ST"],["26121009","ANKUR MISHRA","MINING ENGINEERING","MALE","GEN-EWS"],["26121010","ANUGRAHI KASHYAP","MINING ENGINEERING","FEMALE","SC"],["26121011","ANUJ KUMAR REGAR","MINING ENGINEERING","MALE","SC"],["26121012","ANYA RAI","MINING ENGINEERING","FEMALE","GEN-EWS"],["26121013","ARPITA SINGH BAIS","MINING ENGINEERING","FEMALE","Open"],["26121014","ATUL KUMAWAT","MINING ENGINEERING","MALE","Open"],["26121015","AVIKA VERMA","MINING ENGINEERING","FEMALE","Open"],["26121016","AYUSH","MINING ENGINEERING","MALE","SC"],["26121017","BALAM SRI VINAY","MINING ENGINEERING","MALE","OBC"],["26121018","BANOTHU NIHARIKA","MINING ENGINEERING","FEMALE","ST"],["26121019","BHAVYA TIWARI","MINING ENGINEERING","FEMALE","Open"],["26121020","BODDETI AKSHITA","MINING ENGINEERING","FEMALE","OBC"],["26121021","BODDU GOPI CHAND","MINING ENGINEERING","MALE","OBC"],["26121022","CHITRANSH DEWANGAN","MINING ENGINEERING","MALE","Open"],["26121023","DEVDUTT SAHANI","MINING ENGINEERING","MALE","Open"],["26121024","DHANANJAY PATRE","MINING ENGINEERING","MALE","SC"],["26121025","DHARM RAJ SAHU","MINING ENGINEERING","MALE","Open"],["26121026","DHRUV CHAUHAN","MINING ENGINEERING","MALE","SC"],["26121027","DIGANTH M NAIK","MINING ENGINEERING","MALE","SC"],["26121028","GARAGA JASWANTH NAGA ANUSH","MINING ENGINEERING","MALE","Open"],["26121029","GAURAV MARKAM","MINING ENGINEERING","MALE","ST"],["26121030","GYANESH SAHU","MINING ENGINEERING","MALE","OBC"],["26121031","HARSHIT YADAV","MINING ENGINEERING","MALE","Open"],["26121032","HITANSH CHILHATE","MINING ENGINEERING","MALE","OBC"],["26121033","JATOTH YAKUB","MINING ENGINEERING","MALE","ST"],["26121034","KAKARLA SONI VIKAS","MINING ENGINEERING","MALE","SC"],["26121035","KALASH SHARMA","MINING ENGINEERING","MALE","Open"],["26121036","KALLA POOJA","MINING ENGINEERING","FEMALE","SC"],["26121037","KHILESH KUMAR DEWANGAN","MINING ENGINEERING","MALE","Open"],["26121038","KHYATI BHONSLE","MINING ENGINEERING","FEMALE","Open"],["26121039","KRISH RAJPUT","MINING ENGINEERING","MALE","Open"],["26121040","KUDUPUDI SANJAY","MINING ENGINEERING","MALE","OBC"],["26121041","KUNDAN KUMAR","MINING ENGINEERING","MALE","OBC"],["26121042","LAKSHYA RATHORE","MINING ENGINEERING","MALE","OBC"],["26121043","MAHIPAL AHIRWAR","MINING ENGINEERING","MALE","SC"],["26121044","MANESH KUMAR","MINING ENGINEERING","MALE","ST"],["26121045","MD AALISHAN RAZA","MINING ENGINEERING","MALE","GEN-EWS"],["26121046","MITHLESH SAHU","MINING ENGINEERING","MALE","OBC"],["26121047","NANDRU JASHUVA","MINING ENGINEERING","MALE","SC"],["26121048","NIRAJ KUMAR ANANT","MINING ENGINEERING","MALE","SC"],["26121049","NIRMAL RATHOR","MINING ENGINEERING","MALE","Open"],["26121050","NISHITA SANCHETI","MINING ENGINEERING","FEMALE","Open"],["26121051","NITIN PANDEY","MINING ENGINEERING","MALE","GEN-EWS"],["26121052","PALAK KUMARI","MINING ENGINEERING","FEMALE","OBC"],["26121053","PARIDHI","MINING ENGINEERING","FEMALE","Open"],["26121054","PAWAN LAL KUSHWAHA","MINING ENGINEERING","MALE","OBC"],["26121055","PERUMALLA PRANAY","MINING ENGINEERING","MALE","SC"],["26121056","PIYUSH AGRAWAL","MINING ENGINEERING","MALE","GEN-EWS"],["26121057","PRANAY RAJESH SATIBAWANE","MINING ENGINEERING","MALE","OBC"],["26121058","PRATYUSH BHARDWAJ","MINING ENGINEERING","MALE","Open"],["26121059","PREETI MINJ","MINING ENGINEERING","FEMALE","ST"],["26121060","PRINCE KESHARWANI","MINING ENGINEERING","MALE","GEN-EWS"],["26121061","PRIYANSHU RAJ","MINING ENGINEERING","MALE","OBC"],["26121062","RAGHAV SHARMA","MINING ENGINEERING","MALE","Open"],["26121063","RAJKUMAR SARKAR","MINING ENGINEERING","MALE","Open"],["26121064","RAJPAL POTALIYA","MINING ENGINEERING","MALE","Open"],["26121065","RAMAN SINGH PATEL","MINING ENGINEERING","MALE","Open"],["26121066","SAARTHI KUMAR GUPTA","MINING ENGINEERING","MALE","Open"],["26121067","SAHIL PATEL","MINING ENGINEERING","MALE","OBC"],["26121068","SAI PRIYA","MINING ENGINEERING","FEMALE","Open"],["26121069","SAKET DEWANGAN","MINING ENGINEERING","MALE","OBC"],["26121070","SASHIKANTA NAYAK","MINING ENGINEERING","MALE","Open"],["26121071","SHAILESH PATEL","MINING ENGINEERING","MALE","Open"],["26121072","SHIVAM KUMAR","MINING ENGINEERING","MALE","GEN-EWS"],["26121073","SHIVAM KURREY","MINING ENGINEERING","MALE","SC"],["26121074","SHREYANSH SINGH","MINING ENGINEERING","MALE","GEN-EWS"],["26121075","SHREYASH TIWARI","MINING ENGINEERING","MALE","Open"],["26121076","SHUBHAM","MINING ENGINEERING","MALE","SC"],["26121077","SHUBHAM SAGARVANSHI","MINING ENGINEERING","MALE","OBC"],["26121078","SHUBHAM SINGH","MINING ENGINEERING","MALE","Open"],["26121079","SNEHA NAGWANSHI","MINING ENGINEERING","FEMALE","SC"],["26121080","SPRIHA SAHU","MINING ENGINEERING","FEMALE","OBC"],["26121081","SRISTI KUSHWAHA","MINING ENGINEERING","FEMALE","OBC"],["26121082","SUBODH SINHA","MINING ENGINEERING","MALE","OBC"],["26121083","SUMIT KUMAR PATEL","MINING ENGINEERING","MALE","Open"],["26121084","SUPRIYA KUMARI","MINING ENGINEERING","FEMALE","OBC"],["26121085","TAPAN KUMAR MAHTO","MINING ENGINEERING","MALE","Open"],["26121086","TEJAVATH GOPICHAND","MINING ENGINEERING","MALE","ST"],["26121087","TEPPALA KUNAL","MINING ENGINEERING","MALE","OBC"],["26121088","VAKKAPATLA KIRAN KUMAR","MINING ENGINEERING","MALE","Open"],["26121089","VEERU SINGH","MINING ENGINEERING","MALE","GEN-EWS"],["26121090","VENNAPUSA VENKATA SAI DIVIJA","MINING ENGINEERING","FEMALE","Open"],["26121091","VIKRAM KUMAR","MINING ENGINEERING","MALE","OBC"],["26121092","VIKRAM SOUNDALIYA","MINING ENGINEERING","MALE","Open"],["26121093","YASH AGARWAL","MINING ENGINEERING","MALE","Open"],["26121094","YASH JAIN","MINING ENGINEERING","MALE","Open"],["26121095","YASHU BAGHMAR","MINING ENGINEERING","MALE","Open"],["26121096","YUVRAJ JANGID","MINING ENGINEERING","MALE","Open"],["26116001","AARSH PANDEY","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116002","AAYUSH KUMAR THAKUR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","ST"],["26116003","ACHANTA NIKHIL","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116004","ADARSH CHOUDHARY","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116005","ADARSH GUPTA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116006","ADESH KATURE","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116007","ADITYA BODKHE","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116008","ADITYA DEWANGAN","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116009","ADITYA RAJ GUPTA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","GEN-EWS"],["26116010","AJEET KUMAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116011","AKSHAT VERMA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116012","AKULA JAYA RAJA RAJESWARI","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","GEN-EWS"],["26116013","ALE PRANAV KUMAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116014","ANIKET KUMAR PANDEY","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116015","ANUSHKA DWIVEDI","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","Open"],["26116016","ARPAN DEWANGAN","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OPEN-PwD"],["26116017","ARPIT SINGH BHADOURIYA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116018","ARPITA JAISWAL","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","OBC"],["26116019","ARPITA MISHRA","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","Open"],["26116020","ASHISH VERMA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116021","AYUSH CHANDRA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116022","AYUSH KUMAR RAI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","GEN-EWS"],["26116023","AYUSH SINGH","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116024","BALLA JAYA SARAVAN","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116025","CHANDRAMA SINGH","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116026","CHANDRASHEKHAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116027","CHUKKA HARSHITHA","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","OBC"],["26116028","DHAIRYA CHANDRAKAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116029","DHANANJAY SINGH THAKUR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","ST"],["26116030","DIKESHWAR SAHU","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116031","DIVYANSH KATIYAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116032","GANGA GEETHIKA","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","Open"],["26116033","GORU KUSHWANTH","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC-PwD"],["26116034","HARSH SAHU","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116035","HARSH SAHU","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116036","HASINI TANKALA","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","OBC"],["26116037","HIMANSHU YADU","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116038","HITARTH SAHU","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116039","ISHAN SONI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116040","JAGRIT AGRAWAL","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","GEN-EWS"],["26116041","JILUKARA STALIN","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116042","JOGI JAYAVARDHAN BABU","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116043","K ROOPA RANI","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","SC"],["26116044","K SHUBHAM REDDY","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116045","K SRI KIRAN","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116046","KARANAM DEEPIKA SAI SRI","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","OBC"],["26116047","KASINA KIRAN KHADAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116048","KETHAVATH SIDDU","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","ST"],["26116049","KODALI MOHANA VAMSI KRISHNA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116050","KSHITIJ KUMAR CHOUHAN","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116051","KUSH KUMAR CHANDRA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116052","LATA SNEHA SINGH DHRUWE","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","ST"],["26116053","LUMESH KUMAR PATEL","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116054","M SRIKANTH","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","ST"],["26116055","MACHUPALLI.NAGA VARDHAN REDDY","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","GEN-EWS"],["26116056","MADISA RAM CHARAN TEJA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116057","MANAS GAUTAM","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116058","MEESALA DHANUNJAYA NAIDU","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116059","MIKKILINENI DRUVA TEJ","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116060","MOHAMMAD AADIL RAHMAN","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116061","NEELAM KANOJE","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","SC"],["26116062","OM SINGH THAKUR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","GEN-EWS"],["26116063","PARVATHINA SRIMANTH CHOWDARY","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116064","PATEL YASH RASIKBHAI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116065","POLUMUTA YOGITHA RANI","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","SC"],["26116066","POTLA AKHILESH","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","GEN-EWS(PwD)"],["26116067","PRAGYA TIWARI","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","Open"],["26116068","PRAKRITI SHUKLA","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","Open"],["26116069","PRANJAL RAI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116070","PRASHANT KUMAR CHELAK","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116071","PRITAM BISWAS","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116072","PULIPATY MADHAV CHAKRI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116073","PULLAKHANDAM SRIRAM NARAYANA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116074","RAHUL AHIRWAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116075","RAJASHRI ABA KOKARE","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","OPEN-PwD"],["26116076","RAMAVATH MAHENDER","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","ST"],["26116077","REDDY LOKESH","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OPEN-PwD"],["26116078","RONGALI.YESWANTH KUMAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116079","ROUNAK SHARMA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116080","RUPESH KUMAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116081","SADHANA GURUMOORTHY","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","Open"],["26116082","SAHIL TANDON","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116083","SALINA RAHUL","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116084","SAMEER PATEL","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116085","SANJANA MAURYA","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","OBC"],["26116086","SEEMAKURTHI AASRITH","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","GEN-EWS"],["26116087","SHAURYA SINGH MANDAVI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","ST"],["26116088","SHIVAM KUMAR SHARMA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116089","SHIVAM SAI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","GEN-EWS"],["26116090","SHOURYA MISHRA","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","Open"],["26116091","SHRAWAN NAG","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","ST"],["26116092","SHRAWASTI BARAHATE","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","SC"],["26116093","SHREEYA SAHU","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","OBC"],["26116094","SHUBHAM KUMAR YADAV","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116095","SIYA SINGH","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","GEN-EWS"],["26116096","SUBHAM KUMAR MAJHI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116097","SUMIT GIDWANI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116098","SUMIT RAJ","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116099","SURESH DHANUSH","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116100","SWASTIK MISHRA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116101","TANISH KANSARI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116102","TANUGULA MADHURYA","ELECTRONICS AND COMMUNICATION ENGINEERING","FEMALE","Open"],["26116103","TELUGU SANDEEP RAO","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116104","V.ESHWARNATH","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116105","VINAYAK RATHORE","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116106","VIRAT RAGHUVANSHI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116107","VIVEK VERMA","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116108","YARA HEMACHANDAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","SC"],["26116109","YASH VARDHAN BOHIDAR","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116110","YERLA SUSRUTH PAANINI","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","GEN-EWS"],["26116111","YOGESH KUMAR RATHORE","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26116112","YOGESH SINGHAL","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","Open"],["26116113","YUVRAJ PATEL","ELECTRONICS AND COMMUNICATION ENGINEERING","MALE","OBC"],["26120001","AADITYA PRASAD MISHRA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120002","ABHAY KUMAR DEWANGAN","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120003","ABHINASH KUMAR","METALLURGICAL AND MATERIALS ENGINEERING","MALE","GEN-EWS"],["26120004","ADITYA DEWANGAN","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120005","ADITYA GUPTA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120006","ADITYA SINGH","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120007","AFREEN KHAN","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","GEN-EWS"],["26120008","AHINSAK SUNIL INGLE","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120009","AJAY SONI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120010","AKSHANSH TIWARI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120011","AKSHAT KEDIA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120012","AKSHAT KUMAR AGRAWAL","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120013","AKSHAT YADAV","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120014","ANANYA GUPTA","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","Open"],["26120015","ANANYA SHADANGULE","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","Open"],["26120016","ANJAY VERMA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120017","ANKIT SINGH","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120018","ANSH BAJPAI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120019","ANURAG CHOUHAN","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120020","ARCHIT RAJPUT","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120021","ARCHIT YOGESH BHADKE","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120022","ARYAN PRATAP ARYA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120023","ARYAN TRIPATHI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120024","ASIF JAMAL","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120025","AVINASH SINGH","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120026","AVIRAJ GUPTA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120027","AVIRAJ VARDE","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120028","AYAAN SINGH","METALLURGICAL AND MATERIALS ENGINEERING","MALE","GEN-EWS"],["26120029","AYUSH PRIYAM","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120030","BHARAT SONI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120031","BHAVESH KOSLE","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120032","CHANDRAPRAKASH.J","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OPEN-PwD"],["26120033","CHEEPURUPALLI ROHITH","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120034","CHERALA VARSHITH SAI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120035","CHETNA KERAM","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","ST"],["26120036","CHITRANSHU MISHRA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","GEN-EWS"],["26120037","DHANAVATH MAMATHA","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","ST"],["26120038","DHEERAJ PATEL","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120039","DHEIRYA SHARMA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120040","DISHA MALHOTRA","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","Open"],["26120041","DISHANT SAHU","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120042","DOMALA PAVAN KUMAR","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120043","G DEEPANSHU RAO","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120044","GAJANAND DEVA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","ST"],["26120045","GOVARDHAN BANDAM","METALLURGICAL AND MATERIALS ENGINEERING","MALE","ST"],["26120046","ISHAAN KOTHARI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120047","ISHIKA JAREDA","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","ST"],["26120048","JESIKA MESHRAM","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","SC"],["26120049","KAPIL DHAKAD","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120050","KAPIL MEENA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","ST"],["26120051","KAVYA AHIRWAR","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","SC"],["26120052","KESHAV RAM SAHU","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120053","KHILESH KUMAR RATRE","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120054","KIRTI","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","GEN-EWS"],["26120055","KRISHNA SHARMA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120056","KULDEEP SINGH DEORA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120057","LESHIKA LAUTRE","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","SC"],["26120058","MANIKA SAHU","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","Open"],["26120059","MAYANK DESHMUKH","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120060","MUNIYA MALAKAR","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","OBC"],["26120061","NAGESHWAR SAW","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120062","NARENDRA SINGH VERMA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120063","NAVAL KISHORE PATEL","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120064","NAYAN NIHLANI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","GEN-EWS"],["26120065","NIDHI RAJ","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","Open"],["26120066","NIHARIKA DADSENA","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","OBC"],["26120067","NIKHIL SAHU","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120068","PALATLA BABA RAMBABU","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120069","PANKAJ KARUNIK","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120070","PARAKH SHARMA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","GEN-EWS"],["26120071","PAWAN KUMAR","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120072","POLA RAJASHEKHAR NAIDU","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120073","PRANJAL KUMAR SAO","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120074","PRASHANT DHAKAR","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120075","PRASHANT KUMAR","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120076","PRATEEK SEN","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120077","PRERNA GUPTA","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","OBC"],["26120078","PRIYANSHU MISHRA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","GEN-EWS"],["26120079","PULKIT BAGHEL","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120080","RAAVI NAVYA SREE","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","Open"],["26120081","RAGHURAJ PRATAP SINGH RAJPUT","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120082","RAJMANI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120083","RAM VEER SINGH","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120084","RAMRAJ","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120085","RISHI KUMAR SONI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120086","ROHIT RAJ","METALLURGICAL AND MATERIALS ENGINEERING","MALE","GEN-EWS"],["26120087","ROSHAN GUPTA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120088","RUSHIKESH BISAI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","ST"],["26120089","SAGAR NEHRA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120090","SAHDEV WATTI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","ST"],["26120091","SAHIL KUMAR SAMBHARIA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120092","SARTHAK KASHYAP","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120093","SATYAK KUMAR SINGH","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120094","SHIKHA SINGH","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","Open"],["26120095","SHIVAM DEWANGAN","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120096","SHIVI SINGH","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","OBC"],["26120097","SHOURYA KUMAR GUPTA","METALLURGICAL AND MATERIALS ENGINEERING","MALE","GEN-EWS"],["26120098","SINDOORI SHARMA","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","Open"],["26120099","SNEHA SONAR","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","Open"],["26120100","SONU KUMAWAT","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120101","SOUBHAGYA RATHORE","METALLURGICAL AND MATERIALS ENGINEERING","MALE","OBC"],["26120102","SRIKAR SAMPATHIRAO","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120103","SWATI SHARMA","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","OBC"],["26120104","TALLURI HEPSIN RAJU","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"],["26120105","UJJWAL KUMAR","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120106","UNDE SARVESH SANJAY","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120107","UTKARSH KUMAR SINGH","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120108","VAIBHAV MEHER","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120109","VAISHALI KUMARI","METALLURGICAL AND MATERIALS ENGINEERING","FEMALE","OBC"],["26120110","VEDANT LOHANI","METALLURGICAL AND MATERIALS ENGINEERING","MALE","Open"],["26120111","VIVEK KUMAR MARKHANDE","METALLURGICAL AND MATERIALS ENGINEERING","MALE","SC"]];
 (function(){
@@ -468,11 +593,12 @@ $("fmore").onclick=function(){fshown+=40;frender()};
 var cur=1;
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function tab(n){
-  cur=n;ss("sc_tab",n);
+function tab(n,fp){
+  cur=n;ss("sc_tab",n);try{if(!fp){var hs=history.state;if(n>0&&!(hs&&hs.t===n))history.pushState({t:n},"");else if(n===0&&hs&&hs.t)history.replaceState({t:0},"")}}catch(e){}
   if($("gs").value){$("gs").value=""}
   $("gv").style.display="none";
-  $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";$("mv").style.display=n==5?"":"none";$("kv").style.display=n==6?"":"none";$("uv").style.display=n==7?"":"none";$("av").style.display=n==8?"":"none";$("xv").style.display=n==9?"":"none";$("zv").style.display=n==10?"":"none";
+  $("hv").style.display=n==0?"":"none";$("hero").style.display=n==0?"":"none";$("fbar").style.display=n==0?"none":"";$("ftitle").textContent=TITLES[n]||"";if(typeof setNav==="function")setNav(n===0?"home":ZMAP[n]);if(!fp)window.scrollTo(0,0);
+  $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";$("mv").style.display=n==5?"":"none";$("kv").style.display=n==6?"":"none";$("uv").style.display=n==7?"":"none";$("ov").style.display=n==10?"":"none";$("av").style.display=n==8?"":"none";$("xv").style.display=n==9?"":"none";
   [1,2,3,4,5,6,7,8,9,10].forEach(function(i){$("t"+i).className="tab"+(n==i?" on":"")});
   if(n==2)frender();
 }
@@ -529,7 +655,7 @@ function gsearch(){
   var ps=PYQ.filter(function(r){return ok([r[0],r[1],r[2],r[3],r[4],r[6],"pyq question paper"].join(" "))});
   var ns=NOTES.filter(function(r){return ok([r[0],r[1],"notes"].join(" "))});
   var pl=PLACES.filter(function(r){return ok([r[0],r[1],r[2],"map campus place"].join(" "))});
-  ["sv","fv","cv","nv","mv","kv","uv","av","xv"].forEach(function(i){$(i).style.display="none"});
+  ["sv","fv","cv","nv","mv","kv","uv","av","xv","hv"].forEach(function(i){$(i).style.display="none"});$("hero").style.display="";$("fbar").style.display="none";
   [1,2,3,4,5,6,7,8,9,10].forEach(function(i){$("t"+i).className="tab"});
   var h='<div class="meta" style="margin:4px 2px 8px">'+(ps.length+ns.length+pl.length)+' result'+(ps.length+ns.length+pl.length==1?"":"s")+'</div>';
   if(ps.length)h+='<div class="meta" style="margin:10px 2px 6px;font-weight:650">PYQs</div>'+ps.slice(0,30).map(gpcard).join("");
@@ -964,422 +1090,151 @@ $("xgo").onclick=xrun;$("xq").onkeydown=function(e){if(e.key==="Enter")xrun()};
 $("xsub").onchange=$("xex").onchange=function(){xrun()};
 xrun();
 
-/* ---- v10: NITRR Gaming Zone ---- */
-(function(){
-var W=480,H=540,cv=$("zc"),cx=cv.getContext("2d"),D=Math.min(window.devicePixelRatio||1,2);
-cv.width=W*D;cv.height=H*D;
-var BG=document.createElement("canvas");BG.width=W*D;BG.height=H*D;
-var P={coins:0,best:0,skin:0,badges:{},board:[],daily:{d:"",s:0},name:"",mute:0};
-try{var o0=JSON.parse(ls("sc_zone")||"null");if(o0)for(var k0 in o0)P[k0]=o0[k0]}catch(e){}
-function save(){ss("sc_zone",JSON.stringify(P))}
-var SK=[["Blue","#3b82f6",0],["Gold","#f5b301",200],["Neon","#22d3ee",600],["Pink","#ec4899",1200]];
-var BD={first:["🥉","First Steps","Clear your first building"],c25:["🪙","Coin Collector","Collect 25 coins in one run"],str3:["🔥","On Fire","3 correct answers in a row"],spi:["📊","SPI Ace","Solve an SPI challenge"],l3:["🚀","Level 3","Reach level 3"],l5:["🏆","Campus Legend","Reach level 5"],clean:["🛡️","Untouchable","Clear a level without a hit"],daily:["📅","Daily Grinder","Finish a daily challenge"]};
-var BL=[["Academic Block",20,48,130,64,"#3b82f6","e","🏛️","Engineering Quiz"],["Library",175,48,130,64,"#8b5cf6","s","📚","SPI Challenge"],["Hostel",330,48,130,64,"#f97316","f","🏠","Freshers Quiz"],["Canteen",300,250,150,64,"#ef4444","n","🍜","Campus Trivia"]];
-var Q=[
-["e",1,"Ohm's law relates V, I and R as…","V = I × R","V = I ÷ R","V = I + R","V = R ÷ I","Voltage equals current times resistance."],
-["e",1,"Which data structure follows LIFO?","Stack","Queue","Array","Binary tree","Last in, first out: push and pop at the top."],
-["e",1,"The binary number 101 equals…","5","3","6","7","1×4 + 0×2 + 1×1 = 5."],
-["e",1,"SI unit of force?","Newton","Joule","Pascal","Watt","1 N = 1 kg·m/s²."],
-["e",1,"One name with many behaviours in C++ is called…","Polymorphism","Encapsulation","Compilation","Recursion","Overloading and virtual functions."],
-["e",2,"Binary search on a sorted array takes…","O(log n)","O(n)","O(n²)","O(1)","It halves the range every step."],
-["e",2,"Postfix form of A + B * C is…","ABC*+","AB+C*","+A*BC","ABC+*","* binds tighter, so B C * comes first."],
-["e",2,"Packing fraction of an FCC crystal is about…","0.74","0.68","0.52","0.34","4 atoms per cell and a = 2√2 r give 0.74."],
-["e",2,"Newton's rings is a pattern of…","Interference","Diffraction","Polarisation","Dispersion","Division of amplitude by a thin air film."],
-["e",2,"The Meissner effect means a superconductor…","Expels magnetic field","Conducts only AC","Absorbs light","Has infinite mass","It behaves as a perfect diamagnet."],
-["e",2,"For a transformer, V1/V2 equals…","N1/N2","N2/N1","N1 × N2","I1/I2","Voltage ratio equals turns ratio."],
-["e",2,"Which Maxwell equation says there are no magnetic monopoles?","∇·B = 0","∇·E = ρ/ε₀","∇×E = −∂B/∂t","∇×B = μ₀J","Field lines of B never start or end."],
-["e",3,"The time dilation factor γ is…","1/√(1 − v²/c²)","√(1 − v²/c²)","1 − v²/c²","c/v","γ ≥ 1, so moving clocks run slow."],
-["e",3,"The series Σ xⁿ has radius of convergence…","1","0","∞","2","It converges for |x| < 1."],
-["e",3,"Inorder traversal of a BST gives keys in…","Ascending order","Descending order","Level order","Random order","Left, root, right."],
-["e",3,"The Compton effect shows light has…","Particle nature","Wave nature only","Infinite speed","No momentum","Photon–electron collisions shift the wavelength."],
-["e",3,"Γ(n) for a positive integer n equals…","(n − 1)!","n!","(n + 1)!","nⁿ","Γ(4) = 3! = 6."],
-["e",3,"Particle in a box: energy levels vary as…","n²","n","1/n","√n","E = n²h²/8mL²."],
-["e",3,"Thevenin's theorem replaces a network with…","A voltage source in series with a resistance","A current source in series with a capacitor","Two parallel inductors","A single diode","Vth in series with Rth."],
-["e",3,"Virtual functions in C++ give…","Runtime polymorphism","Compile-time overloading","File handling","Macro expansion","The call is resolved by the object's real type."],
-["n",1,"NIT Raipur is located in which state?","Chhattisgarh","Madhya Pradesh","Odisha","Maharashtra","Raipur is the capital of Chhattisgarh."],
-["n",1,"NIT Raipur is in which city?","Raipur","Bilaspur","Durg","Korba",""],
-["n",1,"NIT Raipur is an Institute of…","National Importance","State Importance","Deemed Excellence","Private Merit","It is printed on every official timetable."],
-["n",1,"Period I of your timetable starts at…","9:00 AM","8:00 AM","10:00 AM","8:30 AM","Period I runs 09:00 to 09:50."],
-["n",1,"The lunch recess is…","1:00 – 2:00 PM","12:00 – 1:00 PM","1:30 – 2:30 PM","2:00 – 3:00 PM","Afternoon periods start at 2:00 PM."],
-["n",2,"NIT Raipur's PIN code is…","492010","492001","491001","495001","G E Road, Raipur 492010."],
-["n",2,"NIT Raipur stands on which road?","G E Road","G T Road","Ring Road","Station Road",""],
-["n",2,"The 1st-sem timetable is effective from…","24 August 2026","1 July 2026","15 August 2026","1 September 2026","W.E.F. 24th August 2026."],
-["n",3,"Before becoming an NIT, the institute was…","Government Engineering College, Raipur","Raipur Institute of Technology","Chhattisgarh Engineering University","Bhilai College of Engineering","Founded as GEC Raipur."],
-["n",3,"NIT Raipur began as GEC Raipur in…","1956","1947","1965","1975",""],
-["n",3,"GEC Raipur became NIT Raipur in…","2005","1995","2012","2002",""],
-["f",1,"Grade O carries how many grade points?","10","9","8","7","O = 10, A = 9, B = 8, C = 7, D = 6, E = 5."],
-["f",1,"What does grade F mean?","Fail, 0 points","Fair, 5 points","First class, 10 points","Fantastic, 9 points","An F creates a backlog."],
-["f",1,"Ragging at NIT Raipur is…","Banned and punishable","A harmless tradition","Allowed in week one","Allowed inside hostels","Report it to the authorities or the anti-ragging helpline."],
-["f",1,"India's all-in-one emergency number is…","112","100","911","999",""],
-["f",1,"What should you always carry on campus?","Your ID card","Only a hall ticket","A passport","Nothing","The hostel rules say so too."],
-["f",1,"Which first-year course is listed with 0 credits?","NCC/NSS","Workshop","Yoga & Health","Value Education","Check the scheme table."],
-["f",2,"SPI stands for…","Semester Performance Index","Student Progress Indicator","Special Percentage Index","Semester Points Inventory","It is your result for one semester."],
-["f",2,"SPI is calculated as…","Σ(credit × grade point) ÷ Σ credits","Average of the letter grades","Total marks ÷ 100","Highest grade point","Credits weigh each course."],
-["f",2,"Credits in one first-year semester?","24","20","18","30","The scheme adds up to 24."],
-["f",2,"Workshop is worth how many credits?","2","1","3","4","It is a 0-0-4 course."],
-["f",2,"Mathematics-I is worth how many credits?","4","3","2","5","It is a 4-0-0 course."],
-["f",2,"An overnight hostel guest needs written permission from…","The warden","Any senior","The mess cook","The security guard","See Hostel rules in the Updates tab."]
+/* ---- v10: AI Tutor chatbot ---- */
+var AI_URL=""; /* paste your Worker URL here, e.g. https://student-corner-ai.yourname.workers.dev */
+var CB_MAXP=8,CB_DAILY=40,GEN="__gen";
+var CB={subj:ls("sc_cbs")||"",msgs:[],busy:false,ctl:null,raf:0};
+var CBQ=[
+ ["pattern","Pattern in 1 minute","Give me the WHOLE exam pattern of this subject so I can read it in one minute. Use this exact structure:\n1. Paper format (Mid Sem and End Sem separately: total marks, time, sections, number of questions, choices/compulsory) exactly as seen in the papers.\n2. Unit-wise marks weightage as a table (unit/topic | approx marks | how often asked).\n3. Question types asked (numerical, derivation, theory, short notes, diagram, code...) with rough share.\n4. What the examiner repeats and what is almost never asked.\n5. A 5-line scoring strategy.\nKeep it tight: under 350 words plus tables."],
+ ["repeat","Most repeated topics","Find the MOST REPEATED topics across all attached papers. Give a ranked table: Rank | Topic | Times asked | Which years and exam (Mid/End) | Typical marks | Chance in next exam (High/Medium/Low with a rough %). Then list 3 topics that are 'due' (asked earlier, missing recently). Base every number on what you actually see in the papers."],
+ ["five","5-year analysis","Do a year-by-year analysis of all attached papers (up to 5 years). First say which years are actually available. Then a table: Year | Exam | Difficulty | Main topics | New or unusual questions. After the table give: trends that are rising, trends that are falling, and 5 key takeaways for the student."],
+ ["hots","HOTS questions","Write 6 HOTS (higher order thinking) questions on the most important topics of this subject, in the style and marks of these papers. For each give: the question, marks, which paper pattern it is inspired by, and a full step by step solution."],
+ ["predict","Predicted paper","Using the repeat pattern and what is due, build a MODEL PAPER for the next End Sem with the same structure, marks and number of questions as the recent papers. After each question add a tag like [High chance: asked in 2025 End, 2024 Mid] explaining the evidence. End with a note that this is a pattern-based estimate, not a guarantee."],
+ ["formula","Formula sheet","Make a one-page revision sheet for the highest-weightage topics of this subject: key formulas, definitions, standard results and common mistakes, grouped by topic. Keep it compact."]
 ];
-function mb(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-var rng=Math.random;
-function R(){return rng()}function ri(n){return Math.floor(R()*n)}
-function sh(a){for(var i=a.length-1;i>0;i--){var j=ri(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
-function dstr(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
-function hs(s){var h=0;for(var i=0;i<s.length;i++)h=Math.imul(h,31)+s.charCodeAt(i)|0;return h}
-/* sound */
-var AC=null;
-function snd(t){if(P.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
-var S={coin:[[880,.06],[1320,.09]],ok:[[523,.08],[659,.08],[784,.14]],bad:[[220,.18],[160,.25]],hit:[[120,.2]],lvl:[[523,.09],[659,.09],[784,.09],[1047,.2]],badge:[[784,.08],[988,.08],[1319,.18]],clk:[[600,.04]],chai:[[660,.07],[990,.1]]}[t]||[];
-var at=AC.currentTime;S.forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type=(t==="bad"||t==="hit")?"sawtooth":"square";o.frequency.value=n[0];g.gain.setValueAtTime(.06,at);g.gain.exponentialRampToValueAtTime(.001,at+n[1]);o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+n[1]);at+=n[1]*.9})}catch(e){}}
-function vib(n){try{if(!P.mute&&navigator.vibrate)navigator.vibrate(n)}catch(e){}}
-/* world */
-var G=null,S="menu",raf=0,last=0,K={},J=null;
-function free(x,y,r){
-  if(x<r+4||x>W-r-4||y<r+4||y>H-r-4)return false;
-  if(G&&!G.open&&x>190-r&&x<290+r&&y>H-40-r)return false;
-  for(var i=0;i<4;i++){var b=BL[i];if(x>b[1]-r&&x<b[1]+b[3]+r&&y>b[2]-r&&y<b[2]+b[4]+18+r)return false}
-  return true}
-function mv(o,dx,dy,r){if(free(o.x+dx,o.y,r))o.x+=dx;if(free(o.x,o.y+dy,r))o.y+=dy}
-function spot(){var x,y,i=0;do{x=20+R()*(W-40);y=20+R()*(H-90);i++}while(!free(x,y,12)&&i<80);return[x,y]}
-function bake(){
-  var c=BG.getContext("2d");c.setTransform(D,0,0,D,0,0);
-  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#4aa85a");g.addColorStop(1,"#357f45");c.fillStyle=g;c.fillRect(0,0,W,H);
-  c.fillStyle="#c9c3b3";c.fillRect(0,136,W,26);c.fillRect(230,136,20,H-136);c.fillRect(230,338,150,18);
-  c.fillStyle="#2f7d3f";c.beginPath();c.ellipse(105,285,75,55,0,0,7);c.fill();c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=2;c.stroke();c.beginPath();c.moveTo(105,230);c.lineTo(105,340);c.stroke();c.beginPath();c.arc(105,285,16,0,7);c.stroke();
-  c.fillStyle="#7dd3fc";c.beginPath();c.arc(240,200,16,0,7);c.fill();c.strokeStyle="#e5e7eb";c.lineWidth=4;c.stroke();
-  [[30,190],[450,205],[40,410],[440,430],[110,480],[390,480],[150,190],[330,195],[60,130],[420,140]].forEach(function(t){c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(t[0],t[1]+10,12,5,0,0,7);c.fill();c.fillStyle="#7c4a1e";c.fillRect(t[0]-2,t[1],4,10);c.fillStyle="#1f6b33";c.beginPath();c.arc(t[0],t[1]-3,12,0,7);c.fill()});
-  BL.forEach(function(b){var x=b[1],y=b[2],w=b[3],h=b[4];
-    c.fillStyle="rgba(0,0,0,.28)";c.fillRect(x+8,y+h+10,w,14);
-    c.fillStyle="#1e293b";c.fillRect(x,y+h,w,18);c.fillStyle="#fde68a";for(var i=0;i<6;i++)c.fillRect(x+10+i*(w-20)/6,y+h+5,10,8);
-    c.fillStyle=b[5];c.fillRect(x,y,w,h);c.fillStyle="rgba(255,255,255,.22)";c.fillRect(x+6,y+6,w-12,h-12);
-    c.fillStyle="rgba(0,0,0,.25)";c.fillRect(x+w-6,y,6,h);
-    c.textAlign="center";c.fillStyle="#fff";c.font="22px system-ui";c.fillText(b[7],x+w/2,y+30);c.font="bold 11px system-ui";c.fillText(b[0].toUpperCase(),x+w/2,y+52)});
-  c.fillStyle="#475569";c.fillRect(184,H-44,8,44);c.fillRect(288,H-44,8,44);c.fillStyle="#f5b301";c.fillRect(182,H-48,12,6);c.fillRect(286,H-48,12,6);
+function aiAbs(u){try{return new URL(u,location.href).href}catch(e){return u}}
+function cbPapers(){
+  if(!CB.subj||CB.subj===GEN)return[];
+  return PYQ.filter(function(r){return r[0]===CB.subj}).sort(function(a,b){return psk(b)-psk(a)||(a[1]<b[1]?-1:1)}).slice(0,CB_MAXP);
 }
-function setup(){
-  var L=G.lv,f=G.m==="fresh";G.open=0;
-  G.p={x:240,y:440};G.cl=[0,0,0,0];G.cd=[0,0,0,0];G.hitL=0;G.inv=0;G.shake=0;G.gt=0;G.fx=0;G.fy=1;G.pt=[];G.fl=[];
-  G.time=G.m==="daily"?100:Math.max(55,(f?115:100)-L*7);
-  G.cn=[];for(var i=0;i<14;i++){var s=spot();G.cn.push({x:s[0],y:s[1],p:R()*6,on:1})}
-  var ch=spot();G.ch={x:ch[0],y:ch[1],on:1};
-  G.en=[];var n=f?Math.min(1+L,5):Math.min(2+L,8);
-  for(i=0;i<n;i++){do{s=spot()}while(Math.hypot(s[0]-240,s[1]-440)<150);G.en.push({x:s[0],y:s[1],a:R()*6.28,t:1,s:(f?32:42)+L*6,w:R()*6})}
+function cbYears(ps){var y={};ps.forEach(function(r){y[r[4]]=1});return Object.keys(y).sort()}
+function cbInfo(){
+  var ps=cbPapers();
+  if(CB.subj===GEN)$("cb_info").textContent="General mode: ask any engineering question.";
+  else if(!CB.subj)$("cb_info").textContent="Choose a subject to load its papers.";
+  else{var y=cbYears(ps);$("cb_info").textContent=ps.length+" papers loaded"+(y.length?" ("+y[0]+(y.length>1?"–"+y[y.length-1]:"")+")":"")+". Latest first, max "+CB_MAXP+"."}
 }
-function newGame(m){
-  rng=m==="daily"?mb(hs(dstr(new Date()))):Math.random;
-  G={m:m,lv:m==="daily"?3:1,lives:m==="fresh"?5:3,score:0,coins:0,streak:0,qc:0,used:{}};
-  setup();S="play";$("zs").classList.add("off");$("zq").classList.add("off");$("zg").classList.remove("off");toast("Level "+G.lv+": clear all 4 buildings, then reach the Main Gate!");run()}
-function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
-function loop(ts){
-  raf=0;if(S!=="play"&&S!=="quiz")return;
-  if(document.hidden||$("zv").style.display==="none"){if(S==="play")pause();return}
-  var dt=Math.min((ts-last)/1000,.05);last=ts;
-  if(S==="play")upd(dt);else qtick(dt);
-  draw(ts/1000);hud();raf=requestAnimationFrame(loop)}
-function upd(dt){
-  G.time-=dt;if(G.time<=0){over("Time's up!");return}
-  var p=G.p,dx=0,dy=0;
-  if(K.arrowleft||K.a)dx--;if(K.arrowright||K.d)dx++;if(K.arrowup||K.w)dy--;if(K.arrowdown||K.s)dy++;
-  if(J){dx+=J.dx;dy+=J.dy}
-  var l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l;l=1}
-  if(l>.1){G.fx=dx;G.fy=dy}
-  mv(p,dx*125*dt,dy*125*dt,8);
-  G.inv=Math.max(0,G.inv-dt);G.shake=Math.max(0,G.shake-dt*30);G.gt=Math.max(0,G.gt-dt);
-  G.cd=G.cd.map(function(v){return Math.max(0,v-dt)});
-  G.cn.forEach(function(c){if(c.on&&Math.hypot(c.x-p.x,c.y-p.y)<15){c.on=0;G.score+=10;G.coins++;P.coins++;snd("coin");burst(c.x,c.y,"#fde047",6);fl(c.x,c.y,"+10");if(G.coins===25)bd("c25")}});
-  if(G.ch.on&&Math.hypot(G.ch.x-p.x,G.ch.y-p.y)<16){G.ch.on=0;G.lives=Math.min(5,G.lives+1);G.time+=10;snd("chai");burst(G.ch.x,G.ch.y,"#fb923c",10);toast("☕ Chai! +1 life, +10 s")}
-  for(var i=0;i<4;i++){var b=BL[i];if(!G.cl[i]&&G.cd[i]<=0&&Math.hypot(b[1]+b[3]/2-p.x,b[2]+b[4]+32-p.y)<20){openQ(i);return}}
-  if(!G.open&&G.cl[0]&&G.cl[1]&&G.cl[2]&&G.cl[3]){G.open=1;snd("badge");toast("🚪 Main Gate is open! Run to it.")}
-  if(p.y>H-70&&p.x>180&&p.x<300){if(G.open&&p.y>H-46){lvlDone();return}if(!G.open&&!G.gt){G.gt=3;toast("Gate locked: answer all 4 buildings first")}}
-  var chase=(G.m!=="fresh"&&G.lv>=3)||G.lv>=5;
-  G.en.forEach(function(e){
-    e.t-=dt;e.w+=dt*6;var d=Math.hypot(p.x-e.x,p.y-e.y);
-    if(chase&&d<140)e.a=Math.atan2(p.y-e.y,p.x-e.x);else if(e.t<=0){e.a=Math.random()*6.283;e.t=1+Math.random()*1.5}
-    var ox=e.x,oy=e.y;mv(e,Math.cos(e.a)*e.s*dt,Math.sin(e.a)*e.s*dt,10);
-    if(Math.abs(e.x-ox)+Math.abs(e.y-oy)<e.s*dt*.3){e.a+=Math.PI*(.5+Math.random());e.t=.6}
-    if(d<17&&G.inv<=0){G.lives--;G.inv=1.6;G.hitL=1;G.shake=10;G.streak=0;snd("hit");vib(120);var a=Math.atan2(p.y-e.y,p.x-e.x);mv(p,Math.cos(a)*30,Math.sin(a)*30,8);if(G.lives<=0){over("Caught by the backlogs!")}}
+function cbMd(t){
+  var blocks=[];
+  var h=esc(t).replace(/```(\w*)\n([\s\S]*?)(```|$)/g,function(m,l,c){blocks.push("<pre><code>"+c+"</code></pre>");return "\u0000"+(blocks.length-1)+"\u0000"});
+  var L=h.split("\n"),o=[],i=0,list=null,m;
+  function close(){if(list){o.push("</"+list+">");list=null}}
+  function inl(s){return s.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|[^*\w])\*([^*\s][^*]*)\*/g,"$1<i>$2</i>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/&lt;br\s*\/?&gt;/g,"<br>")}
+  function cells(l){return l.trim().replace(/^\||\|$/g,"").split("|").map(function(c){return inl(c.trim())})}
+  var isT=function(l){return /^\s*\|.*\|\s*$/.test(l||"")};
+  while(i<L.length){
+    var l=L[i];
+    if(isT(l)&&isT(L[i+1])&&/^[\s|:-]+$/.test(L[i+1])){
+      close();var hd=cells(l);i+=2;var rows=[];
+      while(i<L.length&&isT(L[i])){rows.push(cells(L[i]));i++}
+      o.push('<div class="tw"><table><tr>'+hd.map(function(c){return "<th>"+c+"</th>"}).join("")+"</tr>"+rows.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>");
+      continue;
+    }
+    if(/^\u0000\d+\u0000$/.test(l.trim())){close();o.push(l.trim())}
+    else if((m=l.match(/^#{1,4}\s+(.*)/))){close();o.push("<h4>"+inl(m[1])+"</h4>")}
+    else if((m=l.match(/^\s*[-*•]\s+(.*)/))){if(list!=="ul"){close();o.push("<ul>");list="ul"}o.push("<li>"+inl(m[1])+"</li>")}
+    else if((m=l.match(/^\s*\d+[.)]\s+(.*)/))){if(list!=="ol"){close();o.push("<ol>");list="ol"}o.push("<li>"+inl(m[1])+"</li>")}
+    else if(!l.trim()){close()}
+    else{close();o.push("<p>"+inl(l)+"</p>")}
+    i++;
+  }
+  close();
+  return o.join("").replace(/\u0000(\d+)\u0000/g,function(m,n){return blocks[+n]||""});
+}
+function cbDraw(live){
+  var h="";
+  if(!CB.msgs.length){
+    h='<div class="aim aia"><b>Hi! I’m your engineering tutor.</b><br>Choose a subject above and tap a button for the exam pattern, repeated topics, 5-year analysis, HOTS or a predicted paper. Or type any question, in any engineering subject.</div>';
+  }
+  CB.msgs.forEach(function(m,k){
+    if(m.r==="u")h+='<div class="aim aiu">'+esc(m.t).replace(/\n/g,"<br>")+"</div>";
+    else{
+      var last=k===CB.msgs.length-1;
+      h+='<div class="aim aia">'+(m.t?cbMd(m.t):'<span class="meta">Reading the papers… about 20–60 seconds</span>')+(m.cached?'<div class="meta">Saved answer</div>':"")+(last&&!CB.busy&&m.t?'<div class="cbact"><button id="cb_re">Regenerate</button><button id="cb_cp">Copy</button></div>':"")+"</div>";
+    }
   });
-  G.pt=G.pt.filter(function(q){q[0]+=q[2]*dt;q[1]+=q[3]*dt;q[4]-=dt;return q[4]>0});
-  G.fl=G.fl.filter(function(q){q[1]-=28*dt;q[3]-=dt;return q[3]>0});
+  var log=$("cb_log"),near=log.scrollHeight-log.scrollTop-log.clientHeight<80;
+  log.innerHTML=h;
+  if(!live||near)log.scrollTop=log.scrollHeight;
+  $("cb_send").style.display=CB.busy?"none":"";$("cb_stop").style.display=CB.busy?"":"none";
+  var re=$("cb_re");if(re)re.onclick=function(){cbRegen()};
+  var cp=$("cb_cp");if(cp)cp.onclick=function(){var t=CB.msgs[CB.msgs.length-1].t;try{navigator.clipboard.writeText(t);cp.textContent="Copied"}catch(e){}};
 }
-function burst(x,y,c,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,s=30+Math.random()*60;G.pt.push([x,y,Math.cos(a)*s,Math.sin(a)*s,.5,c])}}
-function fl(x,y,t){G.fl.push([x,y,t,1])}
-function toast(t){var b=$("zt"),d=document.createElement("div");d.textContent=t;b.appendChild(d);while(b.children.length>2)b.removeChild(b.firstChild);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},2600)}
-function bd(id){if(P.badges[id])return;P.badges[id]=1;save();toast("🎖️ Badge: "+BD[id][1]);snd("badge")}
-/* quiz */
-var SB=["Maths","Physics","Chemistry","Comm Skills","Workshop","Programming","Mechanics"];
-function fin(q,ans,e,d,alt){
-  var a=ans.toFixed(2),set=[a];
-  [alt!=null?alt.toFixed(2):null,(ans+.25).toFixed(2),(ans-.3).toFixed(2),(ans+.5).toFixed(2),(ans-.55).toFixed(2)].forEach(function(x){if(x&&set.length<4&&set.indexOf(x)<0&&+x<=10)set.push(x)});
-  for(var k=1;set.length<4;k++){var x=(ans-.7*k).toFixed(2);if(set.indexOf(x)<0)set.push(x)}
-  return{c:"s",d:d,q:q,o:sh(set.map(function(x,i){return[x,i===0]})),e:e,t:25}}
-function spiQ(d){
-  var gs=["O","A","B","C","D"],gp=[10,9,8,7,6];
-  if(d>=3&&R()<.4){var s1=(70+ri(26))/10,s2=(65+ri(30))/10,c1=22+ri(3),c2=20+ri(5);
-    return fin("Sem 1: SPI "+s1.toFixed(1)+" with "+c1+" credits. Sem 2: SPI "+s2.toFixed(1)+" with "+c2+" credits. What is the CPI?",(s1*c1+s2*c2)/(c1+c2),"CPI = Σ(SPI × credits) ÷ Σ credits.",d)}
-  var n=d>=3?4:3,cr=[4,3,3,2,1],nm=sh(SB.slice()),pts=0,tc=0,gsum=0,t=[];
-  for(var i=0;i<n;i++){var c=cr[ri(5)],k=ri(d===1?3:5);pts+=c*gp[k];tc+=c;gsum+=gp[k];t.push(nm[i]+" "+c+"cr "+gs[k])}
-  var ans=pts/tc;return fin(t.join(" · ")+". (O=10, A=9, B=8, C=7, D=6) What is the SPI?",ans,"SPI = "+pts+" ÷ "+tc+" = "+ans.toFixed(2)+".",d,gsum/n)}
-function mk(cat){
-  var d=G.m==="daily"?3:G.m==="fresh"?Math.min(2,Math.ceil(G.lv/2)):Math.min(3,Math.ceil(G.lv/2));
-  if(cat==="s")return spiQ(d);
-  var pool=Q.filter(function(x){return x[0]===cat&&x[1]<=d&&!G.used[x[2]]});
-  if(!pool.length){Q.forEach(function(x){if(x[0]===cat)delete G.used[x[2]]});pool=Q.filter(function(x){return x[0]===cat&&x[1]<=d})}
-  var x=pool[ri(pool.length)];G.used[x[2]]=1;
-  return{c:cat,d:x[1],q:x[2],o:sh([[x[3],1],[x[4],0],[x[5],0],[x[6],0]]),e:x[7]||"",t:15}}
-function openQ(i){
-  S="quiz";var q=mk(BL[i][6]);q.tm=q.t;G.q={i:i,q:q,done:0};
-  $("zq").innerHTML='<div class="zqc">'+BL[i][7]+" "+BL[i][8]+'</div><div class="zqq">'+esc(q.q)+'</div><div class="zqb">'+q.o.map(function(o,j){return'<button data-k="'+j+'">'+(j+1)+". "+esc(o[0])+'</button>'}).join("")+'</div><div class="zbar"><i id="zqt"></i></div><div class="zqe" id="zqe"></div>';
-  $("zq").classList.remove("off");try{$("zq").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}}
-function qtick(dt){var Z=G.q;if(Z.done)return;Z.q.t-=dt;$("zqt").style.width=Math.max(0,Z.q.t/Z.q.tm*100)+"%";if(Z.q.t<=0)ans(-1)}
-function ans(k){
-  var Z=G.q;if(!Z||Z.done)return;Z.done=1;var q=Z.q,ok=k>=0&&q.o[k][1],bs=$("zq").querySelectorAll("button");
-  q.o.forEach(function(o,j){if(o[1])bs[j].className="ok";else if(j===k)bs[j].className="no";bs[j].disabled=true});
-  var b=BL[Z.i],dx=b[1]+b[3]/2,dy=b[2]+b[4]+32;
-  if(ok){var pts=100+q.d*25+Math.min(G.streak,5)*20+(q.c==="s"?100:0);G.score+=pts;G.streak++;G.cl[Z.i]=1;G.qc++;fl(dx,dy,"+"+pts);burst(dx,dy,"#22c55e",14);snd("ok");vib(30);bd("first");if(G.streak>=3)bd("str3");if(q.c==="s")bd("spi")}
-  else{G.streak=0;G.cd[Z.i]=5;G.time=Math.max(1,G.time-5);snd("bad");vib([60,40,60])}
-  $("zqe").textContent=(ok?"✅ Correct! ":(k<0?"⏰ Time up. ":"❌ Not quite. "))+q.e+(ok?"":" (−5 s, retry in 5 s)");
-  setTimeout(function(){if(S==="quiz"){$("zq").classList.add("off");S="play";run()}},ok?1200:1900)}
-/* flow */
-function lvlDone(){
-  var bonus=150+Math.floor(G.time)*2;G.score+=bonus;if(!G.hitL)bd("clean");
-  if(G.m==="daily"){over("Daily Challenge complete!",1);return}
-  G.lv++;if(G.lv>=3)bd("l3");if(G.lv>=5)bd("l5");S="lvl";snd("lvl");scr("lvl",bonus)}
-function over(msg,win){
-  S="over";var ds="";
-  if(G.m==="daily"&&win){var td=dstr(new Date());
-    if(P.daily.d!==td){var y=dstr(new Date(Date.now()-864e5));P.daily.s=P.daily.d===y?P.daily.s+1:1;P.daily.d=td;var bn=200+50*Math.min(P.daily.s,7);P.coins+=bn;G.score+=300;ds="Daily reward: +"+bn+" coins · "+P.daily.s+"-day streak 🔥"}
-    else ds="Today's reward is already claimed. Replay for fun!";bd("daily")}
-  if(G.score>P.best)P.best=G.score;save();snd(win?"lvl":"bad");scr("over",msg,ds)}
-function pause(){if(S!=="play")return;S="pause";scr("pause");draw(performance.now()/1000)}
-function resume(){S="play";$("zs").classList.add("off");run()}
-function qual(){var b=P.board;return G.score>0&&(b.length<10||G.score>b[b.length-1].s)}
-function B(a,t,s,c){return'<button class="zb '+(c||"")+'" data-a="'+a+'">'+t+(s?"<small>"+s+"</small>":"")+"</button>"}
-function scr(k,a,b){
-  var h="",hide=0,tot=Object.keys(P.badges).length;
-  if(k==="start"){hide=1;var dn=P.daily.d===dstr(new Date());
-    h='<div class="zbox"><div class="zlogo">NITRR CAMPUS QUEST</div><div class="zsub">The Freshers Challenge</div><div class="zbtns">'+B("fresh","🎓 Freshers Mode","5 lives · friendly quizzes · slower backlogs","go")+B("classic","⚡ Classic Mode","3 lives · tougher quizzes · faster backlogs")+B("arcade","🕹️ Arcade Games","Backlog Runner · Scary Teacher · Gun Arena")+B("daily","📅 Daily Challenge",dn?"Done today ✓ (replay for fun)":"Same map for everyone · bonus coins · streak "+P.daily.s)+'</div>'
-    +'<div class="zrow">'+SK.map(function(s,i){var u=P.coins>=s[2];return'<button data-a="skin'+i+'" class="'+(P.skin===i?"sel":"")+'" '+(u?"":"disabled")+'><span style="color:'+s[1]+'">●</span> '+(u?s[0]:"🔒 "+s[2])+'</button>'}).join("")+'</div>'
-    +'<div class="zst"><div>🪙 '+P.coins+'<small>Total coins</small></div><div>⭐ '+P.best+'<small>Best score</small></div></div>'
-    +'<div class="zrow"><button data-a="board">🌍 Leaderboard</button><button data-a="badges">🎖️ Badges '+tot+'/8</button><button data-a="how">❓ How to play</button><button data-a="mute">'+(P.mute?"🔇 Sound off":"🔊 Sound on")+'</button></div></div>'}
-  else if(k==="how"){hide=1;h='<div class="zbox"><div class="zlogo">HOW TO PLAY</div><ul class="zl"><li>Move with <b>WASD/arrows</b>, or touch and drag on the map.</li><li>Stand on a glowing ring to take that building quiz: 🏛️ Engineering, 📚 SPI Challenge, 🏠 Freshers, 🍜 Campus Trivia.</li><li>Answer all 4 correctly to open the <b>Main Gate</b>, then run to it.</li><li>Collect 🪙 for points. ☕ gives +1 life and +10 s.</li><li>Dodge the <b>F</b> backlogs! Each hit costs a life.</li><li>A wrong answer costs 5 s. Keys 1 to 4 pick answers.</li><li>Every level adds more backlogs, less time and harder questions.</li></ul>'+B("menu","Back")+'</div>'}
-  else if(k==="board"){hide=1;h='<div class="zbox"><div class="zlogo">LEADERBOARD</div><div class="zsub">Top 10 scores on this device</div><ol class="zl">'+(P.board.length?P.board.map(function(r){return"<li><b>"+esc(r.n)+"</b> · "+r.s+" pts · Lv "+r.l+" · "+esc(r.m)+"</li>"}).join(""):"<li>No scores yet. Be the first!</li>")+'</ol>'+B("menu","Back")+'</div>'}
-  else if(k==="badges"){hide=1;h='<div class="zbox"><div class="zlogo">BADGES</div><div class="zsub">'+tot+' of 8 unlocked</div><div class="zbd">'+Object.keys(BD).map(function(i){var d=BD[i];return'<div class="'+(P.badges[i]?"":"lk")+'"><b>'+d[0]+" "+d[1]+"</b>"+d[2]+"</div>"}).join("")+'</div><div class="zbtns" style="margin-top:12px">'+B("menu","Back")+'</div></div>'}
-  else if(k==="pause"){h='<div class="zbox"><div class="zlogo">PAUSED</div><div class="zst"><div>⭐ '+G.score+'<small>Score</small></div><div>Lv '+G.lv+'<small>Level</small></div></div><div class="zbtns">'+B("resume","▶ Resume","","go")+B("again","↻ Restart")+B("menu","🏠 Main menu")+'</div></div>'}
-  else if(k==="lvl"){h='<div class="zbox"><div class="zlogo">LEVEL CLEARED!</div><div class="zsub">Bonus +'+a+' (time and clear bonus)</div><div class="zst"><div>⭐ '+G.score+'<small>Score</small></div><div>🪙 '+G.coins+'<small>Coins this run</small></div></div><div class="zbtns">'+B("next","Next level ➜","Level "+G.lv+": more backlogs, less time","go")+'</div></div>'}
-  else if(k==="over"){var q=qual();h='<div class="zbox"><div class="zlogo">GAME OVER</div><div class="zsub">'+esc(a)+'</div><div class="zst"><div>⭐ '+G.score+'<small>Score</small></div><div>Lv '+G.lv+'<small>Level</small></div><div>🪙 '+G.coins+'<small>Coins</small></div><div>✅ '+G.qc+'<small>Correct answers</small></div></div>'+(b?'<div class="zsub">'+esc(b)+'</div>':"")+(q?'<input id="zn" maxlength="14" placeholder="Your name for the leaderboard" value="'+esc(P.name)+'"><div class="zbtns">'+B("save","🏆 Save score","","go")+'</div>':"")+'<div class="zbtns" style="margin-top:8px">'+B("again","↻ Play again")+B("menu","🏠 Main menu")+'</div></div>'}
-  $("zs").innerHTML=h;$("zs").classList.remove("off");$("zg").classList.toggle("off",!!hide);$("zq").classList.add("off");$("zx").classList.add("off");XS="menu";bt++}
-function act(a){
-  if(a==="fresh"||a==="daily")newGame(a);else if(a==="classic")newGame("classic");
-  else if(a==="again")newGame(G.m);
-  else if(a==="resume")resume();
-  else if(a==="next"){setup();S="play";$("zs").classList.add("off");run()}
-  else if(a==="menu"){S="menu";scr("start")}
-  else if(a==="board")gboard("quest");else if(a==="arcade")arc();else if(a.indexOf("lb:")===0)gboard(a.slice(3));else if(a.indexOf("x:")===0)xact(a.slice(2));else if(a==="how"||a==="badges")scr(a);
-  else if(a==="mute"){P.mute=P.mute?0:1;save();scr("start")}
-  else if(a.indexOf("skin")===0){P.skin=+a.slice(4);save();scr("start")}
-  else if(a==="save"){var n=($("zn").value||"").trim()||"Player";P.name=n;P.board.push({n:n,s:G.score,l:G.lv,m:G.m==="fresh"?"Freshers":G.m==="daily"?"Daily":"Classic"});P.board.sort(function(x,y){return y.s-x.s});P.board=P.board.slice(0,10);save();sub("quest",n,G.score);gboard("quest")}}
-$("zs").onclick=function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;snd("clk");act(b.getAttribute("data-a"))};
-$("zq").onclick=function(e){var b=e.target.closest("[data-k]");if(b)ans(+b.getAttribute("data-k"))};
-$("zpa").onclick=function(){if(S==="play")pause()};
-$("zmu").onclick=function(){P.mute=P.mute?0:1;save();$("zmu").textContent=P.mute?"🔇":"🔊"};
-$("zmu").textContent=P.mute?"🔇":"🔊";
-/* input */
-addEventListener("keydown",function(e){
-  if($("zv").style.display==="none")return;var k=e.key.toLowerCase();
-  if(S==="play"||S==="quiz"){if(k.indexOf("arrow")===0||k===" ")e.preventDefault()}
-  K[k]=1;
-  if(S==="play"&&(k==="p"||k==="escape"))pause();else if(S==="pause"&&(k==="p"||k==="escape"))resume();
-  else if(S==="quiz"&&k>="1"&&k<="4")ans(+k-1)});
-addEventListener("keyup",function(e){K[e.key.toLowerCase()]=0});
-addEventListener("blur",function(){K={};if(S==="play")pause()});
-document.addEventListener("visibilitychange",function(){if(document.hidden&&S==="play")pause()});
-function pp(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
-cv.addEventListener("pointerdown",function(e){var p=pp(e);J={id:e.pointerId,x:p[0],y:p[1],dx:0,dy:0,kx:0,ky:0};try{cv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
-cv.addEventListener("pointermove",function(e){if(!J||e.pointerId!==J.id)return;var p=pp(e),dx=p[0]-J.x,dy=p[1]-J.y,l=Math.hypot(dx,dy),m=Math.min(l,45);J.dx=l>6?dx/l*(m/45):0;J.dy=l>6?dy/l*(m/45):0;J.kx=J.dx*45;J.ky=J.dy*45;e.preventDefault()});
-function jend(e){if(J&&e.pointerId===J.id)J=null}
-cv.addEventListener("pointerup",jend);cv.addEventListener("pointercancel",jend);
-/* render */
-function draw(t){
-  cx.setTransform(D,0,0,D,0,0);cx.save();
-  if(G.shake>0)cx.translate((Math.random()-.5)*G.shake,(Math.random()-.5)*G.shake);
-  cx.drawImage(BG,0,0,W,H);cx.textAlign="center";
-  BL.forEach(function(b,i){var dx=b[1]+b[3]/2,dy=b[2]+b[4]+32,c=G.cl[i];cx.beginPath();cx.arc(dx,dy,14+Math.sin(t*4+i)*2,0,7);cx.lineWidth=3;cx.strokeStyle=c?"#22c55e":G.cd[i]>0?"#9ca3af":"#fde047";cx.stroke();cx.font="14px system-ui";cx.fillText(c?"✅":G.cd[i]>0?"⏳":"❓",dx,dy+5)});
-  cx.fillStyle=G.open?"#22c55e":"#ef4444";cx.fillRect(192,H-30,96,6);cx.fillStyle="#fff";cx.font="bold 10px system-ui";cx.fillText(G.open?"MAIN GATE · GO!":"MAIN GATE · LOCKED",240,H-12);
-  G.cn.forEach(function(c){if(!c.on)return;var s=Math.abs(Math.sin(t*3+c.p));cx.fillStyle="#fbbf24";cx.strokeStyle="#92400e";cx.lineWidth=1.5;cx.beginPath();cx.ellipse(c.x,c.y,6*s+1.5,7,0,0,7);cx.fill();cx.stroke()});
-  if(G.ch.on){cx.font="20px system-ui";cx.fillText("☕",G.ch.x,G.ch.y+7+Math.sin(t*4)*3)}
-  G.en.forEach(function(e){var w=Math.sin(e.w)*1.5;cx.fillStyle="rgba(0,0,0,.25)";cx.beginPath();cx.ellipse(e.x,e.y+9,10,4,0,0,7);cx.fill();cx.fillStyle="#7c3aed";cx.beginPath();cx.arc(e.x,e.y,10+w,0,7);cx.fill();cx.fillStyle="#fff";cx.font="bold 12px system-ui";cx.fillText("F",e.x,e.y+4);cx.fillStyle="#fde047";cx.fillRect(e.x-6,e.y-6,4,2);cx.fillRect(e.x+2,e.y-6,4,2)});
-  var p=G.p;if(!(G.inv>0&&Math.floor(t*14)%2)){var c=SK[P.skin][1];cx.fillStyle="rgba(0,0,0,.28)";cx.beginPath();cx.ellipse(p.x,p.y+9,9,4,0,0,7);cx.fill();cx.fillStyle=c;cx.beginPath();cx.arc(p.x,p.y,9,0,7);cx.fill();cx.fillStyle="#fde4c8";cx.beginPath();cx.arc(p.x+G.fx*2,p.y-2+G.fy*2,5.5,0,7);cx.fill();cx.fillStyle="#fff";cx.beginPath();cx.arc(p.x,p.y-5,6,Math.PI,0);cx.fill();cx.fillStyle="#111";cx.fillRect(p.x+G.fx*3-2,p.y-3+G.fy*2,1.6,2);cx.fillRect(p.x+G.fx*3+1,p.y-3+G.fy*2,1.6,2)}
-  G.pt.forEach(function(q){cx.fillStyle=q[5];cx.fillRect(q[0],q[1],3,3)});
-  cx.font="bold 13px system-ui";G.fl.forEach(function(q){cx.globalAlpha=Math.min(1,q[3]);cx.fillStyle="#fff";cx.strokeStyle="#000";cx.lineWidth=3;cx.strokeText(q[2],q[0],q[1]);cx.fillText(q[2],q[0],q[1])});cx.globalAlpha=1;
-  if(J){cx.strokeStyle="rgba(255,255,255,.7)";cx.lineWidth=2;cx.beginPath();cx.arc(J.x,J.y,45,0,7);cx.stroke();cx.fillStyle="rgba(255,255,255,.55)";cx.beginPath();cx.arc(J.x+J.kx,J.y+J.ky,16,0,7);cx.fill()}
-  cx.restore()}
-function hv(i,v){var e=$(i);if(e.__v!==v){e.__v=v;e.textContent=v}}
-function hud(){
-  var s=Math.max(0,Math.ceil(G.time));
-  hv("zl","❤️".repeat(Math.max(0,G.lives)));hv("zsc","⭐ "+G.score);hv("zco","🪙 "+G.coins);hv("ztm","⏱ "+Math.floor(s/60)+":"+("0"+s%60).slice(-2));hv("zlv","Lv "+G.lv+(G.m==="daily"?" · Daily":""));
-  hv("zob",BL.map(function(b,i){return G.cl[i]?"✅":b[7]}).join(" ")+"  →  "+(G.open?"🚪 Gate open!":"🔒 Gate"))}
-/* ---- v11: Arcade games + global leaderboard ---- */
-/* BACKEND for hosting anywhere: paste your Firebase Realtime Database URL below (no trailing slash).
-   Rules: {"rules":{".read":true,".write":true,"board_run":{".indexOn":["s"]},"board_tch":{".indexOn":["s"]},"board_arn":{".indexOn":["s"]}}} */
-var FB="";
-var CID=Math.random().toString(36).slice(2,10);
-var LB=null,RM=null,UID="",PEERS=[],LU=null;
-function pres(o){try{if(RM){RM.presence(o).catch(function(){})}else if(FB){var u=FB+"/live/"+CID+".json";if(o.g==null)fetch(u,{method:"DELETE"}).catch(function(){});else{o.t=Date.now();fetch(u,{method:"PUT",body:JSON.stringify(o)}).catch(function(){})}}}catch(e){}}
-setInterval(function(){if(RM||!FB)return;fetch(FB+"/live.json").then(function(r){return r.json()}).then(function(o){var n=Date.now();PEERS=Object.keys(o||{}).filter(function(k){return k!==CID&&o[k]&&n-o[k].t<6000}).map(function(k){return{presence:o[k]}});lvl()}).catch(function(){})},1200);
-(async function(){try{var c=window.claude;if(!c||!c.use)return;try{var u=await c.use("user");if(u){var m=await u.me();UID=(m&&m.id)||""}}catch(e){}LB=await c.use("db");RM=await c.use("room");if(RM)RM.onPeers(function(ch){PEERS=(ch.peers||[]).filter(function(p){return!p.isMe});lvl()})}catch(e){}})();
-var xl=document.createElement("div");xl.id="xlive";xl.className="meta";xl.style.cssText="text-align:center;margin-top:6px";$("xc").parentNode.appendChild(xl);
-function lvl(){var t=PEERS.length?"👥 "+PEERS.length+" online: "+PEERS.slice(0,5).map(function(p){var r=p.presence||{};return esc(String(r.n||"Player").slice(0,14))+(r.g?" ⭐"+(r.s|0):"")}).join(" · "):(RM||FB)?"👥 Waiting for other players… share this page's link":"👥 Set your Firebase URL (FB) to enable multiplayer";var e=$("xlive");if(e)e.innerHTML=t;e=$("xon");if(e)e.innerHTML=PEERS.length+" online"}
-var GN={quest:"Campus Quest",run:"Backlog Runner",tch:"Scary Teacher",arn:"Gun Arena"};
-P.lb=P.lb||{};P.xb=P.xb||{};
-var XS="menu",X=null,xr=0,xlast=0,xc=$("xc"),xx=xc.getContext("2d"),XJ=null,sw=null,bt=0;
-xc.width=W*D;xc.height=H*D;
-function sid(n){return(UID||String(n).toLowerCase().replace(/[^a-z0-9]/g,"_")||"p").slice(0,60)}
-function sub(g,n,s){var a=P.lb[g]=P.lb[g]||[];a.push({n:n,s:s});a.sort(function(x,y){return y.s-x.s});P.lb[g]=a.slice(0,10);save();if(g==="quest")return;var v={n:String(n).slice(0,14),s:Math.round(s),t:Date.now()};
-  try{if(LB){var r=LB.collection("board_"+g).doc(sid(n));r.get().then(function(d){var o=d.exists?d.data():null;if(o&&o.s>=s)return;return r.set(v)}).catch(function(){})}
-  else if(FB){var u=FB+"/board_"+g+"/"+sid(n)+".json";fetch(u).then(function(r){return r.json()}).then(function(o){if(o&&o.s>=s)return;return fetch(u,{method:"PUT",body:JSON.stringify(v)})}).catch(function(){})}}catch(e){}}
-function top(g,cb){if(LU){LU();LU=null}if(g==="quest"){cb(null);return}
-  try{if(LB){LU=LB.collection("board_"+g).orderBy("s","desc").limit(10).onSnapshot(function(q){cb(q.docs.map(function(d){return d.data()}).filter(function(x){return x&&typeof x.s==="number"}))},function(){cb(null)});return}
-  if(FB){var go=function(){fetch(FB+"/board_"+g+".json?orderBy=%22s%22&limitToLast=10").then(function(r){return r.json()}).then(function(o){cb(Object.keys(o||{}).map(function(k){return o[k]}).filter(function(x){return x&&typeof x.s==="number"}).sort(function(x,y){return y.s-x.s}))}).catch(function(){cb(null)})};go();var iv=setInterval(go,5000);LU=function(){clearInterval(iv)};return}}catch(e){}
-  cb(null)}
-function gboard(g){
-  var my=++bt,tabs='<div class="zrow">'+Object.keys(GN).map(function(k){return'<button data-a="lb:'+k+'" class="'+(k===g?"sel":"")+'">'+GN[k]+'</button>'}).join("")+'</div>';
-  function paint(rows,on){$("zs").innerHTML='<div class="zbox"><div class="zlogo">LEADERBOARD</div><div class="zsub">'+GN[g]+" · "+(on?"🌍 Live global top 10 · all players":(FB||LB?"Connecting… showing this device":"This device only"))+'</div><ol class="zl">'+(rows.length?rows.map(function(r){return"<li><b>"+esc(r.n)+"</b> · "+r.s+" pts</li>"}).join(""):"<li>No scores yet. Be the first!</li>")+'</ol>'+tabs+'<div class="zbtns" style="margin-top:12px">'+B("arcade","🕹️ Arcade")+B("menu","Home")+'</div></div>'}
-  $("zs").classList.remove("off");$("zg").classList.add("off");$("zx").classList.add("off");$("zq").classList.add("off");XS="menu";
-  paint(g==="quest"?P.board.map(function(r){return{n:r.n,s:r.s}}):(P.lb[g]||[]),false);
-  top(g,function(r){if(my!==bt){if(LU){LU();LU=null}return}if(r)paint(r,true)})}
-function arc(){XS="menu";bt++;pres({g:null});setTimeout(lvl,0);$("zx").classList.add("off");$("zg").classList.add("off");$("zq").classList.add("off");$("zs").classList.remove("off");
-  $("zs").innerHTML='<div class="zbox"><div class="zlogo">ARCADE</div><div class="zsub">Live multiplayer · <span id="xon"></span></div><input id="zn0" maxlength="14" placeholder="Your name" value="'+esc(P.name)+'" style="margin:8px 0"><div class="zbtns">'+B("x:run","🏃 Backlog Runner","3-lane endless run · swipe or arrow keys","go")+B("x:tch","👩‍🏫 Scary Teacher","Sneak in the dark, grab the papers, don't get caught")+B("x:arn","🔫 Gun Arena","Gun game: a better weapon every few kills")+B("board","🌍 Global leaderboard")+B("menu","Back to Campus Quest")+'</div></div>'}
-function xact(a){if(a==="run"||a==="tch"||a==="arn")xstart(a);else if(a==="again")xstart(X.g);else if(a==="res"){XS="play";$("zs").classList.add("off");xrun()}
-  else if(a==="arc")arc();else if(a==="save"){var n=($("zn").value||"").trim()||"Player";P.name=n;sub(X.g,n,X.fs);gboard(X.g)}}
-function xscr(k,m){var h;
-  if(k==="pause")h='<div class="zbox"><div class="zlogo">PAUSED</div><div class="zbtns" style="margin-top:12px">'+B("x:res","▶ Resume","","go")+B("x:again","↻ Restart")+B("x:arc","🕹️ Arcade menu")+'</div></div>';
-  else h='<div class="zbox"><div class="zlogo">GAME OVER</div><div class="zsub">'+esc(m)+" · "+GN[X.g]+'</div><div class="zst"><div>⭐ '+X.fs+'<small>Score</small></div><div>🏅 '+(P.xb[X.g]||0)+'<small>Your best</small></div></div><input id="zn" maxlength="14" placeholder="Your name" value="'+esc(P.name)+'"><div class="zbtns">'+B("x:save","🌍 Submit to leaderboard","","go")+B("x:again","↻ Play again")+B("x:arc","🕹️ Arcade menu")+'</div></div>';
-  $("zs").innerHTML=h;$("zs").classList.remove("off")}
-function xover(m){XS="over";pres({g:null});X.fs=Math.floor(X.score);if(X.fs>(P.xb[X.g]||0))P.xb[X.g]=X.fs;save();if(P.name&&X.fs>0)sub(X.g,P.name,X.fs);snd("bad");vib(200);xscr("over",m)}
-function xpause(){if(XS==="play"){XS="pause";xscr("pause")}}
-var TW=[[100,130,16,150],[250,210,150,16],[370,330,16,140],[110,390,150,16],[200,60,16,90],[330,90,16,70]],TK=[[30,60,30,40],[420,200,30,40],[40,300,30,40],[300,440,30,40]];
-var WP=[["Pistol",0,.38,1,1],["SMG",8,.12,1,1],["Shotgun",20,.55,1,3],["Rifle",35,.2,2,1],["Minigun",55,.07,1,1]];
-var XI={run:"Swipe left/right to change lane, swipe up to jump. Arrow keys / WASD / Space on desktop.",tch:"Move to sneak. Stay out of the teacher's light cone. Blue lockers hide you. Collect all papers, then reach EXIT.",arn:"Move to dodge. You auto-fire at the nearest backlog. Kill streaks unlock better guns."};
-function rc(x,y,r,a){for(var i=0;i<a.length;i++){var w=a[i];if(x>w[0]-r&&x<w[0]+w[2]+r&&y>w[1]-r&&y<w[1]+w[3]+r)return true}return false}
-function xfree(x,y,r){return x>r+4&&x<W-r-4&&y>r+4&&y<H-r-4&&!rc(x,y,r,TW)}
-function xmv(o,dx,dy,r){if(xfree(o.x+dx,o.y,r))o.x+=dx;if(xfree(o.x,o.y+dy,r))o.y+=dy}
-function xdir(){var dx=0,dy=0;if(K.arrowleft||K.a)dx--;if(K.arrowright||K.d)dx++;if(K.arrowup||K.w)dy--;if(K.arrowdown||K.s)dy++;if(XJ){dx+=XJ.dx;dy+=XJ.dy}var l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}return[dx,dy]}
-function los(a,b){for(var i=1;i<15;i++)if(rc(a.x+(b.x-a.x)*i/15,a.y+(b.y-a.y)*i/15,0,TW))return false;return true}
-function rs(r){var x,y,i=0;do{x=20+Math.random()*(W-40);y=20+Math.random()*(H-40);i++}while((!xfree(x,y,r)||rc(x,y,0,TK)||Math.hypot(x-40,y-500)<140)&&i<90);return[x,y]}
-function tsetup(){var L=X.lv;X.p={x:40,y:500};X.inv=2;X.pa=[];X.pc=0;X.open=0;X.te=[];for(var i=0;i<4+L;i++){var s=rs(14);X.pa.push({x:s[0],y:s[1],g:0})}
-  for(i=0;i<1+(L>1)+(L>3);i++){s=rs(12);X.te.push({x:s[0],y:s[1],a:0,tx:s[0],ty:s[1],al:0,sp:55+L*6})}}
-function xstart(g){var q0=$("zn0");if(q0&&q0.value.trim()){P.name=q0.value.trim().slice(0,14);save()}
-  X={g:g,score:0,t:0,lives:3,shake:0,inv:0,msg:"",mt:0,pt:[],lv:1};
-  if(g==="run"){X.lane=1;X.px=240;X.j=0;X.jt=-1;X.ob=[];X.cn=[];X.sp=0;X.dist=0;X.coins=0}
-  else if(g==="tch")tsetup();
-  else{X.p={x:240,y:270,hp:100};X.bl=[];X.en=[];X.dr=[];X.wv=1;X.q=8;X.sp=0;X.kills=0;X.cd=0;X.wi=0}
-  XS="play";$("zs").classList.add("off");$("zg").classList.add("off");$("zq").classList.add("off");bt++;$("zx").classList.remove("off");$("xi").textContent=XI[g];
-  try{$("zx").scrollIntoView({block:"nearest"})}catch(e){}xrun()}
-function xrun(){if(!xr){xlast=performance.now();xr=requestAnimationFrame(xloop)}}
-function xloop(ts){xr=0;if(XS!=="play")return;
-  if(document.hidden||$("zv").style.display==="none"){xpause();return}
-  var dt=Math.min((ts-xlast)/1000,.05);xlast=ts;X.t+=dt;X.shake=Math.max(0,X.shake-dt*30);if(X.mt>0)X.mt-=dt;
-  ({run:urun,tch:utch,arn:uarn})[X.g](dt);
-  if((RM||FB)&&XS==="play"&&X.t-(X.lp||0)>(RM?.15:.6)){X.lp=X.t;var q1=X.p||{};pres({n:P.name||"Player",g:X.g,s:Math.floor(X.score||0),x:Math.round(q1.x||0),y:Math.round(q1.y||0)})}
-  if(XS==="play"){xdraw(ts/1000);xhud();xr=requestAnimationFrame(xloop)}}
-function xhud(){var a,b,c;
-  if(X.g==="run"){a="❤️".repeat(Math.max(0,X.lives));b="⭐ "+Math.floor(X.score);c="🪙 "+X.coins+" · "+Math.floor(X.dist)+"m"}
-  else if(X.g==="tch"){a="❤️".repeat(Math.max(0,X.lives));b="📄 "+X.pc+"/"+X.pa.length;c="Lv "+X.lv+" · ⭐ "+X.score}
-  else{a="❤ "+Math.max(0,Math.ceil(X.p.hp))+" HP";b="🔫 "+WP[X.wi][0];c="Wave "+X.wv+" · ☠ "+X.kills+" · ⭐ "+X.score}
-  hv("xa",a);hv("xb",b);hv("xcn",c);hv("xm",X.mt>0?X.msg:"")}
-/* Backlog Runner */
-function sc(y){return .25+.75*Math.max(0,(y-60)/400)}
-function lx(l,y){return 240+(l-1)*130*sc(y)}
-function jump(){if(X.jt<0){X.jt=0;snd("clk")}}
-function urun(dt){
-  X.sp=Math.min(560,240+X.t*6);X.dist+=X.sp*dt/10;X.score=X.dist+X.coins*10;X.inv=Math.max(0,X.inv-dt);
-  X.px+=(lx(X.lane,450)-X.px)*Math.min(1,dt*14);
-  if(X.jt>=0){X.jt+=dt;X.j=Math.sin(Math.PI*X.jt/.62);if(X.jt>=.62){X.jt=-1;X.j=0}}
-  X.spw=(X.spw||0)-dt;
-  if(X.spw<=0){X.spw=Math.max(.42,1.05-X.t*.01)*(.8+Math.random()*.4);var l=Math.floor(Math.random()*3);
-    if(Math.random()<.55)X.ob.push({l:l,y:60,low:Math.random()<.4});else for(var i=0;i<4;i++)X.cn.push({l:l,y:60-i*38})}
-  var v=X.sp*dt*.9;X.ob.forEach(function(o){o.y+=v});X.cn.forEach(function(o){o.y+=v});
-  X.cn=X.cn.filter(function(o){if(o.y>425&&o.y<485&&o.l===X.lane&&X.j<.5){X.coins++;snd("coin");return false}return o.y<540});
-  X.ob=X.ob.filter(function(o){
-    if(o.y>430&&o.y<478&&o.l===X.lane&&X.inv<=0&&!(o.low&&X.j>.45)){X.lives--;X.inv=1.3;X.shake=12;snd("hit");vib(120);if(X.lives<=0)xover("You crashed into a backlog!");return false}
-    return o.y<560})}
-function drun(t){var c=xx,i;
-  c.fillStyle="#7dd3fc";c.fillRect(0,0,W,70);c.fillStyle="#475569";for(i=0;i<8;i++)c.fillRect(i*62+3,70-22-(i*37%26),48,48);
-  c.fillStyle="#3f9b4f";c.fillRect(0,60,W,H-60);
-  c.fillStyle="#4b5563";c.beginPath();c.moveTo(240-50,60);c.lineTo(290,60);c.lineTo(470,H);c.lineTo(10,H);c.fill();
-  c.strokeStyle="#fde047";c.lineWidth=3;c.beginPath();c.moveTo(190,60);c.lineTo(10,H);c.moveTo(290,60);c.lineTo(470,H);c.stroke();
-  c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=2;c.setLineDash([16,16]);c.lineDashOffset=-(X.dist*4)%32;c.beginPath();[-1,1].forEach(function(s){c.moveTo(240+s*65*.25,60);c.lineTo(240+s*65*1.15,H)});c.stroke();c.setLineDash([]);
-  X.cn.forEach(function(o){if(o.y<55)return;var s=sc(o.y);c.fillStyle="#fbbf24";c.strokeStyle="#92400e";c.lineWidth=1.5;c.beginPath();c.ellipse(lx(o.l,o.y),o.y-10*s,Math.abs(Math.sin(t*5+o.y/30))*8*s+1.5,9*s,0,0,7);c.fill();c.stroke()});
-  X.ob.forEach(function(o){if(o.y<55)return;var s=sc(o.y),x=lx(o.l,o.y),w=72*s,h=(o.low?30:84)*s;c.fillStyle="rgba(0,0,0,.3)";c.fillRect(x-w/2+4*s,o.y-3*s,w,6*s);c.fillStyle=o.low?"#f59e0b":"#dc2626";c.fillRect(x-w/2,o.y-h,w,h);c.fillStyle="rgba(255,255,255,.3)";c.fillRect(x-w/2,o.y-h,w,6*s);c.fillStyle="#fff";c.textAlign="center";c.font="bold "+Math.max(8,(o.low?18:40)*s)+"px system-ui";c.fillText(o.low?"📚":"F",x,o.y-h/2+(o.low?6:14)*s)});
-  var y=455-X.j*75;if(!(X.inv>0&&Math.floor(t*14)%2)){c.fillStyle="rgba(0,0,0,.3)";c.beginPath();c.ellipse(X.px,458,16-X.j*5,5,0,0,7);c.fill();c.fillStyle=SK[P.skin][1];c.beginPath();c.arc(X.px,y-18,15,0,7);c.fill();c.fillRect(X.px-10,y-6,20,22);c.fillStyle="#fde4c8";c.beginPath();c.arc(X.px,y-24,9,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(X.px,y-27,9,Math.PI,0);c.fill()}}
-/* Scary Teacher */
-function utch(dt){
-  var d=xdir(),p=X.p,i;xmv(p,d[0]*120*dt,d[1]*120*dt,8);X.inv=Math.max(0,X.inv-dt);X.hid=rc(p.x,p.y,-4,TK);
-  X.pa.forEach(function(q){if(!q.g&&Math.hypot(q.x-p.x,q.y-p.y)<15){q.g=1;X.pc++;X.score+=100;snd("coin")}});
-  if(!X.open&&X.pc>=X.pa.length){X.open=1;X.msg="🚪 EXIT is open! Run to the door";X.mt=3;snd("badge")}
-  if(X.open&&p.x>410&&p.y>470){X.score+=200;X.lv++;tsetup();X.msg="Level "+X.lv+": more papers, more teachers";X.mt=3;snd("lvl");return}
-  for(i=0;i<X.te.length;i++){var t=X.te[i],dx=p.x-t.x,dy=p.y-t.y,dd=Math.hypot(dx,dy),df=Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-t.a),Math.cos(Math.atan2(dy,dx)-t.a)));
-    var see=!X.hid&&dd<(t.al>0?190:150)&&(df<.6||dd<40)&&los(t,p);
-    if(see){if(t.al<=0)snd("bad");t.al=3}else t.al=Math.max(0,t.al-dt);
-    if(t.al>0&&see){t.tx=p.x;t.ty=p.y}
-    var sp=t.sp+(t.al>0?40:0),ex=t.tx-t.x,ey=t.ty-t.y,ed=Math.hypot(ex,ey);
-    if(ed<10){var w=rs(12);t.tx=w[0];t.ty=w[1]}else{var ox=t.x,oy=t.y;xmv(t,ex/ed*sp*dt,ey/ed*sp*dt,10);t.a=Math.atan2(ey,ex);if(Math.abs(t.x-ox)+Math.abs(t.y-oy)<sp*dt*.3){w=rs(12);t.tx=w[0];t.ty=w[1]}}
-    if(dd<17&&X.inv<=0&&!X.hid){X.lives--;X.inv=2.5;X.shake=12;snd("hit");vib(150);p.x=40;p.y=500;t.al=0;if(X.lives<=0){xover("The teacher caught you!");return}}}}
-function dtch(t){var c=xx;
-  c.fillStyle="#d9ceb2";c.fillRect(0,0,W,H);c.strokeStyle="rgba(0,0,0,.06)";c.lineWidth=1;c.beginPath();for(var i=0;i<W;i+=48){c.moveTo(i,0);c.lineTo(i,H)}for(i=0;i<H;i+=48){c.moveTo(0,i);c.lineTo(W,i)}c.stroke();
-  c.fillStyle=X.open?"#22c55e":"#b91c1c";c.fillRect(410,470,70,70);c.fillStyle="#fff";c.font="bold 12px system-ui";c.textAlign="center";c.fillText("EXIT",445,510);
-  TK.forEach(function(k){c.fillStyle="#1d4ed8";c.fillRect(k[0],k[1],k[2],k[3]);c.fillStyle="#60a5fa";c.fillRect(k[0]+3,k[1]+3,k[2]-6,6)});
-  TW.forEach(function(w){c.fillStyle="#5b3a1e";c.fillRect(w[0],w[1],w[2],w[3]);c.fillStyle="#8b5a2b";c.fillRect(w[0],w[1],w[2],4)});
-  c.font="18px system-ui";X.pa.forEach(function(q){if(!q.g)c.fillText("📄",q.x,q.y+6)});
-  X.te.forEach(function(e){c.fillStyle=e.al>0?"rgba(239,68,68,.35)":"rgba(250,204,21,.28)";c.beginPath();c.moveTo(e.x,e.y);c.arc(e.x,e.y,e.al>0?190:150,e.a-.6,e.a+.6);c.fill();c.fillStyle="#7f1d1d";c.beginPath();c.arc(e.x,e.y,11,0,7);c.fill();c.font="18px system-ui";c.fillText("👩‍🏫",e.x,e.y+6)});
-  var p=X.p;c.globalAlpha=X.hid?.35:1;if(!(X.inv>0&&Math.floor(t*14)%2)){c.fillStyle=SK[P.skin][1];c.beginPath();c.arc(p.x,p.y,9,0,7);c.fill();c.fillStyle="#fde4c8";c.beginPath();c.arc(p.x,p.y-2,5.5,0,7);c.fill()}c.globalAlpha=1;
-  var g=c.createRadialGradient(p.x,p.y,90,p.x,p.y,330);g.addColorStop(0,"rgba(5,5,25,0)");g.addColorStop(1,"rgba(5,5,25,.82)");c.fillStyle=g;c.fillRect(0,0,W,H)}
-/* Gun Arena */
-function wpi(k){var i=0;WP.forEach(function(w,j){if(k>=w[1])i=j});return i}
-function uarn(dt){
-  var d=xdir(),p=X.p,i;p.x=Math.max(14,Math.min(W-14,p.x+d[0]*140*dt));p.y=Math.max(14,Math.min(H-14,p.y+d[1]*140*dt));
-  X.inv=Math.max(0,X.inv-dt);X.cd-=dt;var wi=wpi(X.kills);if(wi!==X.wi){X.wi=wi;X.msg="🔫 New weapon: "+WP[wi][0]+"!";X.mt=2.5;snd("badge")}
-  var w=WP[wi],tg=null,bd=260;X.en.forEach(function(e){var q=Math.hypot(e.x-p.x,e.y-p.y);if(q<bd){bd=q;tg=e}});X.tg=tg;
-  if(tg&&X.cd<=0){X.cd=w[2];var a=Math.atan2(tg.y-p.y,tg.x-p.x);for(i=0;i<w[4];i++){var aa=a+(w[4]>1?(i-1)*.22:(Math.random()-.5)*.05);X.bl.push({x:p.x,y:p.y,vx:Math.cos(aa)*430,vy:Math.sin(aa)*430,l:.7,dm:w[3]})}}
-  X.bl.forEach(function(b){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;for(var j=0;j<X.en.length;j++){var e=X.en[j];if(e.hp>0&&Math.hypot(e.x-b.x,e.y-b.y)<12){e.hp-=b.dm;b.l=0;if(e.hp<=0){X.kills++;X.score+=10;snd("coin");if(Math.random()<.12)X.dr.push({x:e.x,y:e.y});for(var k=0;k<6;k++)X.pt.push([e.x,e.y,(Math.random()-.5)*160,(Math.random()-.5)*160,.4])}break}}});
-  X.bl=X.bl.filter(function(b){return b.l>0});X.en=X.en.filter(function(e){return e.hp>0});
-  X.dr=X.dr.filter(function(r){if(Math.hypot(r.x-p.x,r.y-p.y)<18){p.hp=Math.min(100,p.hp+25);snd("chai");return false}return true});
-  if(X.q>0){X.sp-=dt;if(X.sp<=0){X.sp=Math.max(.25,.8-X.wv*.04);X.q--;var s=Math.floor(Math.random()*4),r=Math.random();X.en.push({x:s===0?-10:s===1?W+10:r*W,y:s===2?-10:s===3?H+10:r*H,hp:1+Math.floor(X.wv/3),s:Math.min(115,45+X.wv*4)})}}
-  else if(!X.en.length){X.wv++;X.score+=50*X.wv;X.q=5+3*X.wv;p.hp=Math.min(100,p.hp+20);X.msg="🌊 Wave "+X.wv;X.mt=2;snd("lvl")}
-  X.en.forEach(function(e){var a=Math.atan2(p.y-e.y,p.x-e.x);e.x+=Math.cos(a)*e.s*dt;e.y+=Math.sin(a)*e.s*dt;if(Math.hypot(p.x-e.x,p.y-e.y)<18&&X.inv<=0){p.hp-=12;X.inv=.5;X.shake=8;snd("hit");vib(60)}});
-  X.pt=X.pt.filter(function(q){q[0]+=q[2]*dt;q[1]+=q[3]*dt;q[4]-=dt;return q[4]>0});
-  if(p.hp<=0)xover("Overrun by backlogs on wave "+X.wv)}
-function darn(t){var c=xx,p=X.p;
-  c.fillStyle="#1f2937";c.fillRect(0,0,W,H);c.strokeStyle="rgba(255,255,255,.06)";c.lineWidth=1;c.beginPath();for(var i=0;i<W;i+=40){c.moveTo(i,0);c.lineTo(i,H)}for(i=0;i<H;i+=40){c.moveTo(0,i);c.lineTo(W,i)}c.stroke();
-  c.strokeStyle="#f59e0b";c.lineWidth=4;c.strokeRect(2,2,W-4,H-4);
-  c.font="18px system-ui";c.textAlign="center";X.dr.forEach(function(r){c.fillText("☕",r.x,r.y+6+Math.sin(t*4)*2)});
-  X.en.forEach(function(e){c.fillStyle="rgba(0,0,0,.3)";c.beginPath();c.ellipse(e.x,e.y+9,10,4,0,0,7);c.fill();c.fillStyle=e.hp>2?"#be123c":e.hp>1?"#dc2626":"#7c3aed";c.beginPath();c.arc(e.x,e.y,11,0,7);c.fill();c.fillStyle="#fff";c.font="bold 12px system-ui";c.fillText("F",e.x,e.y+4)});
-  if(X.tg){c.strokeStyle="rgba(253,224,71,.35)";c.lineWidth=1;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(X.tg.x,X.tg.y);c.stroke()}
-  c.fillStyle="#fde047";X.bl.forEach(function(b){c.beginPath();c.arc(b.x,b.y,3,0,7);c.fill()});
-  c.fillStyle="#fff";X.pt.forEach(function(q){c.fillRect(q[0],q[1],3,3)});
-  if(!(X.inv>0&&Math.floor(t*14)%2)){c.fillStyle="rgba(0,0,0,.3)";c.beginPath();c.ellipse(p.x,p.y+9,10,4,0,0,7);c.fill();c.fillStyle=SK[P.skin][1];c.beginPath();c.arc(p.x,p.y,10,0,7);c.fill();c.fillStyle="#fde4c8";c.beginPath();c.arc(p.x,p.y-2,6,0,7);c.fill()}
-  c.fillStyle="#22c55e";c.fillRect(p.x-16,p.y-20,32*Math.max(0,p.hp)/100,4);c.strokeStyle="#000";c.lineWidth=1;c.strokeRect(p.x-16,p.y-20,32,4)}
-function xdraw(t){xx.setTransform(D,0,0,D,0,0);xx.save();xx.textAlign="center";if(X.shake>0)xx.translate((Math.random()-.5)*X.shake,(Math.random()-.5)*X.shake);({run:drun,tch:dtch,arn:darn})[X.g](t);
-  if(PEERS.length&&(X.g==="arn"||X.g==="tch")){var c=xx;PEERS.forEach(function(q){var r=q.presence||{};if(r.g!==X.g||typeof r.x!=="number"||typeof r.y!=="number")return;c.globalAlpha=.85;c.fillStyle="#38bdf8";c.beginPath();c.arc(r.x,r.y,9,0,7);c.fill();c.globalAlpha=1;c.fillStyle="#fff";c.font="bold 10px system-ui";c.fillText(String(r.n||"Player").slice(0,10),r.x,r.y-14)})}
-  xx.restore()}
-/* arcade input */
-function xp(e){var r=xc.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
-xc.addEventListener("pointerdown",function(e){var p=xp(e);XJ={id:e.pointerId,x:p[0],y:p[1],dx:0,dy:0};sw=p;try{xc.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
-xc.addEventListener("pointermove",function(e){if(!XJ||e.pointerId!==XJ.id)return;var p=xp(e),dx=p[0]-XJ.x,dy=p[1]-XJ.y,l=Math.hypot(dx,dy),m=Math.min(l,45);
-  if(X&&XS==="play"&&X.g==="run"){if(sw){var sx=p[0]-sw[0],sy=p[1]-sw[1];if(Math.abs(sx)>26&&Math.abs(sx)>Math.abs(sy)){X.lane=Math.max(0,Math.min(2,X.lane+(sx>0?1:-1)));sw=null}else if(sy<-26){jump();sw=null}}return}
-  XJ.dx=l>6?dx/l*(m/45):0;XJ.dy=l>6?dy/l*(m/45):0;e.preventDefault()});
-function xe(e){if(XJ&&e.pointerId===XJ.id)XJ=null}xc.addEventListener("pointerup",xe);xc.addEventListener("pointercancel",xe);
-addEventListener("keydown",function(e){if($("zv").style.display==="none"||!X)return;var k=e.key.toLowerCase();
-  if(XS==="play"){if(k.indexOf("arrow")===0||k===" ")e.preventDefault();
-    if(X.g==="run"){if(k==="arrowleft"||k==="a")X.lane=Math.max(0,X.lane-1);else if(k==="arrowright"||k==="d")X.lane=Math.min(2,X.lane+1);else if(k==="arrowup"||k==="w"||k===" ")jump()}
-    if(k==="p"||k==="escape")xpause()}
-  else if(XS==="pause"&&(k==="p"||k==="escape"))xact("res")});
-addEventListener("blur",xpause);document.addEventListener("visibilitychange",function(){if(document.hidden)xpause()});
-$("xpa").onclick=xpause;
-
-bake();scr("start");
-})();
+function cbDayOk(){
+  var d=new Date().toISOString().slice(0,10),k="sc_cbd",v=(ls(k)||"").split("|"),n=v[0]===d?+v[1]||0:0;
+  if(n>=CB_DAILY)return false;ss(k,d+"|"+(n+1));return true;
+}
+function cbCacheKey(id){return "sc_cbc|"+CB.subj+"|"+id+"|"+cbPapers().length}
+function cbSend(text,id,skipCache){
+  text=(text||"").trim();if(!text||CB.busy)return;
+  if(!CB.subj&&id){CB.msgs.push({r:"a",t:"Please choose a subject first (or pick **General engineering**)."});cbDraw();return}
+  CB.msgs.push({r:"u",t:id?(CBQ.filter(function(q){return q[0]===id})[0][1]):text,id:id,full:text});
+  if(id&&!skipCache){
+    try{var c=JSON.parse(ls(cbCacheKey(id))||"null");if(c&&Date.now()-c.t<6048e5){CB.msgs.push({r:"a",t:c.x,cached:1});cbDraw();return}}catch(e){}
+  }
+  if(!AI_URL){CB.msgs.push({r:"a",t:"The AI is not connected yet. The site owner needs to paste the backend URL into **AI_URL** (see DEPLOY.md). You can still use the **Offline helper** below."});cbDraw();return}
+  if(!cbDayOk()){CB.msgs.push({r:"a",t:"You have reached today’s limit of "+CB_DAILY+" questions. Please come back tomorrow."});cbDraw();return}
+  var ps=cbPapers();
+  var hist=[],take=CB.msgs.slice().filter(function(m){return m.t||m.r==="u"});
+  take.slice(-11).forEach(function(m){hist.push({role:m.r==="u"?"user":"assistant",content:m.r==="u"?(m.full||m.t):m.t})});
+  while(hist.length&&hist[0].role!=="user")hist.shift();
+  var note=ps.length?"[Papers attached ("+ps.length+"): "+ps.map(function(r){return r[3]+" "+r[1]}).join("; ")+". Years covered: "+cbYears(ps).join(", ")+".]\n":"";
+  if(hist.length)hist[hist.length-1].content=note+hist[hist.length-1].content;
+  var am={r:"a",t:""};CB.msgs.push(am);CB.busy=true;cbDraw();
+  var out="",err="";
+  CB.ctl=new AbortController();
+  fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},signal:CB.ctl.signal,
+    body:JSON.stringify({subject:CB.subj===GEN?"":CB.subj,papers:ps.map(function(r){return{title:r[0]+" "+r[1]+" "+r[3],url:aiAbs(r[7])}}),messages:hist})})
+  .then(function(r){
+    if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){throw new Error(j.error||("Error "+r.status))});
+    if(!r.body||!r.body.getReader)return r.text().then(function(x){out=x;am.t=out});
+    var rd=r.body.getReader(),dec=new TextDecoder(),buf="";
+    function pump(){return rd.read().then(function(x){
+      if(x.done)return;
+      buf+=dec.decode(x.value,{stream:true});
+      var parts=buf.split("\n");buf=parts.pop();
+      parts.forEach(function(ln){
+        if(ln.indexOf("data:")!==0)return;
+        var j;try{j=JSON.parse(ln.slice(5))}catch(e){return}
+        if(j.type==="content_block_delta"&&j.delta&&j.delta.text){out+=j.delta.text}
+        else if(j.type==="error"){err=(j.error&&j.error.message)||"AI error"}
+      });
+      am.t=out;
+      if(!CB.raf)CB.raf=requestAnimationFrame(function(){CB.raf=0;cbDraw(true)});
+      return pump();
+    })}
+    return pump();
+  })
+  .catch(function(e){err=e.name==="AbortError"?"":e.message})
+  .then(function(){
+    CB.busy=false;CB.ctl=null;
+    if(err)am.t=(out?out+"\n\n":"")+"**Sorry, something went wrong:** "+err;
+    else if(!out)am.t=am.t||"Stopped.";
+    else if(id)ss(cbCacheKey(id),JSON.stringify({t:Date.now(),x:out}));
+    cbDraw();
+  });
+}
+function cbRegen(){
+  var u=null,k;
+  for(k=CB.msgs.length-1;k>=0;k--)if(CB.msgs[k].r==="u"){u=CB.msgs[k];break}
+  if(!u)return;
+  CB.msgs=CB.msgs.slice(0,k);
+  cbSend(u.full||u.t,u.id,true);
+}
+function cbInit(){
+  var subs={};PYQ.forEach(function(r){subs[r[0]]=1});
+  $("cb_s").innerHTML='<option value="">Choose subject</option><option value="'+GEN+'">General engineering (any question)</option>'+Object.keys(subs).sort().map(function(v){return "<option>"+esc(v)+"</option>"}).join("");
+  $("cb_s").value=CB.subj;if($("cb_s").value!==CB.subj)CB.subj="";
+  $("cb_q").innerHTML=CBQ.map(function(q){return '<button class="aiqb" data-q="'+q[0]+'">'+esc(q[1])+"</button>"}).join("");
+  $("cb_q").onclick=function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b)return;var id=b.getAttribute("data-q"),q=CBQ.filter(function(x){return x[0]===id})[0];if(q)cbSend(q[2],id)};
+  $("cb_s").onchange=function(){if(CB.busy&&CB.ctl)CB.ctl.abort();CB.subj=this.value;ss("sc_cbs",CB.subj);CB.msgs=[];CB.busy=false;cbInfo();cbDraw()};
+  $("cb_send").onclick=function(){var t=$("cb_t").value;$("cb_t").value="";cbSend(t)};
+  $("cb_stop").onclick=function(){if(CB.ctl)CB.ctl.abort()};
+  $("cb_t").onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("cb_send").click()}};
+  $("cb_clear").onclick=function(){if(CB.ctl)CB.ctl.abort();CB.msgs=[];CB.busy=false;cbDraw()};
+  cbInfo();cbDraw();
+}
+cbInit();
 
 /* ---- install as app (Chrome) ---- */
 var DEFER=null;
@@ -1388,7 +1243,71 @@ $("instbtn").onclick=function(){if(!DEFER)return;DEFER.prompt();DEFER.userChoice
 window.addEventListener("appinstalled",function(){DEFER=null;$("instbtn").style.display="none"});
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 
-var st=parseInt(ls("sc_tab"),10);if(st>=1&&st<=10)tab(st);
+/* ---- opportunities: internships, hackathons, contests ---- */
+var OPP=[
+["Internships","Internshala","Large Indian board for internships and trainings","https://internshala.com"],
+["Internships","Unstop","Internships, jobs, competitions and quizzes for students","https://unstop.com"],
+["Internships","LinkedIn Jobs","Search internships by role and location","https://www.linkedin.com/jobs/"],
+["Internships","Google Summer of Code","Paid open-source projects for students; applications open once a year","https://summerofcode.withgoogle.com"],
+["Hackathons","Smart India Hackathon","National hackathon run by the Government of India","https://www.sih.gov.in"],
+["Hackathons","Devfolio","Find and join hackathons across India","https://devfolio.co/hackathons"],
+["Hackathons","Devpost","Online hackathons from around the world","https://devpost.com/hackathons"],
+["Hackathons","Major League Hacking","Student hackathon league with in-person and online events","https://mlh.io"],
+["Contests","CodeChef","Regular rated contests","https://www.codechef.com/contests"],
+["Contests","Codeforces","Rated programming rounds","https://codeforces.com/contests"],
+["Contests","LeetCode","Weekly and biweekly contests","https://leetcode.com/contest/"],
+["Contests","Kaggle","Data science and machine learning competitions","https://www.kaggle.com/competitions"]];
+var ocat="";
+function orender(){
+ var rs=OPP.filter(function(r){return!ocat||r[0]===ocat}),last="",h="";
+ rs.forEach(function(r){
+  if(r[0]!==last){last=r[0];h+='<div class="meta" style="margin:14px 2px 6px;font-weight:650;color:var(--text)">'+esc(r[0]==="Contests"?"Coding contests":r[0])+'</div>'}
+  h+=ucard(r[1],r[2],r[3],"Open site");
+ });
+ $("olist").innerHTML=h;
+}
+document.querySelectorAll("#otabs .tab").forEach(function(b){b.onclick=function(){ocat=b.getAttribute("data-o");document.querySelectorAll("#otabs .tab").forEach(function(x){x.className="tab"+(x===b?" on":"")});orender()}});
+orender();
+/* ---- v11: dashboard home, back bar, bottom nav ---- */
+var IC={cap:"M22 9 12 4 2 9l10 5 10-5z M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5 M22 9v6",
+file:"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5 M9 13h6 M9 17h4",
+book:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20 M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z",
+user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0",
+users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",
+calc:"M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M8 6h8 M8 11h.01 M12 11h.01 M16 11h.01 M8 15h.01 M12 15h.01 M16 15h.01 M8 19h.01 M12 19h.01 M16 19h.01",
+cal:"M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M9 16l2 2 4-4",
+spark:"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z",
+map:"M1 6v16l7-4 8 4 7-4V2l-7 4-8-4z M8 2v16 M16 6v16",
+bell:"M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9 M13.7 21a2 2 0 0 1-3.4 0",
+game:"M6 12h4 M8 10v4 M15 13h.01 M18 11h.01 M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 15a3 3 0 0 0 5.2 2.4L8 16h8l1.2 1.4A3 3 0 0 0 22.4 15l-1.2-6.8A4 4 0 0 0 17.3 5z",
+home:"M3 11 12 3l9 8 M5 10v10h14V10 M10 20v-6h4v6",
+chart:"M3 3v18h18 M7 15l4-4 3 3 5-6",
+campus:"M3 21h18 M5 21V8l7-4 7 4v13 M9 21v-5h6v5 M9 11h.01 M15 11h.01",
+search:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3",
+back:"M19 12H5 M12 19l-7-7 7-7",
+next:"M9 18l6-6-6-6"};
+document.querySelectorAll("[data-i]").forEach(function(el){var p=IC[el.getAttribute("data-i")];if(p)el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'+(el.className==="go"?' width="18" height="18"':"")+'>'+p.split(" M").map(function(d,i){return '<path d="'+(i?"M":"")+d+'"/>'}).join("")+'</svg>'});
+$("n_pyq").textContent=PYQ.length;$("n_notes").textContent=NOTES.length;$("n_stu").textContent=D.length;
+$("d3").textContent=PYQ.length+" papers · Mid Sem and End Sem";$("d4").textContent=NOTES.length+" study notes shared by students";
+var TITLES={1:"Students",2:"Faculty",3:"PYQ Library",4:"Notes",5:"Campus Map",6:"SPI / CPI Calculator",7:"Updates",8:"Attendance",9:"AI Assistant",10:"Internships & Hackathons"};
+var ZMAP={1:"z-campus",2:"z-academic",3:"z-academic",4:"z-academic",5:"z-campus",6:"z-perf",7:"z-community",8:"z-perf",9:"z-ai",10:"z-community"};
+function setNav(z){document.querySelectorAll("#bnav button").forEach(function(b){b.className=b.getAttribute("data-z")===z?"on":""})}
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){tab(+b.getAttribute("data-go"))}});
+document.querySelectorAll("#bnav button").forEach(function(b){b.onclick=function(){
+  var z=b.getAttribute("data-z");if(cur!==0||$("gs").value){tab(0)}
+  if(z==="home"){window.scrollTo({top:0,behavior:"smooth"})}else{$(z).scrollIntoView({behavior:"smooth",block:"start"})}
+  setNav(z)}});
+$("fback").onclick=function(){if(history.state&&history.state.t){history.back()}else{tab(0)}};
+$("fsearch").onclick=function(){tab(0);$("gs").focus()};
+window.addEventListener("popstate",function(e){tab((e.state&&e.state.t)||0,true)});
+var scTick=0;window.addEventListener("scroll",function(){
+  if(cur!==0||scTick)return;scTick=requestAnimationFrame(function(){scTick=0;
+    var y=window.scrollY,pick="home";
+    if(y>180){["z-academic","z-perf","z-ai","z-campus","z-community"].forEach(function(id){if($(id).getBoundingClientRect().top<window.innerHeight*.45)pick=id})}
+    setNav(pick)})},{passive:true});
+try{history.replaceState({t:0},"")}catch(e){}
+tab(0,true);
+
 })();
 </script>
 </body>

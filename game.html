@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d17">
+<title>NITRR Campus Legends</title>
+<style>
+:root{--bg:#0b0d17;--bg2:#10142a;--card:#151a33;--card2:#1b2142;--line:#2a3158;--txt:#eef1ff;--mut:#9aa3c7;--a1:#7c5cff;--a2:#00e5ff;--a3:#ffb703;--ok:#3ddc97;--bad:#ff5d73}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(900px 500px at 80% -10%,#2a1f6b55,transparent),radial-gradient(700px 400px at -10% 110%,#00e5ff22,transparent),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.app{max-width:560px;margin:0 auto;padding:12px 14px calc(20px + env(safe-area-inset-bottom,0px))}
+.screen{display:none;animation:fade .25s ease}.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{margin:0}
+.grad{background:linear-gradient(90deg,var(--a2),var(--a1) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:linear-gradient(135deg,var(--a1),#5b8cff);color:#fff;font-weight:800;border-radius:14px;padding:13px 18px;box-shadow:0 6px 20px #7c5cff55;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.alt{background:var(--card2);box-shadow:none;border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(135deg,#ffb703,#ff7a00);color:#201000;box-shadow:0 6px 20px #ffb70344}
+.btn.sm{padding:8px 12px;font-size:.85rem;border-radius:10px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}.wrapf{flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.mut{color:var(--mut);font-size:.85rem}
+.chip{display:inline-flex;gap:5px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:700;font-size:.85rem}
+/* splash */
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(600px 400px at 50% 30%,#3b2a9a66,transparent),#080a14;text-align:center;padding:24px;transition:opacity .5s}
+#splash.off{opacity:0;pointer-events:none}
+.logo{font-size:2.3rem;font-weight:900;line-height:1.05;letter-spacing:-.5px}
+.logo small{display:block;font-size:.8rem;letter-spacing:4px;color:var(--a2);font-weight:700;margin-bottom:6px}
+.bar{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden;width:min(260px,70vw)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a2),var(--a1));transition:width .2s}
+.tag{color:var(--a3);font-weight:800;letter-spacing:.3px}
+.float{animation:fl 2.4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.xpbar{height:6px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:4px;width:90px}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--a3),var(--a2))}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;position:relative;font-size:1.3rem;border:2px solid var(--a2);flex:0 0 auto}
+.avatar b{position:absolute;top:-13px;font-size:1.1rem}
+/* hub */
+.hero{text-align:center;padding:8px 0 14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{position:relative;overflow:hidden;text-align:left;border-radius:18px;padding:14px;min-height:112px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));transition:transform .12s}
+.mode:active{transform:scale(.97)}
+.mode.big{grid-column:1/-1;min-height:128px;background:linear-gradient(135deg,#3b2a9a,#0a6bff 70%,#00e5ff);border:0}
+.mode .em{font-size:1.9rem}.mode h3{font-size:1rem;margin-top:4px}.mode p{margin:3px 0 0;font-size:.75rem;color:#dfe5ff99;line-height:1.3}
+.mode .hs{position:absolute;right:10px;top:10px;font-size:.7rem;background:#00000044;border-radius:99px;padding:3px 8px}
+.rec{position:absolute;right:10px;bottom:10px;background:var(--a3);color:#201000;font-weight:900;font-size:.68rem;border-radius:99px;padding:3px 9px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.mini button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 2px;font-size:.72rem;font-weight:700;color:var(--mut)}
+.mini button span{display:block;font-size:1.25rem;margin-bottom:2px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0}
+.tabs button{padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:.8rem;font-weight:700;white-space:nowrap;color:var(--mut)}
+.tabs button.on{background:var(--a1);color:#fff;border-color:var(--a1)}
+.lb{width:100%;border-collapse:collapse;font-size:.9rem}.lb td{padding:8px 4px;border-bottom:1px solid var(--line)}.lb td:last-child{text-align:right;font-weight:800;color:var(--a2)}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.item{background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;font-size:.75rem}
+.item.eq{border-color:var(--ok)}.item .ic{font-size:1.6rem;height:34px;display:grid;place-items:center}
+.sw{width:30px;height:30px;border-radius:50%;margin:auto;border:2px solid #fff3}
+.badge{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.badge.lock{opacity:.4;filter:grayscale(1)}.badge .ic{font-size:1.6rem}
+.prog{height:7px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:5px}.prog i{display:block;height:100%;background:var(--ok)}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:9px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:.85rem}.seg button.on{background:var(--a1);border-color:var(--a1)}
+input[type=text]{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font:inherit}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-80px);background:#1d2447;border:1px solid var(--a2);color:#fff;padding:10px 16px;border-radius:14px;z-index:90;transition:transform .35s;font-weight:700;font-size:.9rem;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+/* game shells */
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.stat{font-weight:900;font-size:1.05rem}
+#cv{display:block;width:100%;border-radius:16px;border:1px solid var(--line);touch-action:none;background:#000}
+.ov{position:fixed;inset:0;z-index:60;background:#05060dcc;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}.ov.on{display:flex}
+.ov .card{width:min(420px,100%);text-align:center;max-height:92vh;overflow:auto}
+.bignum{font-size:2.4rem;font-weight:900}
+.opt[disabled]{opacity:.4;pointer-events:none}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:13px;margin-top:8px;font-weight:650}
+.opt.ok{border-color:var(--ok);background:#3ddc9722}.opt.bad{border-color:var(--bad);background:#ff5d7322}
+.timer{height:10px;border-radius:99px;background:#ffffff14;overflow:hidden}.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--a3),var(--bad));background-size:300% 100%;transition:width .1s linear}
+.stats4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sbar{font-size:.78rem;color:var(--mut)}.sbar .prog{height:9px}
+.sbar.low .prog i{background:var(--bad)}
+.hearts{letter-spacing:2px}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.menu button{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:9px 2px;font-size:.7rem;font-weight:700}.menu button span{display:block;font-size:1.7rem}
+.order{background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center;min-width:0;flex:1;position:relative}
+.order.hit{border-color:var(--a2)}.order .it{font-size:1.5rem;min-height:36px;line-height:1.2}
+.pat{height:6px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:5px}.pat i{display:block;height:100%;background:var(--ok)}
+.tray{min-height:54px;border:2px dashed var(--line);border-radius:14px;padding:8px;font-size:1.7rem;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pop{position:absolute;pointer-events:none;font-weight:900;animation:up .9s forwards}@keyframes up{to{transform:translateY(-34px);opacity:0}}
+.scene{font-size:3rem;text-align:center}
+.eff{display:inline-block;margin:3px 3px 0 0;font-size:.78rem;font-weight:800;padding:2px 8px;border-radius:99px;background:#ffffff14}.eff.p{color:var(--ok)}.eff.n{color:var(--bad)}
+.hint{font-size:.78rem;color:var(--mut);text-align:center;margin-top:8px}
+@media (min-width:600px){.logo{font-size:3rem}}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="float" style="font-size:3.2rem">🎓</div>
+  <div class="logo"><small>NITRR</small><span class="grad">CAMPUS LEGENDS</span></div>
+  <div class="mut">The Ultimate Freshers Adventure</div>
+  <div class="bar"><i id="ld"></i></div>
+  <div class="tag">Study Hard. Play Smart. Rule NITRR!</div>
+  <button class="btn" id="go" style="display:none;margin-top:6px">TAP TO START</button>
+  <div class="mut" id="ldtip" style="max-width:300px"></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="app">
+  <div class="top">
+    <a href="./" id="back" style="color:var(--mut);text-decoration:none;font-weight:700;font-size:.85rem">&larr; Student Corner</a>
+    <div class="row"><span class="chip" id="coins">🪙 0</span></div>
+  </div>
+
+  <!-- HUB -->
+  <div class="screen on" id="s_hub">
+    <div class="row sp" style="margin-bottom:6px">
+      <div class="row"><div class="avatar" id="hav"></div><div><b id="hname"></b><div class="mut" id="hlv"></div><div class="xpbar"><i id="hxp"></i></div></div></div>
+      <button class="btn alt sm" id="b_set">⚙️ Settings</button>
+    </div>
+    <div class="hero"><h1 class="grad" style="font-size:1.55rem">NITRR GAMING ZONE</h1><div class="tag" style="font-size:.85rem">Study Hard. Play Smart. Rule NITRR!</div></div>
+    <div id="chal"></div>
+    <div class="modes" id="modes"></div>
+    <div class="mini">
+      <button id="b_daily"><span>📅</span>Missions</button>
+      <button id="b_lb"><span>🏆</span>Leaderboard</button>
+      <button id="b_shop"><span>👕</span>Customize</button>
+      <button id="b_badge"><span>🎖️</span>Badges</button>
+    </div>
+    <p class="hint">A fun, fictional take on campus life. All characters and places are made up for the game.</p>
+  </div>
+
+  <!-- panels (daily, lb, shop, badges, settings) -->
+  <div class="screen" id="s_panel"><div class="card" id="panel"></div><div style="margin-top:12px"><button class="btn alt" id="pback">&larr; Back to hub</button></div></div>
+
+  <!-- RUNNER -->
+  <div class="screen" id="s_run">
+    <div class="gbar"><button class="btn alt sm" data-exit>✕ Exit</button><div class="stat" id="r_dist">0 m</div><div class="stat" id="r_coin">🪙 0</div></div>
+    <canvas id="cv"></canvas>
+    <div class="hint">Swipe or use arrow keys / WASD: ⬅️➡️ change lane · ⬆️ jump · ⬇️ slide</div>
+  </div>
+
+  <!-- HOSTEL -->
+  <div class="screen" id="s_host">
+    <div class="gbar"><button class="btn alt sm" data-exit>✕ Exit</button><div class="stat" id="h_day"></div></div>
+    <div class="card"><div class="stats4" id="h_stats"></div></div>
+    <div class="card" style="margin-top:10px" id="h_card"></div>
+  </div>
+
+  <!-- SURVIVAL -->
+  <div class="screen" id="s_surv">
+    <div class="gbar"><button class="btn alt sm" data-exit>✕ Exit</button><div class="stat" id="v_score">0</div><div class="hearts stat" id="v_life"></div></div>
+    <div class="timer"><i id="v_t"></i></div>
+    <div class="card" style="margin-top:10px" id="v_card"></div>
+  </div>
+
+  <!-- CANTEEN -->
+  <div class="screen" id="s_cant">
+    <div class="gbar"><button class="btn alt sm" data-exit>✕ Exit</button><div class="stat" id="c_time">60s</div><div class="stat" id="c_coin">🪙 0</div><div class="hearts stat" id="c_life"></div></div>
+    <div class="row" id="c_orders" style="align-items:stretch;min-height:110px"></div>
+    <div class="card" style="margin-top:10px"><div class="mut" style="margin-bottom:6px">Your tray (tap an item to remove)</div><div class="tray" id="c_tray"></div>
+      <div class="row" style="margin-top:8px"><button class="btn alt sm" id="c_clear">Clear</button><span class="mut">Then tap the customer to serve ☝️</span></div></div>
+    <div class="menu" id="c_menu" style="margin-top:10px"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="s_quiz">
+    <div class="gbar"><button class="btn alt sm" data-exit>✕ Exit</button><div class="stat" id="q_score">0</div><div class="mut" id="q_n"></div></div>
+    <div class="timer"><i id="q_t"></i></div>
+    <div class="card" style="margin-top:10px" id="q_card"></div>
+  </div>
+</div>
+
+<div class="ov" id="ov"><div class="card" id="ovc"></div></div>
+<script>
+"use strict";
+/* ===== helpers ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1)), pick=a=>a[ri(0,a.length-1)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+const today=()=>new Date().toISOString().slice(0,10);
+
+/* ===== save data (this device only) ===== */
+const KEY="nitrr_legends_v1";
+const MODES5=["run","hostel","surv","canteen","quiz"];
+const defaults=()=>({pid:"",name:"",coins:0,xp:0,diff:"normal",sound:true,music:false,own:["c0","h0"],eq:{c:"c0",h:"h0"},
+  best:{run:0,hostel:0,surv:0,canteen:0,quiz:0},last:{quiz:0},board:{run:[],hostel:[],surv:[],canteen:[],quiz:[]},ach:{},
+  daily:{d:"",m:[],p:{},done:{}},stats:{played:0,coinsRun:0,bestDist:0,served:0,dailyDone:0}});
+let S=(()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"{}"),d=defaults();for(const k in d){if(o[k]!==undefined)d[k]=(typeof d[k]==="object"&&!Array.isArray(d[k]))?Object.assign(d[k],o[k]):o[k]}return d}catch(e){return defaults()}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* Global leaderboard: paste your leaderboard Worker URL between the quotes (no slash at the end), e.g. "https://nitrr-leaderboard.yourname.workers.dev" */
+const LB_URL="";
+if(!S.pid){try{S.pid=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("")}catch(e){S.pid=(Math.random().toString(16).slice(2)+Date.now().toString(16)+"00000000").slice(0,24)}save()}
+let LBS=LB_URL?"all":"me";
+const lbPost=(mode,score)=>LB_URL?fetch(LB_URL+"/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pid:S.pid,name:S.name||"Fresher",mode,score})}).catch(()=>{}):Promise.resolve();
+const lbGet=mode=>fetch(LB_URL+"/top?mode="+mode+"&pid="+S.pid).then(r=>{if(!r.ok)throw 0;return r.json()});
+const DIFF={easy:{m:.85,rw:.8,t:1.35,p:1.3},normal:{m:1,rw:1,t:1,p:1},hard:{m:1.18,rw:1.4,t:.75,p:.75}};
+const D=()=>DIFF[S.diff]||DIFF.normal;
+const level=()=>Math.floor(Math.sqrt(S.xp/40))+1;
+
+/* ===== shop ===== */
+const COLORS=[["c0","Royal Blue","#3a6bff",0],["c1","Crimson","#e63946",60],["c2","Teal","#2ec4b6",80],["c3","Sunset","#ff7a00",120],["c4","Violet","#9b5de5",160],["c5","Gold","#ffb703",300]];
+const HATS=[["h0","None","",0],["h1","Cap","🧢",40],["h2","Grad Cap","🎓",80],["h3","Shades","🕶️",100],["h4","Headphones","🎧",150],["h5","Crown","👑",400]];
+const col=()=>(COLORS.find(c=>c[0]===S.eq.c)||COLORS[0])[2], hat=()=>(HATS.find(h=>h[0]===S.eq.h)||HATS[0])[2];
+const avHTML=()=>`<b>${hat()}</b>🙂`;
+
+/* ===== audio (synthesised, no files) ===== */
+let AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
+function tone(f,d,type,vol,slide){const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||"square";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(vol||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx=(f,d,t,v,s)=>{if(S.sound)tone(f,d,t,v,s)};
+const SFX={coin(){sfx(988,.07,"square",.04);setTimeout(()=>sfx(1319,.12,"square",.04),60)},jump(){sfx(280,.16,"sine",.09,640)},slide(){sfx(500,.14,"sine",.06,200)},
+  hit(){sfx(140,.35,"sawtooth",.1,40)},ok(){sfx(660,.1,"triangle",.09);setTimeout(()=>sfx(880,.14,"triangle",.09),90)},bad(){sfx(200,.25,"sawtooth",.07,110)},
+  win(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>sfx(f,.18,"triangle",.09),i*110))},tick(){sfx(700,.04,"square",.03)}};
+let mus=null;
+function musicOn(){if(!S.music||mus)return;if(!ac())return;let i=0;const sc=[0,3,5,7,10,12,15];mus=setInterval(()=>{const k=sc[(i*3+(i>>3))%sc.length],n=196*Math.pow(2,k/12);tone(n,.2,"triangle",.022);if(i%4===0)tone(n/2,.45,"sine",.03);i++},230)}
+function musicOff(){clearInterval(mus);mus=null}
+
+/* ===== toast ===== */
+let tt=0;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+
+/* ===== daily missions ===== */
+const MPOOL=[
+ ["run1","Collect 30 coins in Campus Run","runCoins",30,40],["run2","Run 600 m in a single run","runDist",600,50,1],
+ ["sv1","Answer 8 Survival questions correctly","survCorrect",8,40],["ct1","Serve 10 orders in Canteen Rush","served",10,40],
+ ["qz1","Get 6 Quiz Battle answers right","quizCorrect",6,35],["hs1","Finish a Hostel Life week","hostelDone",1,45],
+ ["pl1","Play 3 games today","plays",3,30],["qz2","Score 600+ in Quiz Battle","quizScore",600,50,1]];
+function dailyInit(){
+  if(S.daily.d===today())return;
+  let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))>>>0;
+  const idx=MPOOL.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]]}
+  S.daily={d:today(),m:idx.slice(0,3),p:{},done:{}};save();
+}
+function track(metric,n,isMax){
+  dailyInit();const p=S.daily.p;p[metric]=isMax?Math.max(p[metric]||0,n):(p[metric]||0)+n;
+  S.daily.m.forEach(i=>{const m=MPOOL[i];if(m[2]===metric&&!S.daily.done[m[0]]&&p[metric]>=m[3]){S.daily.done[m[0]]=1;S.coins+=m[4];S.stats.dailyDone++;toast("Mission complete! +"+m[4]+" 🪙")}});
+}
+
+/* ===== badges ===== */
+const ACH=[["first","🎓","Fresher","Play your first game",s=>s.stats.played>=1],
+ ["mara","🏃","Marathoner","Run 1000 m in Campus Run",s=>s.stats.bestDist>=1000],
+ ["hoard","🪙","Coin Hoarder","Collect 100 coins while running",s=>s.stats.coinsRun>=100],
+ ["top","🧠","Topper","Score 1500 in Engineering Survival",s=>s.best.surv>=1500],
+ ["don","🛏️","Hostel Don","Score 280+ in Hostel Life",s=>s.best.hostel>=280],
+ ["chai","☕","Chai Master","Serve 25 orders in total",s=>s.stats.served>=25],
+ ["quiz","🏅","Quiz Champ","Score 900+ in Freshers Quiz",s=>s.best.quiz>=900],
+ ["style","😎","Stylish","Own 5 customisation items",s=>s.own.length>=5],
+ ["day","📅","Daily Grinder","Complete a daily mission",s=>s.stats.dailyDone>=1],
+ ["all","🌟","All-rounder","Score in all 5 modes",s=>MODES5.every(m=>s.best[m]>0)],
+ ["lv5","🚀","Level 5","Reach player level 5",s=>level()>=5]];
+function checkAch(){ACH.forEach(a=>{if(!S.ach[a[0]]&&a[4](S)){S.ach[a[0]]=1;setTimeout(()=>{toast("Badge unlocked: "+a[1]+" "+a[2]);SFX.win()},500)}})}
+
+/* ===== modes ===== */
+const MODE={
+ run:{em:"🏃",t:"NITRR Campus Run",d:"Endless runner through the fictional campus. Dodge, jump, slide!",unit:"pts"},
+ hostel:{em:"🛏️",t:"Hostel Life Simulator",d:"Survive a week of funny hostel decisions.",unit:"pts"},
+ surv:{em:"🧪",t:"Engineering Survival",d:"Beat the countdown with maths, physics & metallurgy.",unit:"pts"},
+ canteen:{em:"🍜",t:"Canteen Rush",d:"Serve hungry students before they lose patience.",unit:"coins"},
+ quiz:{em:"🎯",t:"Freshers Quiz Battle",d:"NIT Raipur trivia, engineering and campus life.",unit:"pts"}};
+const G={stop:null,cur:null};
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0)}
+function hideOv(){$("ov").classList.remove("on")}
+function exitGame(){if(G.stop){try{G.stop()}catch(e){}G.stop=null}musicOff();hideOv();show("s_hub");renderHub()}
+document.addEventListener("click",e=>{if(e.target.closest("[data-exit]"))exitGame()});
+
+/* ===== rewards / result ===== */
+function finish(mode,score,coins,xp,extra){
+  score=Math.max(0,Math.round(score));coins=Math.round(coins*D().rw);xp=Math.round(xp*D().rw);
+  const prev=S.best[mode],isBest=score>prev;
+  S.coins+=coins;S.xp+=xp;S.stats.played++;track("plays",1);
+  if(isBest)S.best[mode]=score;
+  const b=S.board[mode];b.push({n:S.name||"Fresher",s:score,d:today()});b.sort((x,y)=>y.s-x.s);S.board[mode]=b.slice(0,10);
+  const lv=level();checkAch();save();G.stop=null;musicOff();
+  const r={mode,score,coins,xp,isBest,prev,extra,lv};r.sub=(isBest&&score>0)?lbPost(mode,score):Promise.resolve();return r;
+}
+function shareChallenge(mode,score){
+  const url=location.origin+location.pathname+"?c="+score+"&m="+mode+"&n="+encodeURIComponent((S.name||"Fresher").slice(0,20));
+  const text="I scored "+score+" in "+MODE[mode].t+" on NITRR Campus Legends! Can you beat me? 🎮 "+url;
+  if(navigator.share){navigator.share({text}).catch(()=>{})}else{window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")}
+}
+function result(r,again){
+  const m=MODE[r.mode];
+  $("ovc").innerHTML=`<div class="scene">${r.isBest&&r.score>0?"🏆":m.em}</div><h2>${r.isBest&&r.score>0?"New best!":"Game over"}</h2>
+  <div class="bignum grad">${r.score}</div><div class="mut">${m.t}${r.prev?" · previous best "+r.prev:""}</div>
+  <div class="row" style="justify-content:center;margin:12px 0;gap:8px"><span class="chip">+${r.coins} 🪙</span><span class="chip">+${r.xp} XP</span></div>
+  ${r.extra?`<div class="mut" style="margin-bottom:6px">${r.extra}</div>`:""}<div class="mut" id="r_rank" style="margin-bottom:10px;font-weight:700"></div>
+  <div style="display:grid;gap:8px"><button class="btn" id="r_again">Play again</button><button class="btn gold" id="r_ch">Challenge a friend</button><button class="btn alt" id="r_hub">Back to hub</button></div>`;
+  $("ov").classList.add("on");
+  $("r_again").onclick=()=>{hideOv();again()};$("r_ch").onclick=()=>shareChallenge(r.mode,r.score);$("r_hub").onclick=exitGame;
+  $("coins").textContent="🪙 "+S.coins;SFX.win();
+  if(LB_URL&&r.score>0)r.sub.then(()=>lbGet(r.mode)).then(j=>{if(j.me&&$("r_rank"))$("r_rank").textContent="🌍 World rank #"+j.me.rank+" · your best "+j.me.score}).catch(()=>{});
+}
+
+/* ===== hub ===== */
+const START={};
+function renderHub(){
+  dailyInit();
+  $("coins").textContent="🪙 "+S.coins;
+  $("hav").style.background=col();$("hav").innerHTML=avHTML();
+  $("hname").textContent=S.name||"Fresher";
+  const lv=level(),lo=Math.pow(lv-1,2)*40,hi=Math.pow(lv,2)*40;
+  $("hlv").textContent="Level "+lv+" · "+S.xp+" XP";$("hxp").style.width=clamp((S.xp-lo)/(hi-lo)*100,2,100)+"%";
+  const order=["run","hostel","surv","canteen","quiz"];
+  $("modes").innerHTML=order.map((k,i)=>{const m=MODE[k];const hs=S.best[k]?`Best ${S.best[k]}`:"New";
+    return `<button class="mode${i===0?" big":""}" data-m="${k}"><span class="hs">${hs}</span><div class="em">${m.em}</div><h3>${m.t}</h3><p>${m.d}</p>${i===0?'<span class="rec">START HERE</span>':""}</button>`}).join("");
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>launch(b.dataset.m));
+}
+function launch(k){G.cur=k;hideOv();musicOn();START[k]()}
+$("b_daily").onclick=()=>panel("daily");$("b_lb").onclick=()=>panel("lb");$("b_shop").onclick=()=>panel("shop");$("b_badge").onclick=()=>panel("badge");$("b_set").onclick=()=>panel("set");
+$("pback").onclick=()=>{show("s_hub");renderHub()};
+
+function panel(kind,arg){
+  const P=$("panel");show("s_panel");let h="";
+  if(kind==="daily"){dailyInit();h="<h2>📅 Daily missions</h2><div class='mut'>New missions every day. Rewards are added automatically.</div>";
+    S.daily.m.forEach(i=>{const m=MPOOL[i],v=Math.min(S.daily.p[m[2]]||0,m[3]),dn=S.daily.done[m[0]];
+      h+=`<div class="badge ${dn?"":""}"><div class="ic">${dn?"✅":"🎯"}</div><div style="flex:1"><b>${m[1]}</b><div class="mut">${v}/${m[3]} · reward ${m[4]} 🪙</div><div class="prog"><i style="width:${v/m[3]*100}%"></i></div></div></div>`})}
+  if(kind==="lb"){const mode=arg||"run";h="<h2>🏆 Leaderboard</h2><div class='tabs'>"+
+    MODES5.map(k=>`<button class="${k===mode?"on":""}" data-lb="${k}">${MODE[k].em} ${MODE[k].t.split(" ").slice(-1)[0]}</button>`).join("")+"</div>"+
+    `<div class="seg"><button data-s="all" class="${LBS==="all"?"on":""}">🌍 Everyone</button><button data-s="me" class="${LBS==="me"?"on":""}">📱 This device</button></div><div id="lbbox" style="margin-top:8px"></div>`}
+  if(kind==="shop"){h=`<h2>👕 Customize</h2><div class="row" style="justify-content:center;margin:10px 0"><div class="avatar" style="background:${col()};width:70px;height:70px;font-size:2rem">${avHTML()}</div></div><b>Shirt colour</b><div class="shop">`+
+    COLORS.map(c=>`<button class="item ${S.eq.c===c[0]?"eq":""}" data-buy="${c[0]}"><div class="sw" style="background:${c[2]}"></div>${c[1]}<br>${S.own.includes(c[0])?(S.eq.c===c[0]?"Equipped":"Equip"):"🪙 "+c[3]}</button>`).join("")+`</div><br><b>Accessories</b><div class="shop">`+
+    HATS.map(c=>`<button class="item ${S.eq.h===c[0]?"eq":""}" data-buy="${c[0]}"><div class="ic">${c[2]||"—"}</div>${c[1]}<br>${S.own.includes(c[0])?(S.eq.h===c[0]?"Equipped":"Equip"):"🪙 "+c[3]}</button>`).join("")+"</div>"}
+  if(kind==="badge"){h="<h2>🎖️ Achievements</h2>"+ACH.map(a=>`<div class="badge ${S.ach[a[0]]?"":"lock"}"><div class="ic">${a[1]}</div><div><b>${a[2]}</b><div class="mut">${a[3]}</div></div></div>`).join("")}
+  if(kind==="set"){h=`<h2>⚙️ Settings</h2><label class="mut">Your name (shown on leaderboard)</label><input type="text" id="nm" maxlength="16" value="${esc(S.name)}" placeholder="Fresher"><br><br>
+    <label class="mut">Difficulty</label><div class="seg" id="dseg">${["easy","normal","hard"].map(d=>`<button data-d="${d}" class="${S.diff===d?"on":""}">${d[0].toUpperCase()+d.slice(1)}</button>`).join("")}</div>
+    <p class="mut">Hard gives more coins and XP.</p>
+    <div class="row sp" style="margin:12px 0"><span>Sound effects</span><button class="btn alt sm" id="tsnd">${S.sound?"On":"Off"}</button></div>
+    <div class="row sp" style="margin:12px 0"><span>Background music</span><button class="btn alt sm" id="tmus">${S.music?"On":"Off"}</button></div>
+    <button class="btn alt sm" id="rst" style="color:var(--bad)">Reset all game progress</button>`}
+  P.innerHTML=h;
+  P.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>panel("lb",b.dataset.lb));
+  if(kind==="lb"){const mode=arg||"run",box=$("lbbox");
+    P.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{LBS=b.dataset.s;panel("lb",mode)});
+    const rowsHTML=(rows)=>rows.length?`<table class="lb">${rows.map((r,i)=>`<tr${r.me?' style="background:#7c5cff22"':""}><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${esc(r.name||r.n)}${r.me?" (you)":""}</td><td>${r.s!==undefined?r.s:r.score}</td></tr>`).join("")}</table>`:"<p class='mut'>No scores yet. Be the first!</p>";
+    if(LBS==="all"&&!LB_URL)box.innerHTML="<p class='mut'>The world leaderboard is not connected yet. Showing this device only.</p>"+rowsHTML(S.board[mode]);
+    else if(LBS==="me")box.innerHTML=rowsHTML(S.board[mode]);
+    else{box.innerHTML="<p class='mut'>Loading the world leaderboard…</p>";
+      lbGet(mode).then(j=>{if(!$("lbbox")||LBS!=="all")return;box.innerHTML=rowsHTML(j.top)+(j.me&&!j.top.some(r=>r.me)?`<p class="mut" style="margin-top:8px">Your rank: <b>#${j.me.rank}</b> · best ${j.me.score}</p>`:"")+"<p class='hint'>Top 20 players. Scores are sent when you set a new personal best.</p>"})
+      .catch(()=>{if($("lbbox"))box.innerHTML="<p class='mut'>Could not load the world leaderboard. Check your internet and try again.</p>"+rowsHTML(S.board[mode])})}}
+  P.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const id=b.dataset.buy,it=COLORS.concat(HATS).find(x=>x[0]===id),isC=id[0]==="c";
+    if(!S.own.includes(id)){if(S.coins<it[3]){toast("Not enough coins. Keep playing!");return}S.coins-=it[3];S.own.push(id);checkAch()}
+    S.eq[isC?"c":"h"]=id;save();$("coins").textContent="🪙 "+S.coins;panel("shop")});
+  if(kind==="set"){$("nm").oninput=e=>{S.name=e.target.value.trim().slice(0,16);save()};
+    $("dseg").onclick=e=>{const d=e.target.dataset.d;if(d){S.diff=d;save();panel("set")}};
+    $("tsnd").onclick=()=>{S.sound=!S.sound;save();panel("set")};$("tmus").onclick=()=>{S.music=!S.music;save();panel("set")};
+    $("rst").onclick=()=>{if(confirm("Delete all coins, scores and badges on this device?")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}}
+}
+
+/* ===== splash / start ===== */
+const TIPS=["Tip: swipe up to jump, down to slide.","Tip: chai ☕ pulls coins towards you.","Tip: Hard mode pays more coins.","Tip: finish daily missions for free coins.","Tip: challenge a friend after any game!"];
+(function(){
+  $("ldtip").textContent=pick(TIPS);let p=0;const t=setInterval(()=>{p+=ri(8,18);$("ld").style.width=Math.min(p,100)+"%";if(p>=100){clearInterval(t);$("go").style.display="";}},160);
+  $("go").onclick=()=>{try{ac()&&ac().resume()}catch(e){}$("splash").classList.add("off");setTimeout(()=>$("splash").style.display="none",500);
+    if(!S.name){askName()}else boot()};
+})();
+function askName(){
+  $("ovc").innerHTML=`<div class="scene">👋</div><h2>Welcome, Fresher!</h2><p class="mut">What should we call you on the leaderboard?</p><input type="text" id="an" maxlength="16" placeholder="Your name"><br><br><button class="btn" id="anb" style="width:100%">Let's go</button>`;
+  $("ov").classList.add("on");$("anb").onclick=()=>{S.name=($("an").value.trim()||"Fresher").slice(0,16);save();hideOv();boot()};
+}
+function boot(){
+  renderHub();
+  const q=new URLSearchParams(location.search),c=parseInt(q.get("c")),m=q.get("m");
+  if(c>0&&MODE[m]){const who=esc((q.get("n")||"A friend").slice(0,20));
+    $("chal").innerHTML=`<div class="card" style="margin-bottom:10px;border-color:var(--a3)"><b>⚔️ ${who} challenged you!</b><div class="mut">Beat ${c} in ${MODE[m].t}</div><button class="btn gold sm" id="acc" style="margin-top:8px">Accept challenge</button></div>`;
+    $("acc").onclick=()=>launch(m)}
+  else{const h=location.hash.slice(1);const map={run:"run",hostel:"hostel",survival:"surv",canteen:"canteen",quiz:"quiz"};if(map[h])launch(map[h])}
+}
+
+/* ===================== MODE 2: NITRR CAMPUS RUN ===================== */
+const ZONES=[
+ {n:"Main Academic Block",sky:["#3a97ff","#c4e8ff"],gr:"#2d5a3a",road:"#3d4254",edge:"#f2c14e",b1:"#9fb4d9",b2:"#7f95c2",win:"#fff6c8",need:0,night:0},
+ {n:"Central Library Lane",sky:["#ff8a5c","#ffd9a8"],gr:"#4a3a2f",road:"#4a3f48",edge:"#ffd166",b1:"#c08497",b2:"#946070",win:"#fff0b3",need:500,night:.2},
+ {n:"Hostel Row",sky:["#2d1b69","#e0707f"],gr:"#2a2338",road:"#2f2a3d",edge:"#7cf3ff",b1:"#6a58a0",b2:"#4c3d78",win:"#ffe28a",need:1200,night:.55},
+ {n:"Sports Ground Night",sky:["#04091f","#1b2a6b"],gr:"#0f2a22",road:"#1c2238",edge:"#3ddc97",b1:"#2a386a",b2:"#1d2850",win:"#9ef0ff",need:2200,night:1}];
+const zoneAt=m=>{let z=0;ZONES.forEach((o,i)=>{if(m>=o.need)z=i});return z};
+const hs=n=>((Math.imul(n|0,2654435761)>>>0)%1000)/1000;
+
+START.run=function(){
+  show("s_run");
+  const best=S.stats.bestDist;
+  $("ovc").innerHTML=`<div class="scene">🏃</div><h2>NITRR Campus Run</h2><p class="mut">Pick your starting zone. Run further to unlock new ones. Swipe or use arrow keys.</p>`+
+   ZONES.map((z,i)=>`<button class="opt" data-z="${i}" ${z.need>best?"disabled":""}>${z.need<=best?"📍":"🔒"} ${z.n}<span class="mut" style="float:right">${z.need<=best?"unlocked":"run "+z.need+" m"}</span></button>`).join("")+
+   `<button class="btn alt" id="zb" style="margin-top:12px;width:100%">Back</button>`;
+  $("ov").classList.add("on");
+  $("ovc").querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{hideOv();runGame(+b.dataset.z)});
+  $("zb").onclick=exitGame;
+};
+
+function runGame(zi){
+  const cv=$("cv"),ctx=cv.getContext("2d");
+  let W,H,dpr,raf=0,last=0,paused=false,over=false,endT=0;
+  const off=ZONES[zi].need;
+  function resize(){dpr=Math.min(window.devicePixelRatio||1,2);W=Math.min($("s_run").clientWidth||360,560);H=Math.round(Math.min(window.innerHeight*0.66,W*1.5));cv.style.height=H+"px";cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+  resize();
+  const DMAX=42,v0=9*D().m,vmax=24*D().m;
+  const st={dist:0,coins:0,v:v0,lane:1,x:1,jy:0,vy:0,slide:0,mag:0,obs:[],cn:[],pu:[],sp:14,scroll:0,zone:zi,banner:ZONES[zi].n,bt:2.2,shake:0,t:0};
+  const stars=Array.from({length:40},()=>({x:Math.random(),y:Math.random()*.3,r:Math.random()*1.4+.3}));
+  function jump(){if(over)return;if(st.jy<=0.001){st.vy=4.4;SFX.jump();st.slide=0}}
+  function slide(){if(over)return;if(st.jy>0.001)st.vy=-9;else{st.slide=.6;SFX.slide()}}
+  function move(d){if(over)return;const n=clamp(st.lane+d,0,2);if(n!==st.lane){st.lane=n;sfx(420,.06,"sine",.05)}}
+  const keys=e=>{const k=e.key;if(["ArrowLeft","a","A"].includes(k))move(-1);else if(["ArrowRight","d","D"].includes(k))move(1);else if(["ArrowUp","w","W"," "].includes(k)){jump();e.preventDefault()}else if(["ArrowDown","s","S"].includes(k)){slide();e.preventDefault()}};
+  let px=0,py=0,pid=null;
+  const pd=e=>{px=e.clientX;py=e.clientY;pid=e.pointerId};
+  const pm=e=>{if(pid!==e.pointerId)return;const dx=e.clientX-px,dy=e.clientY-py;if(Math.abs(dx)>28||Math.abs(dy)>28){if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);else dy<0?jump():slide();px=e.clientX;py=e.clientY;pid=-1}};
+  const pu=e=>{if(pid===e.pointerId){jump()}pid=null};
+  const vis=()=>{paused=document.hidden};
+  window.addEventListener("keydown",keys);cv.addEventListener("pointerdown",pd);cv.addEventListener("pointermove",pm);cv.addEventListener("pointerup",pu);window.addEventListener("resize",resize);document.addEventListener("visibilitychange",vis);
+  G.stop=()=>{cancelAnimationFrame(raf);window.removeEventListener("keydown",keys);cv.removeEventListener("pointerdown",pd);cv.removeEventListener("pointermove",pm);cv.removeEventListener("pointerup",pu);window.removeEventListener("resize",resize);document.removeEventListener("visibilitychange",vis)};
+
+  function spawnRow(){
+    const safe=ri(0,2),types=["low","high","block","block"],pb=.5+Math.min(.35,st.dist/7000);
+    [0,1,2].forEach(l=>{if(l!==safe&&Math.random()<pb)st.obs.push({d:DMAX,l,t:pick(types),e:pick(["🛵","🛺","🚐"])})});
+    if(Math.random()<.35)st.obs.push({d:DMAX,l:safe,t:pick(["low","high"])});
+    if(Math.random()<.85){const l=Math.random()<.75?safe:ri(0,2);for(let i=0;i<5;i++)st.cn.push({d:DMAX+3+i*1.5,l,a:Math.random()*6})}
+    if(Math.random()<.07)st.pu.push({d:DMAX+10,l:ri(0,2)});
+  }
+  const HZ=()=>H*.3,GY=()=>H*.86,sc=d=>1/(1+d*.16),LW=()=>W*.27;
+  const X=(l,s)=>W/2+(l-1)*LW()*s,Y=s=>HZ()+(GY()-HZ())*s;
+
+  function update(dt){
+    st.t+=dt;
+    if(!over){
+      st.v=Math.min(vmax,v0+st.dist*.0032);
+      const mv=st.v*dt;st.dist+=mv;st.scroll+=mv;st.sp-=mv;
+      if(st.sp<=0){spawnRow();st.sp=Math.max(7,st.v*1.0)+rnd(0,3)}
+      st.x+=(st.lane-st.x)*Math.min(1,dt*14);
+      if(st.jy>0||st.vy>0){st.vy-=13*dt;st.jy+=st.vy*dt;if(st.jy<=0){st.jy=0;st.vy=0}}
+      if(st.slide>0)st.slide-=dt;
+      if(st.mag>0)st.mag-=dt;
+      const z=zoneAt(off+st.dist);if(z!==st.zone){st.zone=z;st.banner=ZONES[z].n;st.bt=2.4;SFX.win()}
+      for(const o of st.obs){o.d-=mv;if(Math.abs(o.d)<.55&&Math.abs(st.x-o.l)<.55){
+        const hit=o.t==="low"?st.jy<.34:o.t==="high"?st.slide<=0:true;
+        if(hit&&!o.done){o.done=1;crash()}}}
+      for(const c of st.cn){c.d-=mv;if(st.mag>0&&c.d<9&&c.d>0){c.l+=(st.lane-c.l)*Math.min(1,dt*6);c.d-=mv*.6}
+        if(!c.got&&Math.abs(c.d)<.6&&Math.abs(st.x-c.l)<.6){c.got=1;st.coins++;SFX.coin()}}
+      for(const p of st.pu){p.d-=mv;if(!p.got&&Math.abs(p.d)<.6&&Math.abs(st.x-p.l)<.6){p.got=1;st.mag=8;toast("☕ Chai magnet! Coins come to you");SFX.ok()}}
+      st.obs=st.obs.filter(o=>o.d>-3);st.cn=st.cn.filter(c=>c.d>-3&&!c.got);st.pu=st.pu.filter(p=>p.d>-3&&!p.got);
+      $("r_dist").textContent=Math.floor(st.dist)+" m";$("r_coin").textContent="🪙 "+st.coins;
+    }else{endT+=dt;st.shake=Math.max(0,st.shake-dt*2);if(endT>.9&&!st.done){st.done=1;end()}}
+    if(st.bt>0)st.bt-=dt;
+  }
+  function crash(){over=true;st.shake=1;SFX.hit();if(navigator.vibrate)try{navigator.vibrate(120)}catch(e){}}
+  function end(){
+    const dist=Math.floor(st.dist),score=dist+st.coins*10;
+    S.stats.coinsRun+=st.coins;S.stats.bestDist=Math.max(S.stats.bestDist,dist);track("runCoins",st.coins);track("runDist",dist,true);
+    const r=finish("run",score,st.coins,Math.floor(dist/20)+st.coins,dist+" m run, "+st.coins+" coins");
+    result(r,()=>START.run());
+  }
+
+  function draw(){
+    const Z=ZONES[st.zone];ctx.save();
+    if(st.shake>0)ctx.translate(rnd(-6,6)*st.shake,rnd(-6,6)*st.shake);
+    const hz=HZ(),gy=GY();
+    const g=ctx.createLinearGradient(0,0,0,hz+10);g.addColorStop(0,Z.sky[0]);g.addColorStop(1,Z.sky[1]);ctx.fillStyle=g;ctx.fillRect(-10,-10,W+20,hz+20);
+    if(Z.night>.3){ctx.fillStyle="#fff";stars.forEach(s=>{ctx.globalAlpha=Z.night*(.5+.5*Math.sin(st.t*2+s.x*9));ctx.fillRect(s.x*W,s.y*H,s.r,s.r)});ctx.globalAlpha=1}
+    ctx.fillStyle=Z.night>.5?"#e9f1ff":"#fff3b0";ctx.beginPath();ctx.arc(W*.78,hz*.5,W*.06,0,7);ctx.fill();
+    ctx.fillStyle=Z.gr;ctx.fillRect(-10,hz,W+20,H-hz+10);
+    // distant skyline
+    ctx.fillStyle=Z.b2;for(let i=0;i<14;i++){const bw=W/12,h=hz*(.18+.3*hs(i+Math.floor(st.scroll/60)*0));ctx.fillRect(i*bw-8,hz-h,bw-3,h)}
+    // side buildings
+    const stepB=4,base=Math.floor(st.scroll/stepB);
+    for(let k=16;k>=0;k--){
+      const idx=base+k,d=k*stepB-(st.scroll%stepB),s=sc(d),y=Y(s);if(s<=.09)continue;
+      [-1,1].forEach(side=>{
+        const hh=(.9+hs(idx*2+(side>0?1:0))*2.4)*LW()*s,ww=LW()*1.6*s,bx=X(1+side*2.55,s)-ww/2;
+        ctx.fillStyle=hs(idx+7)>.5?Z.b1:Z.b2;ctx.fillRect(bx,y-hh,ww,hh);
+        ctx.fillStyle=Z.win;const cols=3,rows=Math.max(2,Math.floor(hh/(LW()*s*.5)));
+        for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(hs(idx*17+r*5+c+side*3)>.4-Z.night*.2){ctx.globalAlpha=.55+Z.night*.4;ctx.fillRect(bx+ww*(.12+c*.3),y-hh+hh*(.08+r/rows*.85),ww*.17,hh/rows*.5)}}
+        ctx.globalAlpha=1;
+        if(Z.night>.8&&k%2===0){const px2=X(1+side*1.78,s);ctx.fillStyle="#cfd8ff";ctx.fillRect(px2-1,y-LW()*s*1.9,2.5*s+1,LW()*s*1.9);ctx.fillStyle="#fff7b0";ctx.shadowColor="#fff7b0";ctx.shadowBlur=14*s;ctx.beginPath();ctx.arc(px2,y-LW()*s*1.9,5*s+1,0,7);ctx.fill();ctx.shadowBlur=0}
+      });
+    }
+    // road
+    const sF=sc(60),sN=1.3,hw=LW()*1.62;
+    ctx.fillStyle=Z.road;ctx.beginPath();ctx.moveTo(W/2-hw*sF,Y(sF));ctx.lineTo(W/2+hw*sF,Y(sF));ctx.lineTo(W/2+hw*sN,Y(sN));ctx.lineTo(W/2-hw*sN,Y(sN));ctx.fill();
+    ctx.strokeStyle=Z.edge;ctx.lineWidth=3;[-1,1].forEach(sd=>{ctx.beginPath();ctx.moveTo(W/2+sd*hw*sF,Y(sF));ctx.lineTo(W/2+sd*hw*sN,Y(sN));ctx.stroke()});
+    ctx.strokeStyle="#ffffff88";
+    for(let k=0;k<22;k++){const d0=k*3-(st.scroll%3),s1=sc(Math.max(d0,-.15)),s2=sc(d0+1.4);if(d0+1.4<-.15)continue;
+      [.5,1.5].forEach(l=>{ctx.lineWidth=Math.max(1,4*s1);ctx.beginPath();ctx.moveTo(X(l,s1),Y(s1));ctx.lineTo(X(l,s2),Y(s2));ctx.stroke()})}
+    // objects far -> near
+    const all=[];st.obs.forEach(o=>all.push({k:"o",o,d:o.d}));st.cn.forEach(c=>all.push({k:"c",o:c,d:c.d}));st.pu.forEach(p=>all.push({k:"p",o:p,d:p.d}));
+    all.sort((a,b)=>b.d-a.d);let drewP=false;
+    const fade=d=>clamp((DMAX+3-d)/10,0,1);
+    for(const it of all){
+      if(!drewP&&it.d<.15){player();drewP=true}
+      if(it.d<-1)continue;const s=sc(Math.max(it.d,-.2)),x=X(it.o.l,s),y=Y(s),u=LW()*s;ctx.globalAlpha=fade(it.d);
+      if(it.k==="o")obstacle(it.o,x,y,u);
+      else if(it.k==="c"){const w=Math.abs(Math.cos(st.t*5+it.o.a));ctx.fillStyle="#ffcc33";ctx.strokeStyle="#b8860b";ctx.lineWidth=Math.max(1,2*s);ctx.beginPath();ctx.ellipse(x,y-u*.4,u*.16*(.25+.75*w),u*.16,0,0,7);ctx.fill();ctx.stroke()}
+      else{ctx.font=Math.round(u*.6)+"px serif";ctx.textAlign="center";ctx.fillText("☕",x,y-u*.25)}
+      ctx.globalAlpha=1;
+    }
+    if(!drewP)player();
+    ctx.restore();
+    // HUD overlays
+    if(st.bt>0){ctx.globalAlpha=clamp(st.bt,0,1);ctx.fillStyle="#000a";ctx.fillRect(0,H*.12,W,38);ctx.fillStyle="#fff";ctx.font="800 16px system-ui";ctx.textAlign="center";ctx.fillText("📍 "+st.banner,W/2,H*.12+25);ctx.globalAlpha=1}
+    if(st.mag>0){ctx.fillStyle="#ffb703";ctx.fillRect(10,H-14,(W-20)*st.mag/8,5)}
+  }
+  function obstacle(o,x,y,u){
+    ctx.fillStyle="#0005";ctx.beginPath();ctx.ellipse(x,y,u*.42,u*.08,0,0,7);ctx.fill();
+    if(o.t==="low"){const w=u*.9,h=u*.36;ctx.fillStyle="#ddd";ctx.fillRect(x-w/2,y-h,w,h*.6);
+      ctx.fillStyle="#e63946";for(let i=0;i<5;i++)ctx.fillRect(x-w/2+i*w/5,y-h,w/10,h*.6);ctx.fillStyle="#555";ctx.fillRect(x-w/2+2,y-h*.4,4*u/60+2,h*.4);ctx.fillRect(x+w/2-6*u/60-2,y-h*.4,4*u/60+2,h*.4)}
+    else if(o.t==="high"){const w=u*1.05,top=u*1.25,bot=u*.72;ctx.fillStyle="#555";ctx.fillRect(x-w/2-2,y-top,4+u*.03,top);ctx.fillRect(x+w/2-2,y-top,4+u*.03,top);
+      ctx.fillStyle="#7c5cff";ctx.fillRect(x-w/2,y-top,w,top-bot);ctx.fillStyle="#fff";ctx.font="800 "+Math.max(6,Math.round(u*.14))+"px system-ui";ctx.textAlign="center";ctx.fillText("FRESHERS 🎓",x,y-top+(top-bot)*.65)}
+    else{ctx.font=Math.round(u*1.0)+"px serif";ctx.textAlign="center";ctx.fillText(o.e||"🛵",x,y-u*.08)}
+  }
+  function player(){
+    const s=1,u=LW(),x=X(st.x,s),y=gy0()-st.jy*u*.95,sl=st.slide>0&&st.jy<=0;
+    ctx.fillStyle="#0006";const shw=1-Math.min(.5,st.jy*.5);ctx.beginPath();ctx.ellipse(x,gy0(),u*.26*shw,u*.06*shw,0,0,7);ctx.fill();
+    const run=Math.sin(st.t*14)*(st.jy>0?.2:1),bodyH=sl?u*.28:u*.52,legH=sl?u*.12:u*.36,bw=u*.42;
+    ctx.strokeStyle="#222a44";ctx.lineWidth=u*.09;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(x-bw*.2,y-legH);ctx.lineTo(x-bw*.2+run*u*.14,y);ctx.moveTo(x+bw*.2,y-legH);ctx.lineTo(x+bw*.2-run*u*.14,y);ctx.stroke();
+    ctx.fillStyle=col();const by=y-legH-bodyH;ctx.beginPath();ctx.roundRect?ctx.roundRect(x-bw/2,by,bw,bodyH,u*.08):ctx.rect(x-bw/2,by,bw,bodyH);ctx.fill();
+    ctx.fillStyle="#00000040";ctx.fillRect(x-bw/2-u*.07,by+bodyH*.1,u*.1,bodyH*.7);
+    ctx.fillStyle="#ffd7a8";ctx.beginPath();ctx.arc(x+(sl?u*.14:0),by-u*.13,u*.14,0,7);ctx.fill();
+    ctx.fillStyle="#222";ctx.fillRect(x+(sl?u*.14:0)+u*.03,by-u*.16,u*.04,u*.04);
+    if(hat()){ctx.font=Math.round(u*.3)+"px serif";ctx.textAlign="center";ctx.fillText(hat(),x+(sl?u*.14:0),by-u*.2)}
+  }
+  const gy0=()=>GY();
+
+  function loop(ts){
+    if(!last)last=ts;let dt=(ts-last)/1000;last=ts;dt=Math.min(dt,.05);
+    if(!paused)update(dt);draw();raf=requestAnimationFrame(loop);
+  }
+  raf=requestAnimationFrame(loop);
+}
+
+/* ===================== MODE 1: HOSTEL LIFE SIMULATOR ===================== */
+/* effects: e=energy g=grades s=social m=money */
+const EVENTS=[
+ ["🍛","The mess serves a mystery sabzi again. Everyone is staring at it.",[["Eat it bravely",{e:-6,m:+0,s:+6},"You survived. Legends are made of this."],["Order from the canteen",{e:+6,m:-8},"Tasty, but your wallet cries."],["Skip the meal",{e:-12,g:+2},"Your stomach starts a podcast."]]],
+ ["📚","Assignment is due tomorrow. You have not started. Classic.",[["Pull an all-nighter",{e:-22,g:+14},"Done at 5 am. Zombie mode on."],["Copy ideas from a friend and rewrite",{g:+6,s:+4,e:-6},"You learn a bit and share chai."],["Start at 11:59 pm tomorrow",{g:-10,e:+8},"The deadline wins this round."]]],
+ ["🌙","It is 1 am. A roommate wants to play a game on the phone.",[["Join one match",{s:+8,e:-8},"One match became six."],["Politely say no and sleep",{e:+14,s:-2},"Sleep is a superpower."],["Study with headphones",{g:+8,e:-8},"Focus level: monk."]]],
+ ["🔌","Power cut during your online lecture. Of course.",[["Use phone hotspot",{m:-6,g:+5},"Data pack disappears quickly."],["Read the textbook by torchlight",{g:+8,e:-5},"Vintage studying."],["Take it as a break",{e:+10,g:-4},"Break accepted. Guilt also accepted."]]],
+ ["🏏","Hostel cricket match on the ground. They need one more player.",[["Play!",{s:+12,e:-12},"You hit a six and your fame grows."],["Cheer from the side",{s:+5,e:+2},"Best commentator award."],["Stay and revise",{g:+8,s:-3},"Responsible. A bit lonely."]]],
+ ["📝","Surprise class test tomorrow. Everyone is panicking.",[["Make a quick revision sheet",{g:+12,e:-10},"Your sheet gets photocopied by half the floor."],["Group study",{g:+8,s:+6,e:-8},"Half studying, half gossip."],["Trust luck",{g:-8,e:+6},"Luck was on leave."]]],
+ ["🧺","Laundry pile has become a mountain.",[["Wash it now",{e:-8,s:+2},"Fresh clothes, fresh mind."],["Wear the least dirty shirt",{s:-6,e:+4},"Friends keep a safe distance."],["Pay for laundry service",{m:-10,e:+4},"Rich era unlocked."]]],
+ ["📞","A call from home: \"Beta, are you eating properly?\"",[["Talk for an hour",{s:+4,e:-4,m:+0},"Mom sends a care package soon."],["Say you are in a lab and cut the call",{s:-4},"Guilt level rising."],["Ask for pocket money politely",{m:+12,s:-2},"Funds credited. Respect."]]],
+ ["🍜","Midnight hunger attack. Instant noodles are calling.",[["Make noodles in the room",{e:+8,m:-4,s:+6},"The smell attracts five new friends."],["Sleep through it",{e:+6},"Dreams about noodles. Still good."],["Order from the night canteen",{m:-9,e:+8},"Worth every rupee."]]],
+ ["📶","The Wi-Fi is down on the whole floor.",[["Study offline",{g:+9,e:-4},"Books still work. Surprise!"],["Go to the library",{g:+7,e:-5,s:+2},"Quiet and cool. Nice."],["Complain loudly in the corridor",{s:+6,e:-5},"Everyone joins. Wi-Fi stays dead."]]],
+ ["🎤","Your department fest team needs volunteers.",[["Volunteer!",{s:+12,e:-10,g:-3},"New friends, new stories."],["Help with posters only",{s:+6,e:-4},"Your art skills shine."],["Say you are busy",{g:+4,s:-5},"Busy with... things."]]],
+ ["⏰","Your 8 am class starts in 10 minutes. You just woke up.",[["Sprint to class",{e:-10,g:+6},"You arrive first. The room is locked."],["Go to the 10 am class instead",{g:-6,e:+8},"Wait, that class does not exist."],["Ask a friend for notes later",{g:-2,s:+3},"Friends are the best notes app."]]],
+ ["🧮","You find a really tough maths problem in the textbook.",[["Spend an hour on it",{g:+13,e:-10},"You solve it. The feeling is unreal."],["Ask a senior",{g:+8,s:+5},"They explain it in 2 minutes."],["Skip it",{g:-4,e:+4},"It will appear in the exam, of course."]]],
+ ["💻","A friend says: \"Let's start a coding project this week!\"",[["Say yes",{g:+8,s:+6,e:-10},"Your first commit message: 'fix'."],["Learn on your own first",{g:+10,e:-8},"Slow and steady."],["Later... maybe",{e:+6,g:-3},"Later has been scheduled for never."]]],
+ ["🌧️","Heavy rain. Campus roads become small rivers.",[["Walk with an umbrella",{e:-5,s:+3},"Your shoes disagree."],["Wait in the library",{g:+7},"Productive rain!"],["Rain dance with friends",{s:+13,e:-8},"Best memory of the semester."]]],
+ ["🎬","Movie night in the common room. Popcorn included.",[["Join",{s:+12,e:-6,m:-4},"Everyone cried at the end. Nobody admits it."],["Watch one episode in your room",{e:+4,s:+2},"A calm evening."],["Study instead",{g:+9,s:-3},"Future you says thanks."]]],
+ ["🪑","Your roommate borrowed your charger. It is lost.",[["Buy a new one",{m:-12},"Add it to the list of life lessons."],["Search the whole floor",{e:-6,s:+4},"Found it in a stranger's room."],["Share a friend's charger",{s:+5,e:-2},"Charger diplomacy works."]]],
+ ["🧘","A senior invites you to a morning jog.",[["Go!",{e:+6,s:+8,g:+2},"You see the sunrise. Wow."],["Sleep more",{e:+10},"Sleeping is a sport too."],["Promise tomorrow",{s:-2,e:+2},"Tomorrow is lazy."]]],
+ ["📖","The library is open until late tonight.",[["Study there 3 hours",{g:+13,e:-10},"You become the silent hero."],["Go with friends for a chill read",{g:+6,s:+8,e:-5},"Whisper-chatting in style."],["Nap in the library",{e:+12,g:+1},"The chair was surprisingly comfy."]]]
+];
+const SNAME={e:"Energy ⚡",g:"Grades 📚",s:"Social 🎉",m:"Money 💰"};
+START.hostel=function(){
+  show("s_host");
+  const days=5,per=3;let day=1,n=0;const st={e:70,g:40,s:40,m:70};
+  let pool=shuffle(EVENTS),lowE=0;
+  const DAYNAMES=["Mon","Tue","Wed","Thu","Fri"];
+  function bars(){$("h_stats").innerHTML=["e","g","s","m"].map(k=>`<div class="sbar ${st[k]<25?"low":""}">${SNAME[k]} <b>${Math.round(st[k])}</b><div class="prog"><i style="width:${st[k]}%"></i></div></div>`).join("");
+    $("h_day").textContent=DAYNAMES[day-1]+" · "+(n+1)+"/"+per}
+  function card(){
+    if(!pool.length)pool=shuffle(EVENTS);const ev=pool.pop();bars();
+    $("h_card").innerHTML=`<div class="scene">${ev[0]}</div><p style="text-align:center;font-weight:650;margin:6px 0 10px">${ev[1]}</p>`+ev[2].map((c,i)=>`<button class="opt" data-c="${i}">${c[0]}</button>`).join("");
+    $("h_card").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>choose(ev,+b.dataset.c));
+  }
+  function choose(ev,i){
+    const c=ev[2][i],fx=c[1];let h="";
+    for(const k in fx){const before=st[k];st[k]=clamp(st[k]+fx[k],0,100);h+=`<span class="eff ${fx[k]>=0?"p":"n"}">${fx[k]>=0?"+":""}${fx[k]} ${SNAME[k].split(" ")[0]}</span>`}
+    if(st.e<=0){lowE++}
+    bars();(fx.g>0||fx.s>0)?SFX.ok():SFX.bad();
+    $("h_card").innerHTML=`<div class="scene">${ev[0]}</div><p style="text-align:center;font-weight:700">${c[0]}</p><p style="text-align:center" class="mut">${c[2]}</p><div style="text-align:center">${h}</div><button class="btn" id="hn" style="width:100%;margin-top:14px">Next</button>`;
+    $("hn").onclick=next;
+  }
+  function next(){
+    n++;
+    if(n>=per){
+      // end of day: natural energy change, hostel life drains money a bit
+      n=0;day++;
+      if(day>days)return end();
+      st.e=clamp(st.e+14,0,100);st.m=clamp(st.m-4,0,100);
+      $("h_card").innerHTML=`<div class="scene">🌙</div><h3 style="text-align:center">Day ${day-1} complete</h3><p class="mut" style="text-align:center">You sleep a little. Energy +14, daily expenses -4 money.${st.e<30?" You still look like a zombie.":""}</p><button class="btn" id="hn2" style="width:100%">Start ${DAYNAMES[day-1]}</button>`;
+      $("hn2").onclick=card;bars();return;
+    }
+    card();
+  }
+  function end(){
+    const base=st.e+st.g+st.s+st.m,bonus=(Math.min(st.e,st.g,st.s,st.m)>=40?30:0)-lowE*15,score=Math.max(0,Math.round(base+bonus));
+    const rank=score>=330?"Hostel Legend 👑":score>=280?"Hostel Don 😎":score>=220?"Balanced Fresher 🙂":score>=150?"Surviving Fresher 😅":"Chaos Champion 🤪";
+    track("hostelDone",1);
+    const r=finish("hostel",score,Math.round(score/6),Math.round(score/4),"Rank: "+rank);
+    result(r,()=>START.hostel());
+  }
+  card();G.stop=()=>{};
+};
+
+/* ===================== MODE 3: ENGINEERING SURVIVAL ===================== */
+/* [subject, question, [options], correctIndex, explanation] */
+const QB=[
+ ["Maths","What is d/dx of x²?",["x","2x","x²","2"],1,"Power rule: bring down the 2, reduce the power by 1."],
+ ["Maths","What is the integral of 1/x dx?",["x²/2","1/x²","ln|x| + C","e^x + C"],2,"The classic exception to the power rule."],
+ ["Maths","Determinant of [[1,2],[3,4]]?",["-2","2","10","-10"],0,"(1×4) − (2×3) = −2."],
+ ["Maths","Eigenvalues of [[2,0],[0,3]]?",["1 and 5","2 and 3","6 only","0 and 5"],1,"For a diagonal matrix, the eigenvalues are the diagonal entries."],
+ ["Maths","The limit of sin(x)/x as x → 0 is?",["0","∞","1","Does not exist"],2,"A standard limit used again and again."],
+ ["Maths","What is i² (where i is the imaginary unit)?",["1","-1","i","0"],1,"By definition, i² = −1."],
+ ["Maths","Sum of the first 10 natural numbers?",["45","50","55","100"],2,"n(n+1)/2 = 10×11/2 = 55."],
+ ["Maths","The integral of sin x from 0 to π is?",["0","1","2","π"],2,"[−cos x] from 0 to π = 1 + 1 = 2."],
+ ["Maths","The Laplacian is built from which operator?",["Curl of curl","Divergence of gradient","Gradient of curl","Curl of gradient"],1,"∇²f = ∇·(∇f)."],
+ ["Physics","SI unit of force?",["Joule","Watt","Newton","Pascal"],2,"Named after Isaac Newton. F = ma."],
+ ["Physics","Speed of light in vacuum is about?",["3×10⁶ m/s","3×10⁸ m/s","3×10¹⁰ m/s","3×10⁴ m/s"],1,"About 300,000 km per second."],
+ ["Physics","Kinetic energy formula?",["mv","½mv²","mv²","m²v"],1,"KE = ½ m v²."],
+ ["Physics","Which law says V = IR?",["Faraday's law","Ohm's law","Lenz's law","Ampere's law"],1,"Ohm's law, a favourite of every first-year."],
+ ["Physics","Refractive index of vacuum is?",["0","1","1.5","∞"],1,"By definition it is exactly 1."],
+ ["Physics","SI unit of capacitance?",["Henry","Ohm","Farad","Tesla"],2,"Named after Michael Faraday."],
+ ["Physics","Relation between speed, frequency and wavelength?",["c = f / λ","c = f λ","c = f + λ","c = λ / f²"],1,"Wave speed = frequency × wavelength."],
+ ["Physics","The Heisenberg principle is mainly about?",["Heat flow","Position and momentum uncertainty","Gravity","Magnetism"],1,"You cannot know both position and momentum exactly."],
+ ["Metallurgy","Steel is mainly an alloy of iron and?",["Carbon","Copper","Zinc","Silicon"],0,"Carbon content makes steel stronger than pure iron."],
+ ["Metallurgy","Brass is an alloy of copper and?",["Tin","Zinc","Nickel","Lead"],1,"Brass = copper + zinc. Bronze = copper + tin."],
+ ["Metallurgy","Heat treatment used to soften a metal?",["Quenching","Annealing","Case hardening","Nitriding"],1,"Annealing: heat, then cool slowly."],
+ ["Metallurgy","Room-temperature iron (α-iron) has which crystal structure?",["FCC","BCC","HCP","Diamond cubic"],1,"α-iron is BCC. Above about 912 °C it becomes FCC (austenite)."],
+ ["Metallurgy","The Rockwell test measures which property?",["Hardness","Ductility","Conductivity","Density"],0,"It measures indentation hardness."],
+ ["Metallurgy","The rusting of iron mainly needs oxygen and?",["Nitrogen","Water","Helium","Light only"],1,"Iron + oxygen + water → hydrated iron oxide."],
+ ["Metallurgy","Packing efficiency of an FCC structure?",["52%","68%","74%","92%"],2,"FCC and HCP both have 74% packing."],
+ ["Chemistry","pH of pure water at 25 °C?",["0","7","14","1"],1,"Neutral. [H⁺] = 10⁻⁷ M."],
+ ["Chemistry","Atomic number of carbon?",["4","6","8","12"],1,"Carbon has 6 protons."],
+ ["Chemistry","Hardness of water is mainly due to salts of?",["Sodium and potassium","Calcium and magnesium","Iron and zinc","Chlorine only"],1,"Ca and Mg bicarbonates, chlorides and sulphates."],
+ ["Computing","Time complexity of binary search?",["O(n)","O(log n)","O(n²)","O(1)"],1,"It halves the search space each step."],
+ ["Computing","A stack follows which rule?",["FIFO","LIFO","Random","Priority"],1,"Last In, First Out, like a pile of plates."],
+ ["Computing","Array index of the first element in C++?",["0","1","-1","Depends"],0,"Arrays are 0-indexed."],
+ ["Computing","Which header gives cout in C++?",["<stdio.h>","<iostream>","<string>","<math.h>"],1,"#include <iostream>"],
+ ["Computing","Which data structure is used for BFS?",["Stack","Queue","Heap","Tree"],1,"BFS uses a queue. DFS uses a stack or recursion."],
+ ["Electrical","Power factor of a purely resistive circuit?",["0","0.5","1","∞"],2,"Voltage and current are in phase, so cos 0° = 1."],
+ ["Electrical","A transformer works on which principle?",["Mutual induction","Photoelectric effect","Thermal expansion","Electrolysis"],0,"It needs a changing (AC) flux."],
+ ["Electrical","SI unit of inductance?",["Henry","Farad","Siemens","Weber"],0,"Named after Joseph Henry."],
+ ["Mechanics","Moment of a force equals?",["Force × time","Force × perpendicular distance","Force / area","Mass × velocity"],1,"M = F × d."],
+ ["Mechanics","The centroid of a triangle lies at what height from its base?",["1/2","1/3","1/4","2/3"],1,"At h/3 from the base."],
+ ["Mechanics","Friction force is at its limit when?",["Body is at rest with no force","Body is just about to slide","Body moves very fast","Normal reaction is zero"],1,"Limiting friction acts at impending motion: F = μN."]
+];
+const SUBJ_FUN={Maths:"🧮",Physics:"⚛️",Metallurgy:"🔥",Chemistry:"🧪",Computing:"💻",Electrical:"⚡",Mechanics:"🏗️"};
+START.surv=function(){
+  show("s_surv");
+  let pool=shuffle(QB),lives=3,score=0,streak=0,right=0,idx=0,raf=0,tEnd=0,tTot=0,locked=false,q=null;
+  const tmax=12*D().t;
+  function hearts(){$("v_life").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives)}
+  function next(){
+    if(!pool.length)pool=shuffle(QB);q=pool.pop();locked=false;idx++;
+    const order=shuffle([0,1,2,3]);q._o=order;
+    $("v_card").innerHTML=`<div class="mut">${SUBJ_FUN[q[0]]} ${q[0]} · Q${idx}${streak>1?" · 🔥 streak "+streak:""}</div><h3 style="margin:8px 0">${esc(q[1])}</h3>`+order.map((o,i)=>`<button class="opt" data-i="${o}">${esc(q[2][o])}</button>`).join("");
+    $("v_card").querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i,b));
+    hearts();$("v_score").textContent=score;tTot=tmax*1000;tEnd=performance.now()+tTot;tick();
+  }
+  function tick(){
+    const left=tEnd-performance.now();$("v_t").style.width=clamp(left/tTot*100,0,100)+"%";
+    if(left<=0&&!locked){answer(-1);return}
+    raf=requestAnimationFrame(tick);
+  }
+  function answer(i,btn){
+    if(locked)return;locked=true;cancelAnimationFrame(raf);
+    const left=Math.max(0,tEnd-performance.now()),ok=i===q[3];
+    document.querySelectorAll("#v_card .opt").forEach(b=>{if(+b.dataset.i===q[3])b.classList.add("ok");else if(b===btn)b.classList.add("bad")});
+    let msg="";
+    if(ok){streak++;right++;const pts=100+Math.round(left/tTot*60)+Math.min(streak-1,5)*10;score+=pts;msg=`<b style="color:var(--ok)">Correct! +${pts}</b>`;SFX.ok();track("survCorrect",1)}
+    else{streak=0;lives--;msg=`<b style="color:var(--bad)">${i<0?"Time up!":"Wrong!"} -1 life</b>`;SFX.bad()}
+    hearts();$("v_score").textContent=score;
+    $("v_card").insertAdjacentHTML("beforeend",`<p class="mut" style="margin:10px 0 0">${msg}<br>${esc(q[4])}</p><button class="btn" id="vn" style="width:100%;margin-top:10px">${lives>0?"Next question":"See result"}</button>`);
+    $("vn").onclick=()=>lives>0?next():end();
+  }
+  function end(){const r=finish("surv",score,Math.round(score/25),Math.round(score/12),right+" correct answers");result(r,()=>START.surv())}
+  G.stop=()=>cancelAnimationFrame(raf);next();
+};
+
+/* ===================== MODE 4: CANTEEN RUSH ===================== */
+const FOOD=[["🥟","Samosa",12],["☕","Chai",8],["🍜","Maggi",25],["🥪","Sandwich",20],["🥤","Cold drink",15],["🍟","Fries",18],["🫓","Paratha",22],["🍩","Doughnut",10]];
+START.canteen=function(){
+  show("s_cant");
+  let time=75,coins=0,lives=3,served=0,tray=[],orders=[],spawnT=0,id=0,raf=0,last=0,over=false;
+  const diff=D(),maxO=4;
+  $("c_menu").innerHTML=FOOD.map((f,i)=>`<button data-f="${i}"><span>${f[0]}</span>${f[1]}</button>`).join("");
+  function menuSet(){$("c_menu").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{if(over)return;if(tray.length<4){tray.push(+b.dataset.f);sfx(600,.05,"square",.04);drawTray()}})}
+  menuSet();
+  $("c_clear").onclick=()=>{tray=[];drawTray()};
+  function drawTray(){$("c_tray").innerHTML=tray.length?tray.map((f,i)=>`<span data-r="${i}" style="cursor:pointer">${FOOD[f][0]}</span>`).join(""):'<span class="mut" style="font-size:.85rem">Empty. Tap items below.</span>';
+    $("c_tray").querySelectorAll("[data-r]").forEach(s=>s.onclick=()=>{tray.splice(+s.dataset.r,1);drawTray()})}
+  const key=a=>a.slice().sort((x,y)=>x-y).join(",");
+  function newOrder(){
+    const prog=1-time/75,n=prog<.25?ri(1,2):prog<.6?ri(1,3):ri(2,3),items=[];
+    for(let i=0;i<n;i++)items.push(ri(0,FOOD.length-1));
+    const pat=(10+n*5)*diff.p;orders.push({id:++id,items,pat,max:pat});
+  }
+  let sig="x";
+  function draw(){
+    const el=$("c_orders"),s=orders.map(o=>o.id).join(",");
+    if(s!==sig){sig=s;
+      el.innerHTML=orders.map(o=>`<div class="order" data-o="${o.id}"><div class="it">${o.items.map(f=>FOOD[f][0]).join(" ")}</div><div class="pat"><i></i></div></div>`).join("")||'<div class="mut" style="margin:auto">Customers are coming...</div>';
+      el.querySelectorAll("[data-o]").forEach(d=>d.onclick=()=>serve(+d.dataset.o,d));}
+    orders.forEach(o=>{const i=el.querySelector('[data-o="'+o.id+'"] .pat i');if(i){const f=clamp(o.pat/o.max,0,1);i.style.width=f*100+"%";i.style.background=f<.35?"var(--bad)":"var(--ok)"}});
+    $("c_time").textContent=Math.ceil(time)+"s";$("c_coin").textContent="🪙 "+coins;$("c_life").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
+  }
+  function pop(el,txt,c){const s=document.createElement("span");s.className="pop";s.style.color=c;s.style.left="40%";s.style.top="30%";s.textContent=txt;el.appendChild(s)}
+  function serve(oid,el){
+    if(over)return;const o=orders.find(x=>x.id===oid);if(!o)return;
+    if(!tray.length){toast("Your tray is empty. Add items first.");return}
+    if(key(tray)===key(o.items)){
+      const pay=o.items.reduce((a,f)=>a+Math.round(FOOD[f][2]/5),0)+Math.ceil(o.pat/o.max*4);
+      coins+=pay;served++;orders=orders.filter(x=>x.id!==oid);tray=[];SFX.coin();track("served",1);S.stats.served++;pop(el,"+"+pay,"#ffcc33");drawTray();draw();
+    }else{o.pat=Math.max(0,o.pat-4);tray=[];SFX.bad();pop(el,"Wrong!","#ff5d73");drawTray()}
+  }
+  function loop(ts){
+    if(!last)last=ts;const dt=Math.min(.1,(ts-last)/1000);last=ts;
+    if(!over){time-=dt;spawnT-=dt;
+      if(spawnT<=0&&orders.length<maxO){newOrder();spawnT=Math.max(2.2,5.5-(1-time/75)*3.2)/ (diff.m>1?1.15:1)}
+      for(const o of orders)o.pat-=dt;
+      const gone=orders.filter(o=>o.pat<=0);
+      if(gone.length){gone.forEach(()=>{lives--;SFX.bad()});orders=orders.filter(o=>o.pat>0)}
+      draw();
+      if(time<=0||lives<=0){over=true;setTimeout(end,300)}
+    }
+    raf=requestAnimationFrame(loop);
+  }
+  function end(){cancelAnimationFrame(raf);const r=finish("canteen",coins,Math.round(coins/2),coins+served*2,served+" orders served"+(lives<=0?" · customers got angry":""));result(r,()=>START.canteen())}
+  drawTray();spawnT=.3;G.stop=()=>cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+};
+
+/* ===================== MODE 5: FRESHERS QUIZ BATTLE ===================== */
+/* NIT Raipur facts are public and verified; campus-life answers are for fun */
+const QZ=[
+ ["🏫 NITRR","In which city is NIT Raipur located?",["Bhopal","Raipur","Nagpur","Bilaspur"],1,"NIT Raipur is in Raipur, the capital of Chhattisgarh."],
+ ["🏫 NITRR","In which year was NIT Raipur first set up (as a college)?",["1947","1956","1975","1998"],1,"It began in 1956 as the Government College of Mining and Metallurgy."],
+ ["🏫 NITRR","NIT Raipur was declared an NIT in which year?",["1985","1999","2005","2015"],2,"It became a National Institute of Technology on 1 December 2005."],
+ ["🏫 NITRR","NIT Raipur was originally founded as a college of?",["Mining and Metallurgy","Agriculture","Medicine","Architecture"],0,"Government College of Mining and Metallurgy, 1956."],
+ ["🏫 NITRR","NITs were given the status of Institute of National Importance by which Act?",["NIT Act, 2007","IT Act, 2000","RTI Act, 2005","Education Act, 1986"],0,"The National Institutes of Technology Act, 2007."],
+ ["🏫 NITRR","Which state is NIT Raipur in?",["Madhya Pradesh","Odisha","Chhattisgarh","Maharashtra"],2,"Chhattisgarh, in central India."],
+ ["🧠 Engineering","Which gate gives output 1 only when ALL inputs are 1?",["OR","AND","XOR","NOT"],1,"AND gate."],
+ ["🧠 Engineering","What does CPU stand for?",["Central Processing Unit","Computer Power Unit","Core Program Utility","Central Program Update"],0,"The brain of the computer."],
+ ["🧠 Engineering","Unit of electrical resistance?",["Ohm","Volt","Ampere","Watt"],0,"Named after Georg Ohm."],
+ ["🧠 Engineering","Which one is a renewable energy source?",["Coal","Solar","Petrol","Diesel"],1,"Solar energy comes from the Sun."],
+ ["🧠 Engineering","Binary of decimal 5?",["100","101","110","111"],1,"4 + 1 = 5, so 101."],
+ ["🧠 Engineering","Newton's second law relates force to?",["Mass and acceleration","Speed and time","Charge and field","Heat and work"],0,"F = m a."],
+ ["🧠 Engineering","Which metal is liquid at room temperature?",["Mercury","Iron","Aluminium","Copper"],0,"Mercury (Hg)."],
+ ["🧠 Engineering","What does 'HTML' stand for?",["HyperText Markup Language","High Transfer Machine Language","Home Tool Markup Language","HyperText Making Logic"],0,"The language that structures web pages."],
+ ["😂 Campus life","The most dangerous sentence the night before an exam is?",["\"I have studied everything.\"","\"Bhai, kal se pakka padhunga.\"","\"Open the book now.\"","\"Sleep early.\""],1,"Every student has said it. Nobody has kept it."],
+ ["😂 Campus life","What is the true unit of friendship in a hostel?",["Kilogram","Shared Maggi","Metre","Kelvin"],1,"Shared noodles bond stronger than steel."],
+ ["😂 Campus life","Attendance below 75% usually makes you?",["Happy","Worried","A topper","A professor"],1,"Remember the 75% rule. Check your attendance tab!"],
+ ["😂 Campus life","What is the best time to start an assignment?",["As soon as it is given","The last minute (but do not)","Never","After results"],0,"Starting early is boring but wins every time."],
+ ["😂 Campus life","What do first-years do first on the first day?",["Get lost in a big campus","Build a rocket","Run the college","Open a bank"],0,"Everyone gets lost. A map helps!"],
+ ["😂 Campus life","Which is NOT a good use of the library?",["Reading","Sleeping with a book on your face","Group chatting loudly","Using previous year papers"],2,"Keep it quiet. Previous year papers are a smart choice."],
+ ["🧠 Engineering","Which sorting algorithm has average time O(n log n)?",["Bubble sort","Merge sort","Selection sort","Insertion sort"],1,"Merge sort always splits and merges in n log n."],
+ ["🧠 Engineering","Which law relates voltage, current and resistance?",["Ohm's law","Boyle's law","Hooke's law","Snell's law"],0,"V = IR."]
+];
+START.quiz=function(){
+  show("s_quiz");
+  const N=10,tmax=15*D().t;let pool=shuffle(QZ).slice(0,N),i=0,score=0,right=0,raf=0,tEnd=0,tTot=0,locked=false,q=null;
+  const prev=S.last.quiz||0;
+  function next(){
+    if(i>=N)return end();q=pool[i];i++;locked=false;
+    $("q_n").textContent=i+"/"+N+(S.best.quiz?" · best "+S.best.quiz:"");$("q_score").textContent=score;
+    const order=shuffle([0,1,2,3]);
+    $("q_card").innerHTML=`<div class="mut">${q[0]}</div><h3 style="margin:8px 0">${esc(q[1])}</h3>`+order.map(o=>`<button class="opt" data-i="${o}">${esc(q[2][o])}</button>`).join("");
+    $("q_card").querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i,b));
+    tTot=tmax*1000;tEnd=performance.now()+tTot;tick();
+  }
+  function tick(){const left=tEnd-performance.now();$("q_t").style.width=clamp(left/tTot*100,0,100)+"%";if(left<=0&&!locked){answer(-1);return}raf=requestAnimationFrame(tick)}
+  function answer(k,btn){
+    if(locked)return;locked=true;cancelAnimationFrame(raf);
+    const left=Math.max(0,tEnd-performance.now()),ok=k===q[3];
+    document.querySelectorAll("#q_card .opt").forEach(b=>{if(+b.dataset.i===q[3])b.classList.add("ok");else if(b===btn)b.classList.add("bad")});
+    let msg;if(ok){const pts=100+Math.round(left/tTot*50);score+=pts;right++;msg=`<b style="color:var(--ok)">Correct! +${pts}</b>`;SFX.ok();track("quizCorrect",1)}
+    else{msg=`<b style="color:var(--bad)">${k<0?"Time up!":"Not quite."}</b>`;SFX.bad()}
+    $("q_score").textContent=score;
+    $("q_card").insertAdjacentHTML("beforeend",`<p class="mut" style="margin:10px 0 0">${msg}<br>${esc(q[4])}</p><button class="btn" id="qn" style="width:100%;margin-top:10px">${i>=N?"See result":"Next"}</button>`);
+    $("qn").onclick=next;
+  }
+  function end(){track("quizScore",score,true);const diff=score-prev;S.last.quiz=score;
+    const r=finish("quiz",score,Math.round(score/20),Math.round(score/10),right+"/"+N+" correct · vs last game: "+(prev?(diff>=0?"+":"")+diff:"first attempt"));result(r,()=>START.quiz())}
+  G.stop=()=>cancelAnimationFrame(raf);next();
+};
+</script>
+</body>
+</html>
