@@ -6,6 +6,9 @@
 <meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory and a PYQs section of previous year question papers (mid sem and end sem) by subject and year. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <meta name="theme-color" content="#2563eb">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -172,6 +175,7 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 .aim{padding:10px 12px;border-radius:12px;font-size:.92rem;line-height:1.5;max-width:96%;overflow-wrap:anywhere}
 .aiu{align-self:flex-end;background:var(--sec);color:#fff}
 .aia{align-self:flex-start;background:var(--bg);border:1px solid var(--line);width:100%}
+.aim .katex{font-size:1.05em}.aim .katex-display{overflow-x:auto;overflow-y:hidden;margin:.6em 0}
 .aim p{margin:0 0 8px}.aim p:last-child{margin-bottom:0}
 .aim h4{margin:10px 0 4px;font-size:.95rem}
 .aim ul,.aim ol{margin:4px 0 8px 18px;padding:0}.aim li{margin:2px 0}
@@ -1115,6 +1119,20 @@ function cbInfo(){
   else{var y=cbYears(ps);$("cb_info").textContent=ps.length+" papers loaded"+(y.length?" ("+y[0]+(y.length>1?"–"+y[y.length-1]:"")+")":"")+". Latest first, max "+CB_MAXP+"."}
 }
 function cbMd(t){
+  var mp=[],cf=[];
+  t=String(t).replace(/```[\s\S]*?(```|$)/g,function(m){cf.push(m);return "\u0002"+(cf.length-1)+"\u0002"});
+  t=t.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?!\s)[^$\n]+?(?<!\s)\$/g,function(m){mp.push(m);return "\u0001"+(mp.length-1)+"\u0001"});
+  t=t.replace(/\u0002(\d+)\u0002/g,function(m,n){return cf[+n]});
+  return cbMd0(t).replace(/\u0001(\d+)\u0001/g,function(m,n){return esc(mp[+n])});
+}
+var cbMT=0;
+function cbMath(el,live){
+  if(!window.renderMathInElement)return;
+  var now=Date.now();if(live&&now-cbMT<700)return;cbMT=now;
+  try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}],throwOnError:false,ignoredTags:["script","style","pre","code"]})}catch(e){}
+}
+window.addEventListener("load",function(){try{cbDraw()}catch(e){}});
+function cbMd0(t){
   var blocks=[];
   var h=esc(t).replace(/```(\w*)\n([\s\S]*?)(```|$)/g,function(m,l,c){blocks.push("<pre><code>"+c+"</code></pre>");return "\u0000"+(blocks.length-1)+"\u0000"});
   var L=h.split("\n"),o=[],i=0,list=null,m;
@@ -1154,7 +1172,7 @@ function cbDraw(live){
     }
   });
   var log=$("cb_log"),near=log.scrollHeight-log.scrollTop-log.clientHeight<80;
-  log.innerHTML=h;
+  log.innerHTML=h;cbMath(log,live);
   if(!live||near)log.scrollTop=log.scrollHeight;
   $("cb_send").style.display=CB.busy?"none":"";$("cb_stop").style.display=CB.busy?"":"none";
   var re=$("cb_re");if(re)re.onclick=function(){cbRegen()};
