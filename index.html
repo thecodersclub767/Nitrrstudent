@@ -437,6 +437,14 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 #lib .sub small{display:block;color:var(--muted)}#lib .sub[aria-pressed=true]{outline:2px solid var(--accent)}
 #lib .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#lib a{color:var(--accent);font-weight:650}
 </style>
+<style>
+#kplan summary{cursor:pointer;font-weight:700}#kplan h4{margin:16px 0 6px}
+#kplan .pc{border:1px solid rgba(127,140,170,.3);border-radius:10px;padding:10px;margin:8px 0;background:var(--card)}
+#kplan .big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+#kplan .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#kplan .tr{height:8px;border-radius:8px;background:rgba(127,140,170,.25);margin-top:6px;overflow:hidden}
+#kplan .tr i{display:block;height:100%;background:var(--accent)}#kplan .no i{background:#d97706}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -584,6 +592,7 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
     <div class="panel">
       <b>SPI &amp; CPI Calculator</b>
       <div class="meta">NIT Raipur grades: O = 10 · A = 9 · B = 8 · C = 7 · D = 6 · E = 5 · F = 0 (fail)</div>
+      <div class="meta" style="margin-top:8px"><b>Source:</b> <a href="https://nitrr.ac.in/downloads/ordinance/B.Tech%20Oridnance%20Updated%20with%20Attachement.pdf#page=14" target="_blank" rel="noopener">NIT Raipur B.Tech Ordinances and Regulations, rules 4.G.3, 4.G.5 and 4.G.9</a>.<br>SPI = Σ(course credit × grade point) ÷ Σ(course credit). No SPI is awarded in a semester with an F.<br>CPI = the same ratio over passed courses in all completed semesters.<br>Both are cut to two decimals, not rounded. This is a student-made estimate; your grade sheet is final.</div>
       <div class="grid"><div style="grid-column:1/-1"><label>Branch</label><select id="kb"></select></div><div style="grid-column:1/-1"><label>Semester</label><select id="kse"></select></div></div>
       <div class="meta" id="knote" style="margin-top:8px"></div>
     </div>
@@ -601,12 +610,19 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
       <div id="ktab" style="margin-top:10px"></div>
       <div class="bar"><span></span><button id="kclear">Clear all</button></div>
     </div>
+    <details class="panel" id="kplan">
+      <summary>Plan Your CPI</summary>
+      <div class="meta">CPI is your average over all semesters; SPI is one semester. Boxes are filled from your calculator. Type only to override.</div>
+      <div class="grid"><div><label for="p1">Current CPI</label><input type="number" id="p1" min="0" max="10" step="0.01" inputmode="decimal"></div><div><label for="p2">Completed credits</label><input type="number" id="p2" min="0" step="0.5" inputmode="decimal"></div><div><label for="p3">Next semester credits</label><input type="number" id="p3" min="0" step="0.5" inputmode="decimal"></div><div><label for="p4">My target CPI</label><input type="number" id="p4" min="0" max="10" step="0.01" inputmode="decimal" placeholder="e.g. 9.00"></div></div>
+      <div id="pout" aria-live="polite"></div>
+    </details>
     <div id="kbar"><div><span class="kl">SPI</span><span class="kv" id="kspi">–</span></div><div><span class="kl">CPI</span><span class="kv" id="kcpi">–</span></div><div><span class="kl">Credits</span><span class="kv" id="kcr">0</span></div><div><span class="kl">Backlogs</span><span class="kv" id="kback">0</span></div></div>
   </div>
   <div id="av" style="display:none">
     <div class="panel">
       <b>Attendance tracker</b>
       <div class="meta">Pick your branch and year, then tap Present or Absent after each class. Saved on this phone only.</div>
+      <div class="meta" style="margin-top:8px">Official minimum: 75% in each course, including any condonation, to sit the end-semester exam. <b>Source:</b> <a href="https://nitrr.ac.in/downloads/ordinance/B.Tech%20Oridnance%20Updated%20with%20Attachement.pdf#page=17" target="_blank" rel="noopener">NIT Raipur B.Tech Ordinance, rule 4.I.2</a>.</div>
       <div class="grid"><div style="grid-column:1/-1"><label>Branch</label><select id="ab"></select></div></div>
       <label style="margin-top:10px">Year</label>
       <div class="tabs" id="ay"><button class="tab" data-y="1">1st</button><button class="tab" data-y="2">2nd</button><button class="tab" data-y="3">3rd</button><button class="tab" data-y="4">4th</button></div>
@@ -1102,21 +1118,62 @@ function krows(sem){
   return out;
 }
 function ksem(sem){
-  var pts=0,cr=0,back=0,tot=0,gr=0;
-  krows(sem).forEach(function(r){if(r.c>0)tot++;if(r.g&&r.c>0){pts+=r.c*GP[r.g];cr+=r.c;gr++;if(r.g==="F")back++}});
-  return{pts:pts,cr:cr,back:back,spi:cr?pts/cr:null,graded:gr,total:tot};
+  var pts=0,cr=0,back=0,tot=0,gr=0,pcr=0;
+  krows(sem).forEach(function(r){if(r.c>0)tot++;if(r.g&&r.c>0){pts+=r.c*GP[r.g];cr+=r.c;gr++;if(r.g==="F")back++;else pcr+=r.c}});
+  return{pts:pts,cr:cr,pcr:pcr,back:back,spi:cr&&!back?pts/cr:null,graded:gr,total:tot};
 }
-function f2(x){return x==null?"–":(Math.round(x*100)/100).toFixed(2)}
+function f2(x){return x==null?"–":(Math.floor(x*100+1e-7)/100).toFixed(2)}
 function kcpi(){
   var pts=0,cr=0,rows=[];
   for(var s=1;s<=8;s++){
     var r=ksem(s);
-    if(r.cr>0){pts+=r.pts;cr+=r.cr;rows.push([s,r.spi,r.cr,true])}
+    if(r.graded>0){pts+=r.pts;cr+=r.pcr;rows.push([s,r.spi,r.cr,true])}
     else{var m=KS.m[s];var sp=m?parseFloat(m[0]):NaN,c=m?parseFloat(m[1]):NaN;if(sp>=0&&sp<=10&&c>0){pts+=sp*c;cr+=c;rows.push([s,sp,c,false])}else rows.push([s,null,null,false])}
   }
   return{cpi:cr?pts/cr:null,cr:cr,rows:rows};
 }
+/* ---- Plan Your CPI: reads kcpi() and krows(), never changes grades ---- */
+function kpNeed(t,cur,done,next){return(t*(done+next)-cur*done)/next}
+function kpUp(x){return(Math.ceil(x*100-1e-7)/100).toFixed(2)}
+function kplan(){
+  var c=kcpi(),last=0;
+  c.rows.forEach(function(r){if(r[1]!=null||r[3])last=r[0]});
+  var next=last+1,auto=0;
+  if(next<=8)krows(next).forEach(function(r){auto+=+r.c||0});
+  $("p1").placeholder=c.cpi==null?"Add grades or SPI":f2(c.cpi);
+  $("p2").placeholder=c.cr||"0";
+  $("p3").placeholder=auto||"Enter credits";
+  function val(id,d){var v=$(id).value;return v===""?d:parseFloat(v)}
+  var cur=val("p1",c.cpi),done=val("p2",c.cr),n=val("p3",auto),t=val("p4",null),o=$("pout");
+  if(next>8&&$("p3").value===""){o.innerHTML='<div class="pc">All 8 semesters are filled in. Enter credits above to plan an extra one.</div>';return}
+  if(!(cur>=0&&cur<=10&&done>0&&n>0)){o.innerHTML='<div class="pc">Grade a semester, or type its SPI and credits under CPI (all semesters). Also check next semester credits.</div>';return}
+  function cpiAt(x){return(cur*done+x*n)/(done+n)}
+  function card(label,target){
+    var x=kpNeed(target,cur,done,n),no=x>10+1e-9;
+    var msg=no?"Not possible in one semester (needs "+kpUp(x)+")":x<=0?"Already secured":"SPI "+kpUp(x);
+    return'<div class="pc'+(no?" no":"")+'"><div class="row"><span>'+label+'</span><b>'+msg+'</b></div><div class="tr"><i style="width:'+Math.max(0,Math.min(100,x*10))+'%"></i></div></div>'}
+  var h="",part=last?ksem(last):null;
+  if(part&&part.graded&&part.graded<part.total)h+='<div class="pc">Semester '+last+' is only partly graded, so these results are provisional.</div>';
+  h+='<h4>My academic goal</h4>';
+  if(t>=0&&t<=10&&t!==null){
+    var x=kpNeed(t,cur,done,n),ok=x<=10+1e-9;
+    h+='<div class="pc"><div class="meta">Current CPI '+f2(cur)+', target '+f2(t)+'. Required next-semester SPI:</div><div class="big">'+(x<=0?"Any":kpUp(x))+'</div><b>'+(ok?"Achievable":"Not achievable next semester")+'</b><div class="meta">With SPI 10, your highest possible CPI is '+f2(cpiAt(10))+'.'+(ok?"":" Aim for this first, then continue in later semesters.")+'</div></div>';
+  }else h+='<div class="pc">Enter a target CPI from 0 to 10. With SPI 10, your highest possible CPI is '+f2(cpiAt(10))+'.</div>';
+  h+='<h4>Improve your CPI</h4>';
+  var base=Math.floor(cur*100+1e-7)/100;
+  [.1,.2,.5].forEach(function(d){if(base+d<=10)h+=card("Up by "+d+" to "+f2(base+d),base+d)});
+  [8.5,9,9.2,9.5].forEach(function(g){h+=card("Reach "+g.toFixed(1),g)});
+  h+='<h4>If your next SPI is…</h4>';
+  [8,8.5,9,9.5,10].forEach(function(v){var r=cpiAt(v);h+='<div class="pc"><div class="row"><span>SPI '+v.toFixed(1)+'</span><b>CPI '+f2(r)+'</b></div><div class="tr"><i style="width:'+r*10+'%"></i></div></div>'});
+  o.innerHTML=h+'<div class="meta">Required SPI is rounded up and assumes you pass every course. It is worked out from the official CPI formula; it is not itself an official formula.</div>';
+}
+(function(){
+  var ids=["p1","p2","p3","p4"],saved={};
+  try{saved=JSON.parse(localStorage.getItem("sc_plan"))||{}}catch(e){}
+  ids.forEach(function(id){$(id).value=saved[id]||"";$(id).oninput=function(){var o={};ids.forEach(function(k){o[k]=$(k).value});try{localStorage.setItem("sc_plan",JSON.stringify(o))}catch(e){}kplan()}});
+})();
 function kupdate(){
+  kplan();
   var r=ksem(KS.sem),c=kcpi();
   $("kspi").textContent=f2(r.spi);$("kcpi").textContent=f2(c.cpi);$("kcr").textContent=r.cr;$("kback").textContent=r.back;
 }
