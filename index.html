@@ -290,7 +290,7 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 #fbar b{flex:1;text-align:center;font-size:1.02rem;font-weight:800;text-transform:none}
 #gv{margin-top:16px}
 /* bottom navigation */
-#bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100% - 20px));z-index:40;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 14px 38px rgba(15,27,61,.2)}
+#bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100% - 20px));z-index:40;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 14px 38px rgba(15,27,61,.2)}
 #bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--muted);padding:8px 2px 7px;border-radius:20px;font-size:.66rem;font-weight:700;transition:background .2s,color .2s}
 #bnav button svg{width:22px;height:22px;transition:transform .2s}
 #bnav button.on{background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand)}
@@ -454,55 +454,62 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 .sd-h{margin:16px 2px 8px;font-size:1rem}.sd-h small{color:var(--muted);font-weight:400;margin-left:6px}
 .sd-card{content-visibility:auto;contain-intrinsic-size:auto 92px}
 @media(min-width:720px){#list{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;align-content:start}#list>.sd-h,#list>.empty{grid-column:1/-1}}
+#recent{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}#recent[hidden]{display:none}#recent b{width:100%}#recent button{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:99px;padding:10px 14px;font:inherit;font-size:.85rem}
+.hx{grid-column:1/-1;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hx[hidden]{display:none}.hx b.h{width:100%}.hx button,.hx a.pill,#thm{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:99px;padding:10px 14px;font:inherit;font-size:.85rem;text-decoration:none}.hx button[aria-pressed="true"]{background:var(--accent);color:var(--accent-t)}#news .card{width:100%;margin:0}#thm{margin-left:auto}
+#ob{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#ob[hidden]{display:none}#obf{width:100%;max-width:380px;margin:auto}#obf input,#obf select{margin-bottom:10px}.hx .card{width:100%;margin:0}.hx button.on{background:var(--accent);color:var(--accent-t)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header id="hero">
-    <div class="hr-top"><div class="brand"><span class="logo" data-i="cap"></span><div><h1>Student Corner</h1><p class="sub">NIT Raipur · 1st Year B.Tech 2026</p></div></div></div>
+    <div class="hr-top"><div class="brand"><span class="logo" data-i="cap"></span><div><h1>Student Corner</h1><p class="sub">NIT Raipur · 1st Year B.Tech 2026</p></div></div><button type="button" id="thm"></button></div>
     <p class="tag-line" style="margin:12px 2px 0;font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--muted)">Your Campus. Your Resources. Your Success.</p>
     <p class="lead">Papers, notes, grades and an AI tutor, <em>all in one place.</em></p>
     <div class="sbox"><span data-i="search" style="display:grid"></span><input type="search" id="gs" placeholder="Search PYQs, notes, places…" autocomplete="off" aria-label="Search PYQs, notes and campus places"></div>
     <div class="stats"><div class="stat"><b id="n_pyq">-</b><span>Past papers</span></div><div class="stat"><b id="n_notes">-</b><span>Study notes</span></div><div class="stat"><b id="n_stu">-</b><span>Students listed</span></div></div>
     <div class="appbar"><a class="ig" href="https://www.instagram.com/studentcorner.official4" target="_blank" rel="noopener">Follow on Instagram</a><button class="inst" id="instbtn" style="display:none">Install app</button></div>
   </header>
-  <div id="fbar" style="display:none"><button id="fback" aria-label="Back to home"><span data-i="back" style="display:grid"></span>Home</button><b id="ftitle"></b><button id="fsearch" aria-label="Search"><span data-i="search" style="display:grid"></span></button></div>
+  <div id="fbar" style="display:none"><button id="fback" aria-label="Go back"><span data-i="back" style="display:grid"></span>Back</button><b id="ftitle"></b><button id="fsearch" aria-label="Search"><span data-i="search" style="display:grid"></span></button></div>
   <div class="tabs"><button class="tab on" id="t1">Students</button><button class="tab" id="t2">Faculty</button><button class="tab" id="t3">PYQs</button><button class="tab" id="t4">Notes</button><button class="tab" id="t5">Map</button><button class="tab" id="t6">SPI/CPI</button><button class="tab" id="t7">Updates</button><button class="tab" id="t8">Attendance</button><button class="tab" id="t9">AI Tutor</button><button class="tab" id="t10">Opportunities</button><button class="tab" id="t11">About NIT Raipur</button><button class="tab" id="t12">Rules</button></div>
 
   <div id="gv" style="display:none"></div>
   <main id="hv">
+<div id="hello" class="hx"></div>
+<div id="today" class="hx"></div>
+<div id="exam" class="hx"></div>
+<div id="fav" class="hx"></div>
+<div id="off" class="hx" hidden></div>
+<div id="cont" class="hx" hidden></div>
+<div id="recent" hidden></div>
+<div id="news" class="hx"></div>
+<div id="bk" class="hx"><b class="h">Backup and restore</b><div class="meta" style="width:100%">Save your attendance, grades and settings to a file. Offline PDFs and AI chats are not included.</div><button type="button" id="bk_save">Save backup</button><button type="button" id="bk_load">Restore backup</button><input type="file" id="bk_file" accept=".json,application/json" hidden><div class="meta" id="bk_msg" aria-live="polite" style="width:100%"></div></div>
     <section class="zone" id="z-academic">
-      <div class="zh"><span class="zi" data-i="book"></span><div><h2>Academic Zone</h2><p>Papers, notes and faculty</p></div></div>
+      <div class="zh"><span class="zi" data-i="book"></span><div><h2>Study</h2><p>Papers, notes and AI tutor</p></div></div>
       <div class="zg">
         <button class="fc feat" data-go="3"><span class="ic" data-i="file"></span><span><span class="tag">Featured</span><b>PYQ Library</b><small id="d3">Previous year question papers</small></span><span class="go" data-i="next"></span></button>
         <button class="fc" data-go="4"><span class="ic" data-i="book"></span><span><b>Notes</b><small id="d4">Study notes shared by students</small></span><span class="go" data-i="next"></span></button>
-        <button class="fc wide" data-go="12"><span class="ic" data-i="file"></span><span><b>Academic Rules</b><small>Attendance, grades, backlogs, admission &amp; degree rules</small></span><span class="go" data-i="next"></span></button>
-        <button class="fc" data-go="2"><span class="ic" data-i="user"></span><span><b>Faculty</b><small>Faculty directory</small></span><span class="go" data-i="next"></span></button>
-      </div>
-    </section>
-    <section class="zone" id="z-perf">
-      <div class="zh"><span class="zi" data-i="chart"></span><div><h2>Performance Zone</h2><p>Track your grades and attendance</p></div></div>
-      <div class="zg">
-        <button class="fc feat" data-go="6"><span class="ic" data-i="calc"></span><span><span class="tag">Featured</span><b>SPI / CPI Calculator</b><small>Work out your semester and cumulative grades</small></span><span class="go" data-i="next"></span></button>
-        <button class="fc wide" data-go="8"><span class="ic" data-i="cal"></span><span><b>Attendance</b><small>Mark classes and stay above the limit</small></span><span class="go" data-i="next"></span></button>
-      </div>
-    </section>
-    <section class="zone" id="z-ai">
-      <div class="zh"><span class="zi" data-i="spark"></span><div><h2>AI &amp; Learning Zone</h2><p>Learn faster with your AI tutor</p></div></div>
-      <div class="zg">
         <button class="fc feat" data-go="9"><span class="ic" data-i="spark"></span><span><span class="tag">Featured</span><b>AI Assistant</b><small>Solve PYQs, HOTS questions, exam pattern and most repeated topics</small></span><span class="go" data-i="next"></span></button>
       </div>
     </section>
-    <section class="zone" id="z-campus">
-      <div class="zh"><span class="zi" data-i="campus"></span><div><h2>Campus Zone</h2><p>Find your way around campus</p></div></div>
+    <section class="zone" id="z-perf">
+      <div class="zh"><span class="zi" data-i="chart"></span><div><h2>My Progress</h2><p>Grades, attendance and rules</p></div></div>
       <div class="zg">
-        <button class="fc" data-go="1"><span class="ic" data-i="users"></span><span><b>Students</b><small>Batchmates, seniors and juniors by name or roll number</small></span><span class="go" data-i="next"></span></button>
-        <button class="fc wide" data-go="11"><span class="ic" data-i="campus"></span><span><b>About NIT Raipur</b><small>Admission, cutoffs, placements and clubs</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc feat" data-go="6"><span class="ic" data-i="calc"></span><span><span class="tag">Featured</span><b>SPI / CPI Calculator</b><small>Work out your semester and cumulative grades</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc wide" data-go="8"><span class="ic" data-i="cal"></span><span><b>Attendance</b><small>Mark classes and stay above the limit</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc wide" data-go="12"><span class="ic" data-i="file"></span><span><b>Academic Rules</b><small>Attendance, grades, backlogs, admission &amp; degree rules</small></span><span class="go" data-i="next"></span></button>
+      </div>
+    </section>
+    <section class="zone" id="z-campus">
+      <div class="zh"><span class="zi" data-i="campus"></span><div><h2>Campus</h2><p>Map, people and institute</p></div></div>
+      <div class="zg">
         <button class="fc" data-go="5"><span class="ic" data-i="map"></span><span><b>Campus Map</b><small>Places, rooms and routes</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc" data-go="1"><span class="ic" data-i="users"></span><span><b>Students</b><small>Batchmates, seniors and juniors by name or roll number</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc" data-go="2"><span class="ic" data-i="user"></span><span><b>Faculty</b><small>Faculty directory</small></span><span class="go" data-i="next"></span></button>
+        <button class="fc wide" data-go="11"><span class="ic" data-i="campus"></span><span><b>About NIT Raipur</b><small>Admission, cutoffs, placements and clubs</small></span><span class="go" data-i="next"></span></button>
       </div>
     </section>
     <section class="zone" id="z-community">
-      <div class="zh"><span class="zi" data-i="users"></span><div><h2>Community &amp; Career Zone</h2><p>Clubs, placements, games and more</p></div></div>
+      <div class="zh"><span class="zi" data-i="users"></span><div><h2>More</h2><p>Updates and opportunities</p></div></div>
       <div class="zg">
         <button class="fc wide" data-go="7"><span class="ic" data-i="bell"></span><span><b>Updates</b><small>Latest news, clubs and links</small></span><span class="go" data-i="next"></span></button>
         <button class="fc wide" data-go="10"><span class="ic" data-i="spark"></span><span><b>Internships &amp; Hackathons</b><small>Find openings, competitions and coding contests</small></span><span class="go" data-i="next"></span></button>
@@ -622,6 +629,13 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
       <div id="ktab" style="margin-top:10px"></div>
       <div class="bar"><span></span><button id="kclear">Clear all</button></div>
     </div>
+    <details class="panel" id="k4" open>
+<summary>4-year CPI goal (8 semesters)</summary>
+<div class="meta">Enter your CPI so far and the final CPI you want after Semester 8.</div>
+<div class="grid"><div><label for="y0">Semesters completed</label><select id="y0"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div><div><label for="y1">CPI so far</label><input type="number" id="y1" inputmode="decimal" min="0" step="0.01" max="10"></div><div><label for="y2">Desired final CPI</label><input type="number" id="y2" inputmode="decimal" min="0" step="0.01" max="10" placeholder="e.g. 8.50"></div><div><label for="y3">Predict: my average SPI from now</label><input type="number" id="y3" inputmode="decimal" min="0" step="0.01" max="10" placeholder="e.g. 9.00"></div></div>
+<details><summary>Credits in each semester (check these)</summary><div class="grid"><div><label for="yc1">Sem 1</label><input type="number" id="yc1" inputmode="decimal" min="0" step="0.01" ></div><div><label for="yc2">Sem 2</label><input type="number" id="yc2" inputmode="decimal" min="0" step="0.01" ></div><div><label for="yc3">Sem 3</label><input type="number" id="yc3" inputmode="decimal" min="0" step="0.01" ></div><div><label for="yc4">Sem 4</label><input type="number" id="yc4" inputmode="decimal" min="0" step="0.01" ></div><div><label for="yc5">Sem 5</label><input type="number" id="yc5" inputmode="decimal" min="0" step="0.01" ></div><div><label for="yc6">Sem 6</label><input type="number" id="yc6" inputmode="decimal" min="0" step="0.01" ></div><div><label for="yc7">Sem 7</label><input type="number" id="yc7" inputmode="decimal" min="0" step="0.01" ></div><div><label for="yc8">Sem 8</label><input type="number" id="yc8" inputmode="decimal" min="0" step="0.01" ></div></div></details>
+<div id="yout" aria-live="polite"></div>
+</details>
     <details class="panel" id="kplan">
       <summary>Plan Your CPI</summary>
       <div class="meta">CPI is your average over all semesters; SPI is one semester. Boxes are filled from your calculator. Type only to override.</div>
@@ -746,17 +760,23 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
     <div class="panel"><b>Contribute &amp; feedback</b><div class="meta">Help us keep this site useful</div><div id="u_help" style="margin-top:10px"></div></div>
     <div class="panel"><b>Add to home screen</b><div class="meta">Open this site like an app</div><div id="u_install"></div></div>
   </div>
-  <p class="credit">Student lists are taken from the NIT Raipur website or student groups. Faculty details are taken from the NIT Raipur website. Question papers (PYQs) are taken from the NIT Raipur website or student groups. Notes are shared by students. Pay levels are from the NIT Raipur regular faculty list for FY 2025-26. Salary figures are approximate monthly ranges.</p>
+  <p class="credit">All information on this website is taken from the official NIT Raipur website and WhatsApp groups.</p>
+  <p class="credit">Special thanks to <b>Team Sahyog</b>. <a href="https://drive.google.com/drive/folders/1t_Wds4Um97fOPz4JEpFNry31DZ7-z8F-" target="_blank" rel="noopener">Open the Sahyog Drive</a></p>
+  <p class="credit">For any issue or to request removal of any content, contact <a href="mailto:famaryan7777@gmail.com">famaryan7777@gmail.com</a></p>
   <footer class="credit" style="margin-top:4px">MADE BY <a href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener"><b>ARYAN TRIPATHI</b></a></footer>
 </div>
 
+<a id="rep" class="credit" style="display:none;text-align:center;margin-bottom:90px">Report a problem in this section</a>
+<div id="ob" hidden><form class="panel" id="obf"><b>Set up your Home</b><div class="meta">No login. This stays on your phone.</div>
+<label for="ob_n">Name (optional)</label><input id="ob_n" maxlength="30"><label for="ob_b">Branch</label><select id="ob_b"></select>
+<label for="ob_y">Year</label><select id="ob_y"><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option></select>
+<div class="hx" style="margin:12px 0 0"><button type="submit">Save</button><button type="button" id="ob_x">Skip</button></div></form></div>
 <nav id="bnav" aria-label="Main navigation">
   <button data-z="home" class="on"><span data-i="home" style="display:grid"></span>Home</button>
-  <button data-z="z-academic"><span data-i="book" style="display:grid"></span>Academic</button>
-  <button data-z="z-perf"><span data-i="chart" style="display:grid"></span>Perform</button>
-  <button data-z="z-ai"><span data-i="spark" style="display:grid"></span>AI</button>
+  <button data-z="z-academic"><span data-i="book" style="display:grid"></span>Study</button>
+  <button data-z="z-perf"><span data-i="chart" style="display:grid"></span>Progress</button>
   <button data-z="z-campus"><span data-i="campus" style="display:grid"></span>Campus</button>
-  <button data-z="z-community"><span data-i="users" style="display:grid"></span>Community</button>
+  <button data-z="z-community"><span data-i="users" style="display:grid"></span>More</button>
 </nav>
 <div id="aiw" role="dialog" aria-modal="true" aria-label="Student Corner AI" hidden>
   <div class="aiw-bd" id="aiw_bd"></div>
@@ -912,7 +932,7 @@ function tab(n,fp){
   cur=n;ss("sc_tab",n);try{if(!fp){var hs=history.state;if(n>0&&!(hs&&hs.t===n))history.pushState({t:n},"");else if(n===0&&hs&&hs.t)history.replaceState({t:0},"")}}catch(e){}
   if($("gs").value){$("gs").value=""}
   $("gv").style.display="none";
-  $("hv").style.display=n==0?"":"none";$("hero").style.display=n==0?"":"none";$("fbar").style.display=n==0?"none":"";$("ftitle").textContent=TITLES[n]||"";if(typeof setNav==="function")setNav(n===0?"home":ZMAP[n]);if(!fp)window.scrollTo(0,0);
+  $("hv").style.display=n==0?"":"none";$("hero").style.display=n==0?"":"none";$("fbar").style.display=n==0?"none":"";$("ftitle").textContent=TITLES[n]||"";if(typeof setNav==="function")setNav(n===0?curZone:ZMAP[n]);if(n>0)addRecent(n);if(!fp)window.scrollTo(0,0);
   $("sv").style.display=n==1?"":"none";$("fv").style.display=n==2?"":"none";$("cv").style.display=n==3?"":"none";$("nv").style.display=n==4?"":"none";$("mv").style.display=n==5?"":"none";$("kv").style.display=n==6?"":"none";$("uv").style.display=n==7?"":"none";$("nitv").style.display=n==11?"":"none";$("rv").style.display=n==12?"":"none";$("ov").style.display=n==10?"":"none";$("av").style.display=n==8?"":"none";$("xv").style.display=n==9?"":"none";
   if(n==9)aiwOpen();else aiwClose(true);
   [1,2,3,4,5,6,7,8,9,10,11,12].forEach(function(i){$("t"+i).className="tab"+(n==i?" on":"")});if(n==12&&!$("rbody"))rInit();
@@ -1162,7 +1182,39 @@ function kcpi(){
 /* ---- Plan Your CPI: reads kcpi() and krows(), never changes grades ---- */
 function kpNeed(t,cur,done,next){return(t*(done+next)-cur*done)/next}
 function kpUp(x){return(Math.ceil(x*100-1e-7)/100).toFixed(2)}
+/* ---- 4-year CPI goal ---- */
+var Y_IDS=["y0","y1","y2","y3","yc1","yc2","yc3","yc4","yc5","yc6","yc7","yc8"];
+function kplan4(){
+  var c=kcpi(),o=$("yout"),n=+$("y0").value||1,cr=[],known=0,miss=0,i;
+  for(i=1;i<=8;i++){var a=0;krows(i).forEach(function(r){a+=+r.c||0});
+    var row=c.rows[i-1];if(row[2]>0)a=row[2];
+    cr.push(a);if(a>0)known+=a;else miss++}
+  var guess=miss?Math.max(1,Math.round((177-known)/miss)):0,est=[];
+  cr=cr.map(function(a,k){var v=parseFloat($("yc"+(k+1)).value);$("yc"+(k+1)).placeholder=a||guess;
+    if(v>0)return v;if(a>0)return a;est.push(k+1);return guess});
+  var done=0,all=0;cr.forEach(function(v,k){all+=v;if(k<n)done+=v});
+  var sum=0,got=0;c.rows.slice(0,n).forEach(function(r){if(r[1]!=null){sum+=r[1]*r[2];got++}});
+  var auto=got===n?sum/done:null;
+  $("y1").placeholder=auto==null?"e.g. 8.20":f2(auto);
+  var cur=$("y1").value===""?auto:parseFloat($("y1").value),t=parseFloat($("y2").value),p=parseFloat($("y3").value);
+  if(!(cur>=0&&cur<=10)){o.innerHTML='<div class="pc">Enter your CPI so far (0 to 10).</div>';return}
+  var left=all-done,at=function(x){return(cur*done+x*left)/all};
+  var h='<div class="pc"><div class="meta">Final CPI possible: '+f2(at(0))+' to '+f2(at(10))+'</div>';
+  if(t>=0&&t<=10){
+    var x=(t*all-cur*done)/left;
+    h+=x>10+1e-9?'<div class="big">Not possible</div><div class="meta">It would need an average SPI of '+kpUp(x)+'.</div>':
+      '<div class="meta">Average SPI needed in each of the remaining '+(8-n)+' semester'+(n<7?"s":"")+':</div><div class="big">'+(x<=0?"Already secured":kpUp(x))+'</div>';
+  }else h+='<div class="meta">Enter your desired final CPI.</div>';
+  if(p>=0&&p<=10)h+='<div>With SPI '+f2(p)+' from now, your final CPI will be <b>'+f2(at(p))+'</b>.</div>';
+  h+='<div class="meta">Uses '+done+' credits completed and '+left+' remaining.'+(est.length?' Credits for Sem '+est.join(", ")+' are estimated from the 177-credit minimum, so enter the real ones for an exact result.':'')+' Assumes you pass every course.</div></div>';
+  o.innerHTML=h;
+}
+(function(){
+  var sv={};try{sv=JSON.parse(localStorage.getItem("sc_plan4"))||{}}catch(e){}
+  Y_IDS.forEach(function(id){if(sv[id])$(id).value=sv[id];$(id).oninput=function(){var o={};Y_IDS.forEach(function(k){o[k]=$(k).value});try{localStorage.setItem("sc_plan4",JSON.stringify(o))}catch(e){}kplan4()}});
+})();
 function kplan(){
+  kplan4();
   var c=kcpi(),last=0;
   c.rows.forEach(function(r){if(r[1]!=null||r[3])last=r[0]});
   var next=last+1,auto=0;
@@ -2106,7 +2158,7 @@ document.querySelectorAll("[data-i]").forEach(function(el){var p=IC[el.getAttrib
 $("n_pyq").textContent=PYQ.length;$("n_notes").textContent=NOTES.length;$("n_stu").textContent=4304;
 $("d3").textContent=PYQ.length+" papers · Mid Sem and End Sem";$("d4").textContent=NOTES.length+" study notes shared by students";
 var TITLES={1:"Students",2:"Faculty",3:"PYQ Library",4:"Notes",5:"Campus Map",6:"SPI / CPI Calculator",7:"Updates",8:"Attendance",9:"AI Assistant",10:"Internships & Hackathons",11:"About NIT Raipur",12:"Academic Rules"};
-var ZMAP={1:"z-campus",2:"z-academic",3:"z-academic",4:"z-academic",5:"z-campus",6:"z-perf",7:"z-community",8:"z-perf",9:"z-ai",10:"z-community",11:"z-campus",12:"z-academic"};
+var ZMAP={1:"z-campus",2:"z-campus",3:"z-academic",4:"z-academic",5:"z-campus",6:"z-perf",7:"z-community",8:"z-perf",9:"z-academic",10:"z-community",11:"z-campus",12:"z-perf"};
 /* ---- Academic Rules: clause database (source: NIT Raipur B.Tech Ordinances & Regulations, Office of Dean Academics, 40-page PDF; effective 2019-20, amended up to 54th Senate 20.12.2024) ---- */
 /* [clause, topic, title, ordinance text (condensed, numbers unchanged), simple English, simple Hindi, PDF page, keywords, amendment tag] */
 var RULES=[
@@ -2386,20 +2438,117 @@ function rInit(){
   rRender()}
 function rOpen(q){rv_q=q||"";rv_sub=0;tab(12);if(!$("rbody").innerHTML)rInit();else rRender()}
 
-function setNav(z){document.querySelectorAll("#bnav button").forEach(function(b){b.className=b.getAttribute("data-z")===z?"on":""})}
+var curZone="home";
+function recents(){try{return JSON.parse(localStorage.getItem("sc_recent"))||[]}catch(e){return[]}}
+function addRecent(n){var r=recents().filter(function(x){return x!==n});r.unshift(n);ss("sc_recent",JSON.stringify(r.slice(0,3)))}
+function setNav(z){
+  document.querySelectorAll("#bnav button").forEach(function(b){b.className=b.getAttribute("data-z")===z?"on":""});
+  var rp=$("rep");rp.style.display=cur>0?"block":"none";rp.href="mailto:famaryan7777@gmail.com?subject="+encodeURIComponent("Student Corner problem: "+(TITLES[cur]||""));
+  if(cur!==0)return;
+  curZone=z;var home=z==="home",r=recents().filter(function(n){return TITLES[n]}),el=$("recent");
+  ["z-academic","z-perf","z-campus","z-community"].forEach(function(id){$(id).style.display=z===id?"":"none"});
+  homeExtras(home);
+  $("hero").style.display=home?"":"none";
+  el.hidden=!home||!r.length;
+  el.innerHTML='<b>Recently used</b>'+r.map(function(n){return'<button type="button" data-r="'+n+'">'+TITLES[n].replace("&","&amp;")+'</button>'}).join("");
+}
+var favEdit=false;
+function getJSON(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function homeExtras(home){
+  moreHome(home);
+  ["fav","news"].forEach(function(id){$(id).style.display=home?"":"none"});
+  var f=getJSON("sc_fav",[]).filter(function(n){return TITLES[n]}),ids=favEdit?Object.keys(TITLES).map(Number):f;
+  $("fav").innerHTML='<b class="h">Favourites</b>'+ids.map(function(n){return'<button type="button" data-f="'+n+'"'+(favEdit?' aria-pressed="'+(f.indexOf(n)>-1)+'"':'')+'>'+TITLES[n].replace("&","&amp;")+'</button>'}).join("")+'<button type="button" data-f="edit">'+(favEdit?"Done":f.length?"Edit":"Add favourites (up to 4)")+'</button>';
+  var c=getJSON("sc_last",null);$("cont").hidden=!home||!c;
+  if(c){var el=$("cont");el.innerHTML='<b class="h">Continue where you left off</b><a class="pill" target="_blank" rel="noopener"></a>';el.lastChild.href=c.u;el.lastChild.textContent=c.t}
+  $("news").innerHTML='<b class="h">Latest updates</b>'+NOTICES.slice(0,2).map(function(n){return'<div class="card"><b>'+esc(n[1])+'</b><div class="meta">'+esc(n[0])+'</div></div>'}).join("")+'<button type="button" data-f="news">See all updates</button>';
+}
+$("fav").onclick=function(e){
+  var v=e.target.getAttribute("data-f");if(!v)return;
+  if(v==="edit")favEdit=!favEdit;
+  else if(!favEdit){tab(+v);return}
+  else{var f=getJSON("sc_fav",[]),n=+v,i=f.indexOf(n);if(i>-1)f.splice(i,1);else if(f.length<4)f.push(n);ss("sc_fav",JSON.stringify(f))}
+  homeExtras(true)};
+$("news").onclick=function(e){if(e.target.getAttribute("data-f"))tab(7)};
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("a[href]");if(!a||!a.closest("#nv,#cv,#gv"))return;
+  var u=a.getAttribute("href");if(!/\.pdf($|[?#])/i.test(u))return;
+  var card=a.closest(".card"),nm=card&&card.querySelector(".nm"),t=nm?nm.textContent:decodeURIComponent(u.split("/").pop());
+  ss("sc_last",JSON.stringify({u:u,t:t}))},true);
+function isDark(){var t=document.documentElement.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+function themeLabel(){$("thm").textContent=isDark()?"Light mode":"Dark mode"}
+(function(){var t=getJSON("sc_theme",null);if(t)document.documentElement.setAttribute("data-theme",t);themeLabel()})();
+$("thm").onclick=function(){var t=isDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);ss("sc_theme",JSON.stringify(t));themeLabel()};
+/* ---- profile, today, exam countdown, offline files ---- */
+function moreHome(home){
+  ["hello","today","exam"].forEach(function(id){$(id).style.display=home?"":"none"});
+  $("off").style.display=home?"":"none";
+  $("bk").style.display=home?"":"none";
+  if(!home)return;
+  var me=getJSON("sc_me",{}),now=dstr(new Date());
+  $("hello").innerHTML='<b class="h">'+(me.n?"Hello, "+esc(me.n):"Hello")+'</b><button type="button" data-ob="1">'+(me.y?"Edit name, branch, year":"Choose branch and year")+'</button>';
+  var h='<b class="h">Today</b>';
+  if(!me.y)h+='<div class="card meta">Choose your branch and year to see your classes.</div>';
+  else if(now>="2026-12-20"&&now<"2027-01-04")h+='<div class="card meta">Spring classes begin on 4 January 2027 (tentative).</div>';
+  else{adate=now;arender();var it=aday.items||[],log=AT.l[now]||{};
+    if(!it.length||!(rtt()[new Date().getDay()]||[]).length)h+='<div class="card meta">No classes set for today. You can edit your timetable in Attendance.</div>';
+    else h+=it.map(function(x,i){var t=atot(x.r.k),v=log[x.ek];return'<div class="card"><b>'+esc(x.r.n)+'</b> <span class="meta">'+(t[1]?(t[0]*100/t[1]).toFixed(1)+"%":"not marked yet")+'</span><div class="hx" style="margin:8px 0 0">'+["P","A"].map(function(m){return'<button type="button" data-m="'+m+'" data-i="'+i+'" class="'+(v===m?"on":"")+'">'+(m==="P"?"Present":"Absent")+'</button>'}).join("")+'</div></div>'}).join("")}
+  $("today").innerHTML=h;
+  var ex=CAL27.filter(function(r){return /semester.*exam/i.test(r[2])&&!/supplementary/i.test(r[2])&&r[0]>=now})[0];
+  var subs=NOTES.map(function(r){return r[0]}).filter(function(v,i,a){return a.indexOf(v)===i});
+  $("exam").innerHTML=ex?'<b class="h">Next exam</b><div class="card"><b>'+Math.round((Date.parse(ex[0])-Date.parse(now))/864e5)+' days</b> to '+esc(ex[2])+'<div class="meta">Starts '+ex[0]+', tentative</div></div><select id="exs"><option value="">Open notes for a subject</option>'+subs.map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</select><button type="button" data-py="1">PYQs</button>':"";
+  offList();
+}
+$("hello").onclick=function(e){if(e.target.getAttribute("data-ob"))openOb()};
+$("today").onclick=function(e){var m=e.target.getAttribute("data-m");if(!m)return;
+  var x=aday.items[+e.target.getAttribute("data-i")],d=dstr(new Date()),L=AT.l[d]||(AT.l[d]={});
+  if(L[x.ek]===m)delete L[x.ek];else L[x.ek]=m;asave();moreHome(true)};
+$("exam").onchange=function(e){var v=e.target.value;if(v){tab(4);$("ns").value=v;nrender()}};
+$("exam").onclick=function(e){if(e.target.getAttribute("data-py"))tab(3)};
+function openOb(){var me=getJSON("sc_me",{});$("ob_b").innerHTML=K_BR.map(function(b,i){return'<option value="'+i+'">'+esc(b[0])+'</option>'}).join("");
+  $("ob_n").value=me.n||"";$("ob_b").value=me.b||0;$("ob_y").value=me.y||1;$("ob").hidden=false}
+$("ob_x").onclick=function(){if(!getJSON("sc_me",null))ss("sc_me","{}");$("ob").hidden=true};
+$("obf").onsubmit=function(e){e.preventDefault();var b=+$("ob_b").value,y=+$("ob_y").value,m=new Date().getMonth();
+  ss("sc_me",JSON.stringify({n:$("ob_n").value.trim(),b:b,y:y}));
+  AT.b=b;AT.y=y;AT.s=(m>=11||m<5)?1:0;asave();KS.b=b;KS.sem=(y-1)*2+1+AT.s;ksave();krender();arender();$("ob").hidden=true;moreHome(true)};
+if(getJSON("sc_me",null)===null)openOb();
+function idb(mode,fn){return new Promise(function(ok,no){var q=indexedDB.open("sc_files",1);q.onupgradeneeded=function(){q.result.createObjectStore("f",{keyPath:"u"})};q.onerror=no;
+  q.onsuccess=function(){var t=q.result.transaction("f",mode),r=fn(t.objectStore("f"));t.oncomplete=function(){ok(r.result)};t.onerror=t.onabort=no}})}
+var offUrls=[];
+function offList(){idb("readonly",function(st){return st.getAll()}).then(function(a){
+  offUrls.forEach(URL.revokeObjectURL);offUrls=[];$("off").hidden=!a.length;
+  $("off").innerHTML='<b class="h">Saved offline</b>'+a.map(function(f){var u=URL.createObjectURL(f.blob);offUrls.push(u);return'<div class="card"><a href="'+u+'" download="'+esc(f.u.split("/").pop())+'">'+esc(f.t)+'</a> <button type="button" data-del="'+esc(f.u)+'">Remove</button></div>'}).join("")}).catch(function(){})}
+$("off").onclick=function(e){var u=e.target.getAttribute("data-del");if(u)idb("readwrite",function(st){return st.delete(u)}).then(offList)};
+function addSave(){document.querySelectorAll("#nv a.card[href$='.pdf'],#cv a.card[href$='.pdf']").forEach(function(a){
+  if(a.getAttribute("data-os"))return;a.setAttribute("data-os","1");
+  var u=a.getAttribute("href"),n=a.querySelector(".nm"),t=n?n.textContent:u,b=document.createElement("button");
+  b.type="button";b.className="chip";b.textContent="Save offline";b.style.marginBottom="10px";
+  b.onclick=function(){b.textContent="Saving…";fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(x){return idb("readwrite",function(st){return st.put({u:u,t:t,blob:x})})}).then(function(){b.textContent="Saved offline"}).catch(function(){b.textContent="Could not save. Try again"})};
+  a.after(b)})}
+["nv","cv"].forEach(function(id){new MutationObserver(addSave).observe($(id),{childList:true,subtree:true})});addSave();
+var BK_KEYS=["sc_k","sc_att","sc_plan","sc_plan4","sc_me","sc_fav","sc_bm","sc_theme","sc_recent","sc_last","sdMine"];
+$("bk_save").onclick=function(){
+  var d={};BK_KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)d[k]=v});
+  var u=URL.createObjectURL(new Blob([JSON.stringify({app:"student-corner",data:d})],{type:"application/json"})),a=document.createElement("a");
+  a.href=u;a.download="student-corner-backup-"+dstr(new Date())+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);
+  $("bk_msg").textContent="Backup file created. Check your Downloads folder and keep it private."};
+$("bk_load").onclick=function(){$("bk_file").click()};
+$("bk_file").onchange=function(){
+  var f=this.files[0],input=this;if(!f)return;
+  f.text().then(function(t){
+    var o=JSON.parse(t);if(!o||o.app!=="student-corner"||!o.data)throw 0;
+    var keys=BK_KEYS.filter(function(k){return typeof o.data[k]==="string"});if(!keys.length)throw 0;
+    if(!confirm("Replace the data on this phone with this backup?"))return;
+    keys.forEach(function(k){localStorage.setItem(k,o.data[k])});location.reload();
+  }).catch(function(){$("bk_msg").textContent="Could not restore. Choose a Student Corner backup file."}).then(function(){input.value=""})};
+$("recent").onclick=function(e){var n=e.target.getAttribute("data-r");if(n)tab(+n)};
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){tab(+b.getAttribute("data-go"))}});
 document.querySelectorAll("#bnav button").forEach(function(b){b.onclick=function(){
-  var z=b.getAttribute("data-z");if(cur!==0||$("gs").value){tab(0)}
-  if(z==="home"){window.scrollTo({top:0,behavior:"smooth"})}else{$(z).scrollIntoView({behavior:"smooth",block:"start"})}
-  setNav(z)}});
+  curZone=b.getAttribute("data-z");tab(0)}});
 $("fback").onclick=function(){if(history.state&&history.state.t){history.back()}else{tab(0)}};
-$("fsearch").onclick=function(){tab(0);$("gs").focus()};
+$("fsearch").onclick=function(){curZone="home";tab(0);$("gs").focus()};
 window.addEventListener("popstate",function(e){tab((e.state&&e.state.t)||0,true)});
-var scTick=0;window.addEventListener("scroll",function(){
-  if(cur!==0||scTick)return;scTick=requestAnimationFrame(function(){scTick=0;
-    var y=window.scrollY,pick="home";
-    if(y>180){["z-academic","z-perf","z-ai","z-campus","z-community"].forEach(function(id){if($(id).getBoundingClientRect().top<window.innerHeight*.45)pick=id})}
-    setNav(pick)})},{passive:true});
+
 try{history.replaceState({t:0},"")}catch(e){}
 tab(0,true);
 
