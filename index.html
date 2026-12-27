@@ -770,7 +770,8 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 <div id="ob" hidden><form class="panel" id="obf"><b>Set up your Home</b><div class="meta">No login. This stays on your phone.</div>
 <label for="ob_n">Name (optional)</label><input id="ob_n" maxlength="30"><label for="ob_b">Branch</label><select id="ob_b"></select>
 <label for="ob_y">Year</label><select id="ob_y"><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option></select>
-<div class="hx" style="margin:12px 0 0"><button type="submit">Save</button><button type="button" id="ob_x">Skip</button></div></form></div>
+<label for="ob_s">Semester</label><select id="ob_s"></select>
+<div class="hx" style="margin:12px 0 0"><button type="button" id="ob_go">Save</button><button type="button" id="ob_x">Skip</button></div></form></div>
 <nav id="bnav" aria-label="Main navigation">
   <button data-z="home" class="on"><span data-i="home" style="display:grid"></span>Home</button>
   <button data-z="z-academic"><span data-i="book" style="display:grid"></span>Study</button>
@@ -2495,22 +2496,30 @@ function moreHome(home){
     else h+=it.map(function(x,i){var t=atot(x.r.k),v=log[x.ek];return'<div class="card"><b>'+esc(x.r.n)+'</b> <span class="meta">'+(t[1]?(t[0]*100/t[1]).toFixed(1)+"%":"not marked yet")+'</span><div class="hx" style="margin:8px 0 0">'+["P","A"].map(function(m){return'<button type="button" data-m="'+m+'" data-i="'+i+'" class="'+(v===m?"on":"")+'">'+(m==="P"?"Present":"Absent")+'</button>'}).join("")+'</div></div>'}).join("")}
   $("today").innerHTML=h;
   var ex=CAL27.filter(function(r){return /semester.*exam/i.test(r[2])&&!/supplementary/i.test(r[2])&&r[0]>=now})[0];
-  var subs=NOTES.map(function(r){return r[0]}).filter(function(v,i,a){return a.indexOf(v)===i});
-  $("exam").innerHTML=ex?'<b class="h">Next exam</b><div class="card"><b>'+Math.round((Date.parse(ex[0])-Date.parse(now))/864e5)+' days</b> to '+esc(ex[2])+'<div class="meta">Starts '+ex[0]+', tentative</div></div><select id="exs"><option value="">Open notes for a subject</option>'+subs.map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</select><button type="button" data-py="1">PYQs</button>':"";
+  var have=NOTES.map(function(r){return r[0]}).filter(function(v,i,a){return a.indexOf(v)===i});
+  var mine=mySubs(me),subs=mine.length?mine.map(function(n){return have.filter(function(h){return nkey(h)===nkey(n)})[0]||n}):have;
+  $("exam").innerHTML=ex?'<b class="h">Next exam</b><div class="card"><b>'+Math.round((Date.parse(ex[0])-Date.parse(now))/864e5)+' days</b> to '+esc(ex[2])+'<div class="meta">Starts '+ex[0]+', tentative</div></div><select id="exs"><option value="">Open notes for a subject</option><option value="*">All notes</option>'+subs.map(function(n){return'<option value="'+esc(n)+'">'+esc(n)+(have.indexOf(n)<0?' (no notes yet)':'')+'</option>'}).join("")+(function(){var rest=have.filter(function(h){return subs.indexOf(h)<0}).sort();return rest.length?'<optgroup label="Other notes">'+rest.map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</optgroup>':''})()+'</select><button type="button" data-py="1">PYQs</button>':"";
   offList();
 }
 $("hello").onclick=function(e){if(e.target.getAttribute("data-ob"))openOb()};
 $("today").onclick=function(e){var m=e.target.getAttribute("data-m");if(!m)return;
   var x=aday.items[+e.target.getAttribute("data-i")],d=dstr(new Date()),L=AT.l[d]||(AT.l[d]={});
   if(L[x.ek]===m)delete L[x.ek];else L[x.ek]=m;asave();moreHome(true)};
-$("exam").onchange=function(e){var v=e.target.value;if(v){tab(4);$("ns").value=v;nrender()}};
+$("exam").onchange=function(e){var v=e.target.value;if(v==="*"){tab(4);$("nreset").click();e.target.value=""}else if(v){tab(4);if(![].some.call($("ns").options,function(o){return o.value===v}))$("ns").add(new Option(v,v));$("ns").value=v;nrender()}};
 $("exam").onclick=function(e){if(e.target.getAttribute("data-py"))tab(3)};
 function openOb(){var me=getJSON("sc_me",{});$("ob_b").innerHTML=K_BR.map(function(b,i){return'<option value="'+i+'">'+esc(b[0])+'</option>'}).join("");
-  $("ob_n").value=me.n||"";$("ob_b").value=me.b||0;$("ob_y").value=me.y||1;$("ob").hidden=false}
+  $("ob_n").value=me.n||"";$("ob_b").value=me.b||0;$("ob_y").value=me.y||1;obSem(me.s);$("ob").hidden=false}
+function obSem(v){var y=+$("ob_y").value,a=y*2-1,m=new Date().getMonth();$("ob_s").innerHTML=[a,a+1].map(function(n){return'<option value="'+n+'">Semester '+n+'</option>'}).join("");$("ob_s").value=(v===a||v===a+1)?v:a+((m>=11||m<5)?1:0)}
+$("ob_y").onchange=function(){obSem()};
+/* theory subjects for the saved branch and semester */
+function mySubs(me){if(!me.y)return[];var old=KS.b;KS.b=me.b||0;var rows=kbase(me.s||KS.sem);KS.b=old;
+  return rows.filter(function(r){return!/\bLab\b|Workshop|NCC|Discipline|Value Education|your branch course/i.test(r[0])}).map(function(r){return r[0].replace(/ \(Basic Engg.*\)$/,"")})}
+function nkey(n){return n.toLowerCase().replace(/[-\s]+/g," ").trim()}
 $("ob_x").onclick=function(){if(!getJSON("sc_me",null))ss("sc_me","{}");$("ob").hidden=true};
-$("obf").onsubmit=function(e){e.preventDefault();var b=+$("ob_b").value,y=+$("ob_y").value,m=new Date().getMonth();
-  ss("sc_me",JSON.stringify({n:$("ob_n").value.trim(),b:b,y:y}));
-  AT.b=b;AT.y=y;AT.s=(m>=11||m<5)?1:0;asave();KS.b=b;KS.sem=(y-1)*2+1+AT.s;ksave();krender();arender();$("ob").hidden=true;moreHome(true)};
+$("obf").onsubmit=function(e){e.preventDefault();$("ob_go").onclick()};
+$("ob_go").onclick=function(){var b=+$("ob_b").value,y=+$("ob_y").value,sm=+$("ob_s").value;
+  ss("sc_me",JSON.stringify({n:$("ob_n").value.trim(),b:b,y:y,s:sm}));
+  AT.b=b;AT.y=y;AT.s=(sm-1)%2;asave();KS.b=b;KS.sem=sm;ksave();krender();arender();$("ob").hidden=true;moreHome(true)};
 if(getJSON("sc_me",null)===null)openOb();
 function idb(mode,fn){return new Promise(function(ok,no){var q=indexedDB.open("sc_files",1);q.onupgradeneeded=function(){q.result.createObjectStore("f",{keyPath:"u"})};q.onerror=no;
   q.onsuccess=function(){var t=q.result.transaction("f",mode),r=fn(t.objectStore("f"));t.oncomplete=function(){ok(r.result)};t.onerror=t.onabort=no}})}
