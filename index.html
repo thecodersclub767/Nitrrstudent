@@ -2738,5 +2738,6 @@ function push(){var t=i.value.trim();if(!t)return;draw();T.items.push({t:t,done:
 add.onclick=push;i.onkeydown=function(e){if(e.key==='Enter')push()};
 document.addEventListener('visibilitychange',draw);setInterval(function(){if(T.day!==new Date().toDateString())draw()},60000);draw();
 })();</script>
+<script>(function(){var c=document.getElementById('st-ck'),x=document.getElementById('xtra');if(!c||!x)return;var d=c.closest('details');d.className='panel';x.appendChild(d)})();</script>
 </body>
 </html>
