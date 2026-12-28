@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Student Corner NIT Raipur</title>
-<meta name="description" content="Unofficial student-made site for NIT Raipur: PYQs, notes, CPI calculator and attendance tracker.">
+<title>STUDENT CORNER</title>
 <meta name="claude:search" content="Student and faculty finder for NIT Raipur, with a faculty directory and a PYQs section of previous year question papers (mid sem and end sem) by subject and year. Type a student name, optionally pick branch and gender, and see the admission category shown on each result card.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2522,13 +2521,14 @@ function themeLabel(){$("thm").textContent=isDark()?"Light mode":"Dark mode"}
 (function(){var t=getJSON("sc_theme","sc_pref","sc_exams","sc_check",null);if(t)document.documentElement.setAttribute("data-theme",t);themeLabel()})();
 $("thm").onclick=function(){var t=isDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);ss("sc_theme",JSON.stringify(t));themeLabel()};
 /* ---- profile, today, exam countdown, offline files ---- */
+function greet(n){var D=[["Life Lesson", [["Character shows in small daily choices.", "Keep the promises you make to yourself."], ["Listen fully before you reply.", "Understanding often prevents an argument."], ["Time spent with family and friends matters.", "Make room for them, even in exam weeks."], ["You cannot control every result.", "You can choose how you respond."]]], ["Motivation", [["A new week is a new start.", "Pick one goal and take the first step."], ["You need not finish everything today.", "You only need to begin."], ["Progress can be quiet.", "Keep going, one page at a time."], ["Hard subjects get easier with practice.", "Give yourself time to improve."]]], ["Study Wisdom", [["Close the book and recall what you read.", "Testing yourself builds stronger memory."], ["Spread revision across several days.", "It works better than one long cram."], ["Keep your phone away while you focus.", "Fewer breaks in attention mean deeper study."], ["Solve a past paper against the clock.", "It shows what to revise next."]]], ["Engineering Fact", [["Triangles keep their shape under load.", "That is why bridge trusses use them."], ["Concrete is strong when squeezed, weak when pulled.", "Steel bars inside help carry the pull."], ["The Eiffel Tower grows taller in summer.", "Its iron expands as it warms."], ["GPS satellite clocks need relativity corrections.", "Without them, positions would drift."]]], ["Career & Placement", [["Build one project you can explain well.", "Know why you made each choice."], ["Keep your resume to clear, true points.", "Show what you did and what changed."], ["Practise coding and aptitude a little weekly.", "Early practice lowers placement stress."], ["Ask a senior about their interview.", "Real experiences help you prepare."]]], ["Technology & AI", [["AI can sound sure and still be wrong.", "Check important answers with a trusted source."], ["A bit holds either 0 or 1.", "Eight bits make one byte."], ["Ada Lovelace published an early program in 1843.", "It was for a machine that was never built."], ["Use a different password for every account.", "Turn on two-step verification too."]]], ["Brain Challenge", [["What comes next: 2, 6, 12, 20, 30?", "42"], ["A bat and ball cost ₹110. The bat costs ₹100 more. Ball price?", "₹5"], ["5 machines make 5 parts in 5 minutes. Time for 100 to make 100?", "5 minutes"], ["What is the angle between clock hands at 3:15?", "7.5 degrees"]]]];var now=new Date(),h=now.getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening",w=Math.floor((Date.parse(dstr(now))/864e5+3)/7),d=D[now.getDay()],t=d[1][w%d[1].length];return '<div class="card" id="greet"><b>'+(h<12?"☀️ ":h<17?"📘 ":"🌙 ")+g+(n?", "+esc(n):"")+'!</b><small><strong>'+d[0]+"</strong><br>"+t[0]+"<br>"+(now.getDay()===6?"<details><summary>Show answer</summary>"+t[1]+"</details>":t[1])+"</small></div>"}
 function moreHome(home){
   ["hello","today","exam"].forEach(function(id){$(id).style.display=home?"":"none"});
   $("off").style.display=home?"":"none";
   $("bk").style.display=home?"":"none";
   if(!home)return;
   var me=getJSON("sc_me",{}),now=dstr(new Date());
-  $("hello").innerHTML='<b class="h">'+(me.n?"Hello, "+esc(me.n):"Hello")+'</b><button type="button" data-ob="1">'+(me.y?"Edit name, branch, year":"Choose branch and year")+'</button>';
+  $("hello").innerHTML=greet(me.n)+'<button type="button" data-ob="1">'+(me.n?"Edit name, branch, year":"Add your name")+'</button>';
   var h='<b class="h">Today</b>';
   if(!me.y)h+='<div class="card meta">Choose your branch and year to see your classes.</div>';
   else if(now>="2026-12-20"&&now<"2027-01-04")h+='<div class="card meta">Spring classes begin on 4 January 2027 (tentative).</div>';
@@ -2576,7 +2576,7 @@ function addSave(){document.querySelectorAll("#nv a.card[href$='.pdf'],#cv a.car
   b.onclick=function(){b.textContent="Saving…";fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(x){return idb("readwrite",function(st){return st.put({u:u,t:t,blob:x})})}).then(function(){b.textContent="Saved offline"}).catch(function(){b.textContent="Could not save. Try again"})};
   a.after(b)})}
 ["nv","cv"].forEach(function(id){new MutationObserver(addSave).observe($(id),{childList:true,subtree:true})});addSave();
-var BK_KEYS=["sc_k","sc_att","sc_plan","sc_plan4","sc_me","sc_fav","sc_bm","sc_theme","sc_recent","sc_last","sdMine"];
+var BK_KEYS=["sc_focus","sc_tasks","sc_cards","sc_todo","sc_k","sc_att","sc_plan","sc_plan4","sc_me","sc_fav","sc_bm","sc_theme","sc_recent","sc_last","sdMine"];
 $("bk_save").onclick=function(){
   var d={};BK_KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)d[k]=v});
   var u=URL.createObjectURL(new Blob([JSON.stringify({app:"student-corner",data:d})],{type:"application/json"})),a=document.createElement("a");
@@ -2622,6 +2622,121 @@ $('st-ex').onclick=function(v){var i=v.target.getAttribute('data-d');if(i===null
 var U={'Mathematics I':'Differential calculus|Partial derivatives|Integral calculus|Sequences and series','Mathematics II':'Matrices|Ordinary differential equations|Multiple integrals|Vector calculus','Physics I':'Relativity|Wave optics|Quantum physics|Advanced materials','Physics II':'Semiconductors|Solid state devices|Electromagnetic theory|Laser and fibre optics','Applied Chemistry':'Water technology|Fuels, combustion and cement|Corrosion and phase rule|Lubricants and polymers','Environment and Ecology':'Environment and ecology basics|Natural resources|Pollution and control|Standards and instruments','Communication Skills':'Syntax and morphology|Reading and comprehension|Communication model|Interpersonal communication','Basic Electrical Engineering':'Networks and theorems|Single phase AC|Three phase|Magnetic circuits and transformers|Machines and instruments','Computer Programming':'C++ and OOP concepts|Classes and abstraction|Overloading and inheritance|Virtual functions and files','Data Structures':'Arrays, recursion, search, sort|Linked lists|Stacks and queues|Trees and graphs','Engineering Mechanics':'Forces and equilibrium|Centroid, inertia, friction|Beams, trusses, frames|Kinetics and kinematics','Engineering Graphics':'Scales and curves|Points and lines|Planes and solids|Sections, development, isometric','Basic Biosciences':'Cell and cell cycle|DNA, RNA, proteins|Bioinformatics|Evolution and physiology','Basic Biomedical Engineering':'Introduction|General physiology|Biopotentials and electrodes|Circuits and machines','Basic Mechanical Engineering':'First law|Second law|Primary manufacturing|Secondary manufacturing'};
 var C=get('sc_check',{});function check(open){$('st-ck').innerHTML=Object.keys(U).map(function(n){var u=U[n].split('|'),done=u.filter(function(t){return C[n+'|'+t]}).length;return '<details data-n="'+n+'"'+(n===open?' open':'')+'><summary>'+n+' ('+done+'/'+u.length+')</summary>'+u.map(function(t){return '<label style="display:block;padding:6px 0"><input type="checkbox" style="width:auto" value="'+n+'|'+t+'"'+(C[n+'|'+t]?' checked':'')+'> '+t+'</label>'}).join('')+'</details>'}).join('')}
 $('st-ck').onchange=function(v){C[v.target.value]=v.target.checked;set('sc_check',C);check(v.target.value.split('|')[0])};check();
+})();</script>
+<style>
+/* ===== v12: learning-app theme ===== */
+#sv{--c:#1d4ed8;--sec:#1d4ed8}#sv::before{content:"🎓  Student directory\A Find batchmates, seniors and juniors"}
+#fv{--c:#047857;--sec:#047857}#fv::before{content:"👩‍🏫  Faculty room\A Meet your teachers"}
+#cv{--c:#b45309;--sec:#b45309}#cv::before{content:"📝  Exam library\A Practise with previous year papers"}
+#nv{--c:#7c3aed;--sec:#7c3aed}#nv::before{content:"📚  Notes shelf\A Revise unit by unit"}
+#mv{--c:#0f766e;--sec:#0f766e}#mv::before{content:"🗺️  Campus guide\A Find your next class"}
+#kv{--c:#be185d;--sec:#be185d}#kv::before{content:"🧮  Grade lab\A Plan your SPI and CPI"}
+#uv{--c:#c4222b;--sec:#c4222b}#uv::before{content:"📣  Notice board\A What’s new on campus"}
+#av{--c:#0369a1;--sec:#0369a1}#av::before{content:"🗓️  Class register\A Track every lecture"}
+#xv{--c:#6d28d9;--sec:#6d28d9}#xv::before{content:"🤖  AI tutor\A Ask, practise, understand"}
+#ov{--c:#c2410c;--sec:#c2410c}#ov::before{content:"🚀  Career corner\A Internships, hackathons and contests"}
+#nitv{--c:#3730a3;--sec:#3730a3}#nitv::before{content:"🏛️  About NIT Raipur\A Your campus at a glance"}
+#rv{--c:#475569;--sec:#475569}#rv::before{content:"📖  Rule book\A Academic rules in one place"}
+.fc[data-go="1"]{--f:#1d4ed8}
+.fc[data-go="2"]{--f:#047857}
+.fc[data-go="3"]{--f:#b45309}
+.fc[data-go="4"]{--f:#7c3aed}
+.fc[data-go="5"]{--f:#0f766e}
+.fc[data-go="6"]{--f:#be185d}
+.fc[data-go="7"]{--f:#c4222b}
+.fc[data-go="8"]{--f:#0369a1}
+.fc[data-go="9"]{--f:#6d28d9}
+.fc[data-go="10"]{--f:#c2410c}
+.fc[data-go="11"]{--f:#3730a3}
+.fc[data-go="12"]{--f:#475569}
+:is(#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv,#ov,#nitv,#rv){--accent:var(--sec);--accent-t:#fff;--chip:color-mix(in srgb,var(--sec) 13%,transparent);--chipt:var(--sec)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv,#ov,#nitv,#rv){--sec:color-mix(in srgb,var(--c) 55%,#fff)}}
+:root[data-theme="dark"] :is(#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv,#ov,#nitv,#rv){--sec:color-mix(in srgb,var(--c) 55%,#fff)}
+/* section banner */
+:is(#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv,#ov,#nitv,#rv)::before{display:block;white-space:pre-line;color:#fff;font-weight:700;font-size:.95rem;line-height:1.9;padding:18px 20px;margin-bottom:14px;border-radius:22px;border-bottom:6px solid rgba(0,0,0,.18);background:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/22px 22px,var(--c)}
+:is(#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv,#ov,#nitv,#rv) .panel{border-top:0!important}
+:is(#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv,#ov,#nitv,#rv) .card{border-left:0!important;border-top:3px solid var(--sec)}
+:is(#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv,#ov,#nitv,#rv) button.main{background:var(--c)!important;color:#fff!important;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+:is(#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv,#ov,#nitv,#rv) button.main:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+input,select{border-radius:14px}
+/* sub tabs */
+.panel .tabs,#am,#ay,#as,#otabs,#lsw,#rtabs,#asec,#abt{background:var(--chip)!important;border:0!important;border-radius:18px!important;padding:5px!important;box-shadow:none!important}
+.tabs .tab,#sd_tabs button,.sca-tabs button{border:0!important;border-radius:13px!important;font-weight:700!important}
+.tabs .tab.on,#sd_tabs button[aria-pressed="true"],.sca-tabs button.on{background:var(--c,#2563eb)!important;color:#fff!important;box-shadow:0 3px 0 rgba(0,0,0,.2)!important}
+/* home hero */
+#hero{color:#fff;padding:18px 16px;border-radius:28px;background:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(150deg,#172554,#1d4ed8);box-shadow:0 16px 34px rgba(30,58,138,.3)}
+#hero h1{color:#fff!important}#hero .sub,#hero .tag-line{color:#dbeafe!important}#hero .lead em{color:#fde047}
+#hero #thm{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)}
+#hero .logo{background:#fde047;color:#172554}
+/* home cards */
+.fc{--f:#2563eb;border-bottom:5px solid var(--f)}
+.fc .ic{background:var(--f);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--f) 35%,transparent)}
+.fc.feat{color:#fff;background:linear-gradient(135deg,var(--f),color-mix(in srgb,var(--f) 62%,#000));border-bottom:5px solid rgba(0,0,0,.25);box-shadow:var(--sh2)}
+.fc.feat .ic{background:rgba(255,255,255,.2)}
+.zh{padding-bottom:10px;border-bottom:2px dashed var(--line)}
+</style>
+<style>#xtra{margin-top:24px}#xtra summary{cursor:pointer;font-weight:750}#xtra input{margin-top:8px}#xtra button{margin:8px 6px 0 0}#xtra .big{font-size:2.6rem;font-weight:800;text-align:center;margin-top:8px;font-variant-numeric:tabular-nums}</style>
+<script>(function(){
+var h=document.getElementById('hv');if(!h)return;
+function $(i){return document.getElementById(i)}
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(v){return String(v).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function day(n){var d=new Date();d.setDate(d.getDate()+(n||0));return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var s=document.createElement('section');s.id='xtra';
+s.innerHTML='<div class="zh"><div><h2>Study tools</h2><p>Focus, deadlines and revision</p></div></div>'
++'<details class="panel"><summary>⏱️ Focus timer <span id="x_st"></span></summary><div class="big" id="x_clk">25:00</div><button type="button" id="x_f">Focus 25 min</button><button type="button" id="x_b">Break 5 min</button><button type="button" id="x_x">Stop</button></details>'
++'<details class="panel"><summary>📌 Assignments <span id="x_due"></span></summary><input id="x_tn" placeholder="Assignment name" aria-label="Assignment name"><input type="date" id="x_td" aria-label="Due date"><button type="button" id="x_ta">Add assignment</button><div id="x_tl"></div></details>'
++'<details class="panel"><summary>🃏 Flashcards and quiz</summary><input id="x_q" placeholder="Question" aria-label="Question"><input id="x_a" placeholder="Answer" aria-label="Answer"><button type="button" id="x_ca">Add card</button><button type="button" id="x_go">Start quiz</button><div id="x_cl"></div></details>';
+$('z-academic').appendChild(s);
+
+var T=get('sc_focus',{end:0,focus:false,days:[]});
+function streak(){var n=0,i=T.days.indexOf(day())>-1?0:-1;while(T.days.indexOf(day(i))>-1){n++;i--}return n}
+function tick(){var left=T.end?Math.max(0,Math.round((T.end-Date.now())/1000)):1500;
+ if(T.end&&!left){if(T.focus){var d=day(Math.round((new Date(T.end).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5));if(T.days.indexOf(d)<0)T.days.push(d)}T.end=0;set('sc_focus',T);if(navigator.vibrate)navigator.vibrate(400)}
+ $('x_clk').textContent=T.end||left?Math.floor(left/60)+':'+('0'+left%60).slice(-2):'Done!';$('x_st').textContent=streak()?'· '+streak()+' day streak':''}
+function start(m,f){T.end=Date.now()+m*6e4;T.focus=f;set('sc_focus',T);tick()}
+$('x_f').onclick=function(){start(25,true)};$('x_b').onclick=function(){start(5,false)};$('x_x').onclick=function(){T.end=0;set('sc_focus',T);tick()};
+setInterval(tick,1000);tick();
+
+var A=get('sc_tasks',[]);
+function tasks(){A.sort(function(a,b){return a.d.localeCompare(b.d)});
+ $('x_due').textContent=A.length?'· next: '+A[0].n+(A[0].d<day()?' (overdue)':A[0].d===day()?' (today)':' ('+A[0].d+')'):'';
+ $('x_tl').innerHTML=A.map(function(a,i){return '<p>'+esc(a.n)+' <span class="meta">due '+a.d+'</span> <button type="button" data-i="'+i+'">Done</button></p>'}).join('')||'<p class="meta">Nothing due. Add your next assignment.</p>'}
+$('x_ta').onclick=function(){var n=$('x_tn').value.trim(),d=$('x_td').value;if(!n||!d)return;A.push({n:n,d:d});set('sc_tasks',A);$('x_tn').value='';tasks()};
+$('x_tl').onclick=function(e){var i=e.target.getAttribute('data-i');if(i===null)return;A.splice(+i,1);set('sc_tasks',A);tasks()};tasks();
+
+var C=get('sc_cards',[]),Q=null;
+function cards(){
+ if(Q){var c=Q.list[Q.i];$('x_cl').innerHTML=c?'<p><b>'+esc(c.q)+'</b></p>'+(Q.show?'<p>'+esc(c.a)+'</p><button type="button" data-r="1">I knew it</button><button type="button" data-r="0">I missed it</button>':'<button type="button" data-v="1">Show answer</button>'):'<p><b>Score: '+Q.ok+' of '+Q.list.length+'</b></p><button type="button" data-e="1">Close quiz</button>';return}
+ $('x_cl').innerHTML=C.map(function(c,i){return '<p>'+esc(c.q)+' <button type="button" data-i="'+i+'">Remove</button></p>'}).join('')||'<p class="meta">Add your first card, then start a quiz.</p>'}
+$('x_ca').onclick=function(){var q=$('x_q').value.trim(),a=$('x_a').value.trim();if(!q||!a)return;C.push({q:q,a:a});set('sc_cards',C);$('x_q').value=$('x_a').value='';Q=null;cards()};
+$('x_go').onclick=function(){if(!C.length)return;Q={list:C.slice().sort(function(){return Math.random()-.5}),i:0,ok:0};cards()};
+$('x_cl').onclick=function(e){var t=e.target,i=t.getAttribute('data-i'),r=t.getAttribute('data-r');
+ if(i!==null){C.splice(+i,1);set('sc_cards',C)}else if(t.getAttribute('data-v'))Q.show=true;else if(r!==null){Q.ok+=+r;Q.i++;Q.show=false}else if(t.getAttribute('data-e'))Q=null;else return;cards()};cards();
+})();</script>
+<style>#greet{color:#fff;padding:18px;border:0;border-radius:22px;background:linear-gradient(135deg,#4c1d95,#1d4ed8)}#greet b{display:block;font-size:1.3rem;line-height:1.3}#greet small{display:block;margin-top:8px;font-size:.9rem;line-height:1.5;color:#e0e7ff}</style>
+<script>(function(){
+var x=document.getElementById('xtra');if(!x)return;
+var d=document.createElement('details');d.className='panel';
+d.innerHTML='<summary>✅ Today\u2019s to-do <span></span></summary><input placeholder="What will you do today?" aria-label="New to-do" maxlength="80"><button type="button">Add</button><div></div>';
+x.appendChild(d);
+var n=d.querySelector('span'),i=d.querySelector('input'),add=d.querySelector('button'),list=d.querySelector('div'),T;
+try{T=JSON.parse(localStorage.getItem('sc_todo'))}catch(e){}
+T=T||{day:'',items:[]};
+function save(){try{localStorage.setItem('sc_todo',JSON.stringify(T))}catch(e){}}
+function draw(){var today=new Date().toDateString();
+ if(T.day!==today){T.items=T.items.filter(function(a){return !a.done});T.day=today;save()}
+ n.textContent=T.items.length?'· '+T.items.filter(function(a){return a.done}).length+' of '+T.items.length+' done':'';
+ list.textContent=T.items.length?'':'Nothing planned yet. Add your first task for today.';
+ T.items.forEach(function(a){var r=document.createElement('p'),l=document.createElement('label'),c=document.createElement('input'),b=document.createElement('button');
+  c.type='checkbox';c.checked=a.done;c.style.cssText='width:auto;margin-right:8px';c.onchange=function(){a.done=c.checked;save();draw()};
+  l.style.cssText='display:inline;font-size:.95rem';l.append(c,a.t);if(a.done)l.style.textDecoration='line-through';
+  b.type='button';b.textContent='Remove';b.onclick=function(){T.items.splice(T.items.indexOf(a),1);save();draw()};
+  r.append(l,' ',b);list.appendChild(r)})}
+function push(){var t=i.value.trim();if(!t)return;draw();T.items.push({t:t,done:false});i.value='';save();draw()}
+add.onclick=push;i.onkeydown=function(e){if(e.key==='Enter')push()};
+document.addEventListener('visibilitychange',draw);setInterval(function(){if(T.day!==new Date().toDateString())draw()},60000);draw();
 })();</script>
 </body>
 </html>
