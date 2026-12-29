@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>STUDENT CORNER</title>
@@ -117,7 +117,7 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 #kv .panel{border-top:4px solid var(--sec)}
 #kv .card{border-left:4px solid var(--sec)}
 #kv button{color:var(--sec)}
-.krow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.krow{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .krow .kinfo{min-width:0;flex:1}
 .krow select{width:auto;min-width:92px;flex:0 0 auto}
 .kdel{border:0;background:transparent;font-size:1.2rem;line-height:1;padding:4px 8px;cursor:pointer;color:#ef4444!important}
@@ -139,6 +139,24 @@ h1{display:block;font-size:clamp(1.3rem,7vw,1.8rem);text-align:center}
 #uv summary{cursor:pointer;font-weight:650}
 #uv details p{margin:8px 0 0;color:var(--muted);font-size:.88rem}
 #uv a.card{display:block;text-decoration:none;color:inherit}
+/* Updates dashboard: compact, searchable and responsive */
+#uv{--sec:#2563eb;--accent:var(--sec);--chip:#eaf0ff;--chipt:#2446b8}
+#uv .up-hero{background:linear-gradient(135deg,#eff6ff 0%,#f8fafc 58%,#eef2ff 100%);border:1px solid #dbe5f5;border-radius:18px;padding:20px;margin:0 0 12px;color:#17243a}
+#uv .up-kicker{font-size:.67rem;letter-spacing:.12em;font-weight:800;color:#4266a5}
+#uv .up-hero h2{font-size:1.5rem;line-height:1.15;margin:7px 0 5px;color:#15233b}
+#uv .up-hero p{font-size:.88rem;color:#52627b;margin:0 0 14px;max-width:620px}
+#uv .up-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8e1ef;border-radius:12px;padding:0 12px;color:#52627b}
+#uv .up-search span{font-size:1.35rem}#uv .up-search input{border:0;background:transparent;min-width:0;padding:12px 0;outline:none;color:#17243a}
+#uv .up-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#uv .up-stats div{background:rgba(255,255,255,.78);border:1px solid #e0e8f4;border-radius:11px;padding:8px 10px;display:flex;align-items:baseline;gap:7px}
+#uv .up-stats b{font-size:1.05rem;color:#1d4ed8}#uv .up-stats span{font-size:.72rem;color:#64748b;font-weight:650}
+#uv .up-filter{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}#uv .up-filter button{white-space:nowrap;border-radius:999px;padding:8px 13px;font-size:.8rem;font-weight:700;background:var(--card);color:var(--muted)}#uv .up-filter button.on{background:#1d4ed8;border-color:#1d4ed8;color:white}
+#uv .up-section{margin-bottom:14px;scroll-margin-top:10px}#uv .up-heading{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:4px 2px 9px}#uv .up-heading h3{font-size:1.08rem;margin:2px 0 0;letter-spacing:-.02em}#uv .up-count{font-size:.72rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:4px 9px;border-radius:99px}
+#uv .up-section>.panel{margin-bottom:9px}#uv .up-section .card{margin-bottom:7px;padding:12px 13px;border-left:3px solid #8aa9e8;box-shadow:0 1px 2px rgba(15,23,42,.025)}#uv .up-section .card:hover{border-color:#2563eb}#uv .up-note{margin:-3px 2px 10px}#uv .panel>details{margin-top:8px}
+#uv .up-hidden{display:none!important}#uv .up-section details[hidden]{display:none!important}
+@media(max-width:480px){#uv .up-hero{padding:16px}#uv .up-hero h2{font-size:1.32rem}#uv .up-stats div{display:block}#uv .up-stats span{display:block}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #uv .up-hero{background:linear-gradient(135deg,#17243b,#1c2235);border-color:#34415d;color:#eef3ff} :root:not([data-theme="light"]) #uv .up-hero h2{color:#f3f6ff} :root:not([data-theme="light"]) #uv .up-hero p{color:#b6c4dc} :root:not([data-theme="light"]) #uv .up-search{background:#111827;border-color:#34415d} :root:not([data-theme="light"]) #uv .up-search input{color:#eef3ff} :root:not([data-theme="light"]) #uv .up-stats div{background:#202b40;border-color:#34415d}}
+:root[data-theme="dark"] #uv .up-hero{background:linear-gradient(135deg,#17243b,#1c2235);border-color:#34415d;color:#eef3ff}:root[data-theme="dark"] #uv .up-hero h2{color:#f3f6ff}:root[data-theme="dark"] #uv .up-hero p{color:#b6c4dc}:root[data-theme="dark"] #uv .up-search{background:#111827;border-color:#34415d}:root[data-theme="dark"] #uv .up-search input{color:#eef3ff}:root[data-theme="dark"] #uv .up-stats div{background:#202b40;border-color:#34415d}
 
 /* ---- app bar: Instagram + install ---- */
 .appbar{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
@@ -237,7 +255,7 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 #hero .sub{margin:3px 0 0;text-align:left;font-size:.82rem}
 .lead{margin:16px 2px 14px;font-size:clamp(1.05rem,4.4vw,1.3rem);font-weight:700;line-height:1.35;letter-spacing:-.01em}
 .lead em{font-style:normal;color:var(--brand)}
-.sbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 16px;box-shadow:var(--sh);transition:box-shadow .2s,border-color .2s}
+.sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 16px;box-shadow:var(--sh);transition:box-shadow .2s,border-color .2s}
 .sbox:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent),var(--sh)}
 .sbox svg{width:22px;height:22px;color:var(--brand);flex:0 0 auto}
 .sbox input{border:0!important;background:transparent!important;padding:17px 0!important;font-size:1rem;outline:none!important;min-width:0;box-shadow:none}
@@ -319,7 +337,7 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 #aiw button:disabled{cursor:not-allowed}
 .aiw-bd{display:none}
 .aiw-sb{width:290px;flex:none;background:#0b1220;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));overflow-y:auto}
-.aiw-brand{display:flex;align-items:center;gap:10px;padding:2px 4px 8px}
+.aiw-brand{display:flex;align-items:center;gap:8px;padding:2px 4px 8px}
 .aiw-brand b{display:block;font-size:1rem}.aiw-brand small{color:var(--muted);font-size:.74rem}
 .aiw-brand>div{flex:1;min-width:0}
 .aiw-logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#3978F6,#20B8A5);display:inline-flex;align-items:center;justify-content:center;flex:none}
@@ -339,7 +357,7 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 #aiw .aiw-hi .d:hover{color:#ff8a8a;opacity:1}
 .aiw-empty{color:#7f93b2;font-size:.82rem;padding:4px 8px}
 .aiw-nav{display:flex;flex-direction:column;gap:2px}
-#aiw .aiw-nav button,#aiw .aiw-foot button{display:flex;align-items:center;gap:10px;padding:9px 10px;text-align:left;color:#dbe6f6;font-size:.9rem;width:100%}
+#aiw .aiw-nav button,#aiw .aiw-foot button{display:flex;align-items:center;gap:8px;padding:9px 10px;text-align:left;color:#dbe6f6;font-size:.9rem;width:100%}
 #aiw .aiw-nav button:hover,#aiw .aiw-foot button:hover{background:var(--chip)}
 #aiw .aiw-nav button.on{background:#1b3a73;color:#fff}
 #aiw .aiw-nav button:disabled{opacity:.55}#aiw .aiw-nav button:disabled:hover{background:none}
@@ -484,6 +502,7 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
   <div id="gv" style="display:none"></div>
   <main id="hv">
 <div id="hello" class="hx"></div>
+<section id="sc-student-dashboard" class="sc-dashboard" aria-label="Student dashboard"></section>
 <div id="today" class="hx"></div>
 <div id="exam" class="hx"></div>
 <div id="fav" class="hx"></div>
@@ -571,7 +590,7 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
     <div>Special thanks to<strong>Team Sahyog</strong><a class="lux-btn" href="https://drive.google.com/drive/folders/1t_Wds4Um97fOPz4JEpFNry31DZ7-z8F-" target="_blank" rel="noopener">Open the Sahyog Drive</a></div>
     <div class="lux-rule" aria-hidden="true"></div>
     <p>For any issue or to request removal of any content, contact <a href="mailto:famaryan7777@gmail.com">famaryan7777@gmail.com</a></p>
-    <div style="margin-top:26px">Made by<a class="lux-name" href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">ARYAN TRIPATHI</a></div>
+    <div style="margin-top:26px">Made by<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px"><a class="lux-name" href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">ARYAN TRIPATHI</a><a href="https://www.instagram.com/_.aryantripathi._" target="_blank" rel="noopener" aria-label="Aryan Tripathi on Instagram" style="display:inline-grid;place-items:center;width:40px;height:40px;text-decoration:none;border:1px solid #d4af61;border-radius:50%;color:#d4af61"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener" aria-label="Aryan Tripathi on LinkedIn" style="display:inline-grid;place-items:center;width:40px;height:40px;text-decoration:none;border:1px solid #d4af61;border-radius:50%;color:#d4af61"><b style="font:700 18px Arial,sans-serif">in</b></a></div></div>
   </footer>
 </main>
   <div id="sv" style="display:none">
@@ -946,17 +965,32 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 <div class="meta">If a video does not play, the owner may have turned off embedding or removed it: use "Watch on YouTube". To add more, put the YouTube ID and the creator's name in <code>CAMPUS_VIDEOS</code> in index.html. Creators who want their video removed can contact us through the feedback form.</div></details>
 <details class="panel"><summary><b>Institute overview</b></summary><ul><li>National Institute of Technology Raipur, G.E. Road, Raipur, Chhattisgarh 492010.</li><li>Opened 1 May 1956 as the Government College of Mining and Metallurgy. Declared an NIT on 1 December 2005 and an Institute of National Importance in 2007.</li><li>Director: Dr. N. V. Ramana Rao (<a href="https://nitrr.ac.in/" target="_blank" rel="noopener">profile and message</a>).</li><li>Vision (institute profile): to be a leader in technical and management education in India and to develop high quality human and knowledge resources.</li><li>Mission (extract): make teaching learning-centric rather than curriculum-centric.</li></ul><div class="meta">Source: <a href="https://nitrr.ac.in/" target="_blank" rel="noopener">NIT Raipur</a>, <a href="https://nitrr.ac.in/downloads/NIT%20RAIPUR%20Institute%20Profile.pdf" target="_blank" rel="noopener">Institute profile</a>, <a href="https://expertie.com/university/national-institute-of-technology-raipur/" target="_blank" rel="noopener">Expertie</a>. Checked 16 Dec 2026.</div></details><details class="panel"><summary><b>Courses, departments and facilities</b></summary><ul><li><b>B.Tech:</b> CSE, IT, ECE, Electrical, Mechanical, Civil, Chemical, Metallurgical &amp; Materials, Mining, Biotechnology, Biomedical. Also B.Arch.</li><li><b>Postgraduate:</b> M.Tech, MCA, M.Sc. <b>Doctoral:</b> Ph.D. in engineering and science disciplines.</li><li><b>Other departments:</b> Applied Geology, Physics, Chemistry, Mathematics, Humanities.</li><li><b>Library:</b> over 1 lakh print books and 1.7 lakh e-books, with remote access.</li><li><b>Research and innovation:</b> Centre of Excellence in Robotics, Innovation Cell.</li><li>Hostels, sports, medical facilities and labs: see the <a href="https://nitrr.ac.in/" target="_blank" rel="noopener">official website</a>.</li></ul><div class="meta">Source: <a href="https://expertie.com/university/national-institute-of-technology-raipur/" target="_blank" rel="noopener">Expertie</a>, <a href="https://www.nitrr.ac.in/downloads/newsletter/2026/Mirror_V9i1(Website).pdf" target="_blank" rel="noopener">NIT Raipur newsletter 2026</a>. Checked 16 Dec 2026.</div></details><details class="panel"><summary><b>Admission process (B.Tech / B.Arch)</b></summary><ol><li><b>Exam:</b> qualify JEE Main (Paper 1 for B.Tech, Paper 2 for B.Arch).</li><li><b>Eligibility:</b> generally 75% in Class 12 (65% for SC/ST) or top 20 percentile of your board.</li><li><b>Register on JoSAA</b>, fill and lock branch choices in order of preference.</li><li><b>Seat allotment:</b> accept, upload documents, pay the seat acceptance fee, then choose Freeze, Float or Slide.</li><li><b>CSAB special rounds:</b> register separately for seats left after JoSAA. A new CSAB seat replaces your JoSAA seat.</li><li><b>Report to the institute</b> for admission, fees and hostel.</li></ol><ul><li><b>Home State</b> means you passed Class 12 from Chhattisgarh. Everyone else is Other State.</li><li><b>Other routes:</b> M.Tech through CCMT (GATE), M.Sc through CCMN (IIT JAM), MCA through NIMCET, foreign nationals through DASA.</li><li><b>Fees 2026-27:</b> tuition ₹62,500 a semester (General, OBC-NCL, EWS with family income above ₹5 lakh). First semester ₹1,11,680 in total, second ₹70,530. SC, ST, PwD and families below ₹1 lakh pay no tuition. Hostel and mess are extra.</li><li><b>Branch change:</b> withdrawn for B.Tech batches from 2025-26, so order your choices carefully.</li></ul><div class="meta">Source: <a href="https://josaa.nic.in/" target="_blank" rel="noopener">JoSAA</a>, <a href="https://csab.nic.in/" target="_blank" rel="noopener">CSAB</a>, <a href="https://expertie.com/university/national-institute-of-technology-raipur/" target="_blank" rel="noopener">Expertie, citing institute bulletin</a>. Checked 16 Dec 2026.</div></details><details class="panel"><summary><b>JEE Main cutoff: JoSAA 2026, final round 5</b></summary><div class="meta">Closing ranks only. General is CRL; other columns are category ranks. B.Arch uses Paper 2 ranks. Ranks change every year.</div><div class="grid"><div><label>Quota</label><select id="nit_q"><option value="0">Other State</option><option value="1">Home State (CG)</option></select></div><div><label>Gender pool</label><select id="nit_g"><option value="0">Gender-Neutral</option><option value="1">Female-Only</option></select></div><div><label>Category</label><select id="nit_c"><option value="">All</option></select></div><div><label>Branch</label><select id="nit_b"><option value="">All</option></select></div></div><div id="nit_t" style="overflow-x:auto;margin-top:8px"></div><div class="meta">Source: <a href="https://www.collegechalo.com/college/nit-raipur/cutoffs" target="_blank" rel="noopener">CollegeChalo, citing JoSAA</a>, <a href="https://josaa.admissions.nic.in/applicant/seatallotmentresult/currentorcr.aspx" target="_blank" rel="noopener">Official JoSAA opening and closing ranks</a>, <a href="https://csab.nic.in/" target="_blank" rel="noopener">CSAB</a>. Checked 16 Dec 2026.</div><div class="meta">Not included here: opening ranks, rounds 1 to 4 by category and PwD seats. Earlier years are in the trend section. Use the official links.</div></details><details class="panel"><summary><b>All counselling routes to NIT Raipur</b></summary><div style="overflow-x:auto"><table><tr><th>Counselling</th><th>Course</th><th>Exam</th><th>Home / Other State</th></tr><tr><td><a href="https://josaa.nic.in/" target="_blank" rel="noopener">JoSAA</a></td><td>B.Tech, B.Arch</td><td>JEE Main</td><td>Yes</td></tr><tr><td><a href="https://csab.nic.in/" target="_blank" rel="noopener">CSAB special rounds</a></td><td>B.Tech, B.Arch seats left after JoSAA</td><td>JEE Main</td><td>Yes</td></tr><tr><td><a href="https://dasanit.org/" target="_blank" rel="noopener">DASA</a></td><td>B.Tech, B.Arch (foreign nationals, NRI)</td><td>JEE Main</td><td>Not applicable</td></tr><tr><td>CCMT</td><td>M.Tech</td><td>GATE</td><td>See CCMT rules</td></tr><tr><td>CCMN</td><td>M.Sc</td><td>IIT JAM</td><td>See CCMN rules</td></tr><tr><td>NIMCET counselling</td><td>MCA</td><td>NIMCET</td><td>See NIMCET rules</td></tr><tr><td>Institute admission (not a counselling)</td><td>Ph.D.</td><td>As notified by NIT Raipur</td><td>See notice</td></tr></table></div><div class="meta">Check each route’s current brochure on its official website.</div></details><details class="panel" open><summary><b>JoSAA trend 2020 to 2026: Home State vs Other State</b></summary><div class="meta">OPEN, gender-neutral closing CRL. A higher rank means it was easier to get in.</div><div class="grid"><div style="grid-column:1/-1"><label>Branch</label><select id="nit_h"></select></div></div><div id="nit_hc"></div><div id="nit_ha"></div><b>Change from 2022 to 2026, all branches</b><div id="nit_hs" style="overflow-x:auto"></div><div class="meta">Sources: <a href="https://engineering.careers360.com/articles/jee-main-cutoff-for-nit-raipur" target="_blank" rel="noopener">Careers360</a> (2020 to 2022), <a href="https://collegedunia.com/university/25442-national-institute-of-technology-nit-raipur/cutoff" target="_blank" rel="noopener">Collegedunia</a> (2023 student answer, and 2025 and 2026 Home State), <a href="https://admission.aglasem.com/nit-raipur-cut-off/" target="_blank" rel="noopener">AglaSem</a> (2024 to 2026 Other State). Checked 16 Dec 2026. 2023 is the least reliable year. Round numbers differ between years and sources, so compare trends and verify on JoSAA. “-” means no reliable figure.</div></details><details class="panel"><summary><b>CSAB special rounds, 2023 to 2026 (OS / HS)</b></summary><div style="overflow-x:auto"><table><tr><th>Branch</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr><tr><td>CSE</td><td>348801 / 158658</td><td>81548 / 137643</td><td>117243 / 146654</td><td>139353 / 52960</td></tr><tr><td>IT</td><td>149415 / 132808</td><td>133703 / 148354</td><td>102684 / 904618</td><td>383839 / 128820</td></tr><tr><td>ECE</td><td>509890 / 146898</td><td>116057 / 226153</td><td>600842 / 176144</td><td>691083 / 164618</td></tr><tr><td>Electrical</td><td>666793 / 184808</td><td>171205 / 188924</td><td>183313 / 944543</td><td>168853 / 193457</td></tr><tr><td>Mechanical</td><td>201631 / 235804</td><td>728030 / 259535</td><td>209386 / 232091</td><td>738732 / 280601</td></tr><tr><td>Chemical</td><td>159008 / 261929</td><td>215303 / 335731</td><td>1056490 / 293219</td><td>204905 / 307996</td></tr><tr><td>Civil</td><td>177855 / 177913</td><td>179206 / 261046</td><td>1051247 / 288433</td><td>206597 / 307891</td></tr><tr><td>Metallurgy</td><td>263852 / 273338</td><td>264221 / 339292</td><td>927811 / 371363</td><td>229690 / 338638</td></tr><tr><td>Mining</td><td>261152 / 391986</td><td>267149 / 326945</td><td>254293 / 288670</td><td>239729 / 349241</td></tr></table></div><div class="meta">These are the highest closing rank of <b>any</b> category, including reserved and PwD. They are not General cutoffs and cannot be compared with the JoSAA trend. Biotechnology and Biomedical are on the source page.</div><div class="meta">Source: <a href="https://collegedunia.com/university/25442-national-institute-of-technology-nit-raipur/cutoff" target="_blank" rel="noopener">Collegedunia</a> and <a href="https://csab.nic.in/" target="_blank" rel="noopener">CSAB (verify here)</a>.</div></details><details class="panel"><summary><b>B.Arch (JoSAA, JEE Main Paper 2), 2022 to 2026</b></summary><div style="overflow-x:auto"><table><tr><th>Quota</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr><tr><td>Other State</td><td>1046</td><td>1488</td><td>1538</td><td>1070</td><td>935</td></tr><tr><td>Home State</td><td>2197</td><td>5673</td><td>4948</td><td>3672</td><td>2738</td></tr></table></div><div class="meta">OPEN closing rank. Source: <a href="https://collegedunia.com/university/25442-national-institute-of-technology-nit-raipur/cutoff" target="_blank" rel="noopener">Collegedunia</a>.</div></details><details class="panel"><summary><b>MCA, M.Sc and DASA, 2022 to 2026</b></summary><div style="overflow-x:auto"><table><tr><th>Route (closing rank)</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr><tr><td>MCA, NIMCET, General</td><td>572</td><td>577</td><td>736</td><td>631</td><td>671</td></tr><tr><td>M.Sc, JAM, General</td><td>1499</td><td>1867</td><td>1844</td><td>1823</td><td>2149</td></tr><tr><td>DASA, B.Tech CSE</td><td>451311</td><td>320259</td><td>398393</td><td>551081</td><td>487824</td></tr></table></div><div class="meta">Source: <a href="https://collegedunia.com/university/25442-national-institute-of-technology-nit-raipur/cutoff" target="_blank" rel="noopener">Collegedunia</a>. M.Sc is the last General rank across subjects.</div></details><details class="panel"><summary><b>M.Tech (CCMT), GATE closing marks, 2022 to 2026</b></summary><div style="overflow-x:auto"><table><tr><th>Programme</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr><tr><td>Machine Design</td><td>258</td><td>315</td><td>245</td><td>232</td><td>355</td></tr><tr><td>Structural</td><td>259</td><td>253</td><td>253</td><td>249</td><td>296</td></tr><tr><td>IT</td><td>267</td><td>235</td><td>197</td><td>278</td><td>289</td></tr><tr><td>VLSI &amp; Embedded</td><td>196</td><td>256</td><td>236</td><td>276</td><td>272</td></tr><tr><td>Power &amp; Control</td><td>267</td><td>310</td><td>244</td><td>255</td><td>258</td></tr><tr><td>Water Resources</td><td>260</td><td>248</td><td>253</td><td>200</td><td>253</td></tr><tr><td>Energy &amp; Environment</td><td>223</td><td>193</td><td>244</td><td>207</td><td>246</td></tr><tr><td>Industrial Engg.</td><td>319</td><td>266</td><td>256</td><td>231</td><td>218</td></tr></table></div><div class="meta">Closing GATE marks as listed by <a href="https://collegedunia.com/university/25442-national-institute-of-technology-nit-raipur/cutoff" target="_blank" rel="noopener">Collegedunia</a>; the category behind each programme figure is not clear there. Verify with CCMT.</div></details><details class="panel"><summary><b>Placements: institute overview (undergraduate)</b></summary><div style="overflow-x:auto"><table><tr><th></th><th>2024-25</th><th>2025-26</th></tr><tr><td>Eligible</td><td>924</td><td>860</td></tr><tr><td>Placed</td><td>682</td><td>635</td></tr><tr><td>Placement</td><td>73.8%</td><td>73.95%</td></tr><tr><td>Average (LPA)</td><td>₹11.07</td><td>₹12.39</td></tr><tr><td>Median (LPA)</td><td>₹9.2</td><td>₹10</td></tr><tr><td>Highest (LPA)</td><td>₹60</td><td>₹60.3</td></tr><tr><td>Lowest (LPA)</td><td>₹3.66</td><td>₹4.5</td></tr><tr><td>Companies</td><td>135</td><td>217</td></tr></table></div><b>Median trend</b><div class="meta">2024-25: ₹9.2 LPA<div style="height:10px;width:73.6%;background:var(--accent);border-radius:5px"></div></div><div class="meta">2025-26: ₹10 LPA<div style="height:10px;width:80%;background:var(--accent);border-radius:5px"></div></div><ul><li>NIRF B.Tech median (a different method): ₹9 LPA (2021-22), ₹9.5 LPA (2022-23), ₹8.5 LPA (2023-24).</li><li>Postgraduate 2025-26: 107 of 216 placed, median ₹6.6 LPA.</li><li>Recruiter names: not verified here.</li></ul><div class="meta">Source: <a href="https://expertie.com/university/national-institute-of-technology-raipur/" target="_blank" rel="noopener">Expertie, citing TPO and NIRF</a>, <a href="https://tpo.nitrr.ac.in/" target="_blank" rel="noopener">TPO cell</a>. Checked 16 Dec 2026.</div></details><details class="panel"><summary><b>Placements: branch-wise B.Tech, 2025-26</b></summary><div style="overflow-x:auto"><table><tr><th>Branch</th><th>Eligible</th><th>Placed</th><th>Placed %</th><th>Median LPA</th><th>Highest LPA</th></tr><tr><td>CSE</td><td>92</td><td>70</td><td>76.1%<div style="height:6px;width:76px;background:var(--accent);border-radius:3px"></div></td><td>15</td><td>60.3</td></tr><tr><td>IT</td><td>105</td><td>77</td><td>73.3%<div style="height:6px;width:73px;background:var(--accent);border-radius:3px"></div></td><td>14.15</td><td>60.3</td></tr><tr><td>ECE</td><td>100</td><td>50</td><td>50.0%<div style="height:6px;width:50px;background:var(--accent);border-radius:3px"></div></td><td>12</td><td>60.3</td></tr><tr><td>Electrical</td><td>100</td><td>89</td><td>89.0%<div style="height:6px;width:89px;background:var(--accent);border-radius:3px"></div></td><td>8</td><td>35</td></tr><tr><td>Mechanical</td><td>88</td><td>76</td><td>86.4%<div style="height:6px;width:86px;background:var(--accent);border-radius:3px"></div></td><td>8</td><td>20.88</td></tr><tr><td>Civil</td><td>57</td><td>56</td><td>98.2%<div style="height:6px;width:98px;background:var(--accent);border-radius:3px"></div></td><td>7.5</td><td>22</td></tr><tr><td>Chemical</td><td>63</td><td>55</td><td>87.3%<div style="height:6px;width:87px;background:var(--accent);border-radius:3px"></div></td><td>7.5</td><td>21</td></tr><tr><td>Metallurgy</td><td>90</td><td>68</td><td>75.6%<div style="height:6px;width:76px;background:var(--accent);border-radius:3px"></div></td><td>8</td><td>22</td></tr><tr><td>Mining</td><td>82</td><td>55</td><td>67.1%<div style="height:6px;width:67px;background:var(--accent);border-radius:3px"></div></td><td>10</td><td>25</td></tr><tr><td>Biotechnology</td><td>36</td><td>21</td><td>58.3%<div style="height:6px;width:58px;background:var(--accent);border-radius:3px"></div></td><td>7.5</td><td>22</td></tr><tr><td>Biomedical</td><td>32</td><td>9</td><td>28.1%<div style="height:6px;width:28px;background:var(--accent);border-radius:3px"></div></td><td>10</td><td>22</td></tr></table></div><ul><li>Average reported for: CSE ₹21 LPA, IT ₹18.26 LPA, ECE ₹16.41 LPA. Other branch averages and all lowest packages: not included.</li><li>B.Arch: sources disagree (9 of 15 eligible, or 7 of a batch of 34). Median ₹5 LPA, highest ₹9 LPA.</li><li>Placement % is placed ÷ eligible. Third-party pages quoting batch size give different percentages.</li></ul><div class="meta">Source: <a href="https://cracku.in/nit-raipur-placements-2026/" target="_blank" rel="noopener">Counts: Cracku</a>, <a href="https://expertie.com/university/national-institute-of-technology-raipur/" target="_blank" rel="noopener">Median and highest: Expertie, citing TPO</a>. Checked 16 Dec 2026.</div></details><details class="panel"><summary><b>Advantages</b></summary><ul><li>NIT status and government funding, with fee relief for eligible students.</li><li>Established in 1956, with alumni who have led ONGC, HAL and Wipro.</li><li>Active technical, cultural and sports fests.</li><li>Located in the state capital.</li></ul><div class="meta">Source: <a href="https://expertie.com/university/national-institute-of-technology-raipur/" target="_blank" rel="noopener">Expertie</a>, <a href="https://www.nitrr.ac.in/downloads/newsletter/2026/Mirror_V9i1(Website).pdf" target="_blank" rel="noopener">Newsletter 2026</a>. Checked 16 Dec 2026.</div></details><details class="panel"><summary><b>Challenges and areas for improvement</b></summary><ul><li><b>Documented:</b> NIRF 2025 engineering rank 86.</li><li><b>Documented:</b> large gap between branches; Biomedical placed 9 of 32 in 2025-26.</li><li><b>Documented:</b> postgraduate placement was about half of eligible students.</li><li><b>Reported by a third party:</b> several programmes show lapsed NBA accreditation. Check the NBA register.</li><li><b>Suggestion:</b> more industry exposure for smaller branches and postgraduates.</li><li>Student feedback on hostels and infrastructure was not researched.</li></ul><div class="meta">Source: <a href="https://expertie.com/university/national-institute-of-technology-raipur/" target="_blank" rel="noopener">Expertie</a>, <a href="https://tpo.nitrr.ac.in/" target="_blank" rel="noopener">TPO cell</a>. Checked 16 Dec 2026.</div></details><details class="panel"><summary><b>Clubs and activities</b></summary><div style="overflow-x:auto"><table><tr><th>Club</th><th>Type</th><th>Official link</th></tr><tr><td>Technocracy (Aavartan, Vigyaan, Ignite)</td><td>Technical</td><td><a href="https://technocracy.nitrr.ac.in/aavartan" target="_blank" rel="noopener">Website</a> · <a href="https://www.instagram.com/nitrr.aavartan/" target="_blank" rel="noopener">@nitrr.aavartan</a></td></tr><tr><td>ROBOTiX Club</td><td>Robotics</td><td><a href="https://www.instagram.com/robotix_nitrr/" target="_blank" rel="noopener">@robotix_nitrr</a></td></tr><tr><td>Sanskriti (Eclectika)</td><td>Cultural</td><td><a href="https://www.instagram.com/eclectika_nitrr/" target="_blank" rel="noopener">@eclectika_nitrr</a> (fest account)</td></tr><tr><td>Turing Club of Programmers</td><td>Coding</td><td>Official account not verified</td></tr><tr><td>Raaga</td><td>Music</td><td>Official account not verified</td></tr><tr><td>Nrityam</td><td>Dance</td><td>Official account not verified</td></tr><tr><td>Shaurya</td><td>Sports</td><td>Official account not verified</td></tr><tr><td>Innovation Cell</td><td>Innovation</td><td>Official account not verified</td></tr><tr><td>Finance &amp; Consulting Club</td><td>Finance</td><td>Official account not verified</td></tr></table></div><div class="meta">The Updates tab lists more clubs with faculty in charge, and recent events.</div></details></div>
 <div id="uv" style="display:none">
-    <div class="panel" id="s27"><b>Spring 2027 at a glance</b><div class="meta">UG academic calendar, tentative. For B.Tech and B.Arch 2nd, 4th and 6th semester, B.Arch 10th, M.Sc. and MCA 2nd, 4th and 6th semester. Not for PG programmes or UG 8A/8B. Dates may change, so confirm with the official notice.</div><div id="s27_fest" style="margin-top:12px"></div><div id="s27_keys" style="margin-top:6px"></div></div>
-    <div class="panel"><b>Campus events</b><div class="meta">From official announcements. AI may make mistakes, so confirm dates with the organiser.</div><div id="u_events"></div></div>
-    <div class="panel"><b>Notices &amp; updates</b><div class="meta">Latest news for students</div><div id="u_notices" style="margin-top:10px"></div></div>
-    <div class="panel"><b>Timetable &amp; calendar</b><div class="meta">Class schedule, exam dates and holidays</div><div id="u_cal" style="margin-top:10px"></div></div>
-    <details class="panel" id="c27_wrap" open><summary><b>Academic calendar: UG Spring 2027</b></summary><div class="meta">Tentative. For B.Tech and B.Arch (2nd, 4th, 6th), B.Arch (10th), M.Sc. and MCA (2nd, 4th, 6th) semesters. Not for PG programmes or UG 8A/8B. Dates may change, so watch official notices. <a href="UG_SPRING_2027.pdf" target="_blank" rel="noopener">Open the original PDF</a></div><div id="c27_next"></div><div id="c27_list"></div></details>
-    <div class="panel"><b>First-year guide</b><div class="meta">Tap a topic to open it</div><div id="u_guide"></div></div>
-    <div class="panel"><b>Important contacts</b><div class="meta">Tap a number to call</div><div id="u_contacts" style="margin-top:10px"></div></div>
-    <div class="panel"><b>Clubs &amp; events</b><div class="meta">Clubs and committees with their professor in charge (list from Dec 2022, may have changed)</div><div id="u_clubs" style="margin-top:10px"></div></div>
-    <div class="panel"><b>Placement &amp; internship help</b><div class="meta">Resume tips, interview experiences, prep notes</div><div id="u_place" style="margin-top:10px"></div></div>
-    <div class="panel"><b>Contribute &amp; feedback</b><div class="meta">Help us keep this site useful</div><div id="u_help" style="margin-top:10px"></div></div>
-    <div class="panel"><b>Add to home screen</b><div class="meta">Open this site like an app</div><div id="u_install"></div></div>
+    <section class="up-hero">
+      <div class="up-kicker">STUDENT CORNER · CAMPUS DESK</div><h2>Updates &amp; Campus Desk</h2>
+      <p>Important notices, academic dates, campus activities and student resources — organised in one place.</p>
+      <div class="up-search"><span aria-hidden="true">⌕</span><input id="u_search" type="search" placeholder="Search notices, events, clubs, contacts…" aria-label="Search updates"></div>
+      <div class="up-stats"><div><b id="u_count_notice">0</b><span>Notices</span></div><div><b id="u_count_event">0</b><span>Events</span></div><div><b id="u_count_resource">0</b><span>Resources</span></div></div>
+    </section>
+    <nav class="up-filter" aria-label="Filter update sections">
+      <button type="button" class="on" data-uf="all">All updates</button><button type="button" data-uf="notice">Notices</button><button type="button" data-uf="calendar">Calendar</button><button type="button" data-uf="event">Events &amp; clubs</button><button type="button" data-uf="help">Student help</button>
+    </nav>
+    <div class="up-section" data-upanel="notice"><div class="up-heading"><div><span class="up-kicker">LATEST FROM STUDENT CORNER</span><h3>Notices &amp; updates</h3></div><span class="up-count" id="u_notice_label">Latest</span></div><div id="u_notices"></div></div>
+    <div class="up-section" data-upanel="calendar"><div class="up-heading"><div><span class="up-kicker">PLAN AHEAD</span><h3>Academic dates &amp; timetable</h3></div></div>
+      <div class="panel" id="s27"><b>Spring 2027 at a glance</b><div class="meta">UG academic calendar, tentative. For B.Tech and B.Arch 2nd, 4th and 6th semester, B.Arch 10th, M.Sc. and MCA 2nd, 4th and 6th semester. Not for PG programmes or UG 8A/8B. Dates may change, so confirm with the official notice.</div><div id="s27_fest" style="margin-top:12px"></div><div id="s27_keys" style="margin-top:6px"></div></div>
+      <div class="panel"><b>Timetable &amp; calendar resources</b><div class="meta">Class schedule, exam dates and holidays</div><div id="u_cal" style="margin-top:10px"></div></div>
+      <details class="panel" id="c27_wrap"><summary><b>Academic calendar: UG Spring 2027 · Full details</b></summary><div class="meta">Tentative. For B.Tech and B.Arch (2nd, 4th, 6th), B.Arch (10th), M.Sc. and MCA (2nd, 4th, 6th) semesters. Not for PG programmes or UG 8A/8B. Dates may change, so watch official notices. <a href="UG_SPRING_2027.pdf" target="_blank" rel="noopener">Open the original PDF</a></div><div id="c27_next"></div><div id="c27_list"></div></details>
+    </div>
+    <div class="up-section" data-upanel="event"><div class="up-heading"><div><span class="up-kicker">CAMPUS LIFE</span><h3>Campus events</h3></div></div><div class="meta up-note">From official announcements. AI may make mistakes, so confirm dates and details with the organiser.</div><div id="u_events"></div>
+      <details class="panel"><summary><b>Clubs &amp; committees</b></summary><div class="meta">Professor-in-charge list is from Dec 2022 and may have changed; confirm with the club or department.</div><div id="u_clubs" style="margin-top:10px"></div></details>
+    </div>
+    <div class="up-section" data-upanel="help"><div class="up-heading"><div><span class="up-kicker">USEFUL CAMPUS INFORMATION</span><h3>Student support &amp; resources</h3></div></div>
+      <details class="panel"><summary><b>First-year guide</b></summary><div class="meta">Quick information for new students.</div><div id="u_guide"></div></details>
+      <details class="panel"><summary><b>Important contacts</b></summary><div class="meta">Tap a number to call.</div><div id="u_contacts" style="margin-top:10px"></div></details>
+      <details class="panel"><summary><b>Placement &amp; internship help</b></summary><div id="u_place" style="margin-top:10px"></div></details>
+      <details class="panel"><summary><b>Contribute &amp; feedback</b></summary><div class="meta">Help keep Student Corner accurate and useful.</div><div id="u_help" style="margin-top:10px"></div></details>
+      <details class="panel"><summary><b>Install Student Corner</b></summary><div class="meta">Open this site like an app.</div><div id="u_install"></div></details>
+    </div>
+    <div id="u_noresults" class="panel" hidden>No matching updates. Try another keyword or choose “All updates”.</div>
   </div>
 
 </div>
@@ -1566,22 +1600,45 @@ function ucard(t,d,u,ch){
  var inner='<div class="nm">'+esc(t)+'</div>'+(d?'<div class="meta">'+esc(d)+'</div>':'')+'<div class="chips"><span class="chip cat">'+(u?(ch||"Open"):"Coming soon")+'</span></div>';
  return u?'<a class="card" href="'+esc(u)+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="card">'+inner+'</div>';
 }
+/* Day countdown for events and notices, from the viewer's local date */
+function dleft(a,b){
+ function n(x){var p=x.split("-");return Date.UTC(+p[0],p[1]-1,+p[2])}
+ function pl(k){return k+(k===1?" day":" days")}
+ var d=new Date(),t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),s=Math.round((n(a)-t)/864e5),e=Math.round((n(b||a)-t)/864e5);
+ if(s>1)return pl(s)+" left";if(s===1)return "Tomorrow";
+ if(s===0)return "Today";if(e>0)return "Ongoing, "+pl(e)+" left";if(e===0)return "Ongoing, ends today";
+ return e===-1?"Yesterday":pl(-e)+" ago";
+}
 function uempty(m){return '<div class="meta" style="text-align:center;padding:8px 0">'+m+'</div>'}
 function urender(){
  $("u_notices").innerHTML=NOTICES.length?NOTICES.map(function(n){
-  var c='<div class="top"><span class="nm">'+esc(n[1])+'</span><span class="roll">'+esc(n[0])+'</span></div><div class="meta">'+esc(n[2])+'</div>'+(n[3]?'<div class="chips"><span class="chip cat">Open</span></div>':'');
+  var c='<div class="top"><span class="nm">'+esc(n[1])+'</span><span class="roll">'+esc(n[0])+'</span></div><div class="meta">'+esc(n[2])+'</div><div class="chips"><span class="chip">'+dleft(n[0])+'</span></div>'+(n[3]?'<div class="chips"><span class="chip cat">Open</span></div>':'');
   return n[3]?'<a class="card" href="'+esc(n[3])+'" target="_blank" rel="noopener">'+c+'</a>':'<div class="card">'+c+'</div>';
  }).join(""):uempty("No notices yet.");
  $("u_cal").innerHTML=CAL.map(function(r){return ucard(r[0],r[1],r[2],"Open")}).join("");
  $("u_guide").innerHTML=GUIDE.map(function(g){return '<details><summary>'+esc(g[0])+'</summary><p>'+esc(g[1]).replace(/\n/g,'<br>')+'</p>'+(g[2]?'<p><a href="'+esc(g[2])+'" target="_blank" rel="noopener">Open the full rules (PDF)</a></p>':'')+'</details>'}).join("");
- $("u_contacts").innerHTML=CONTACTS.map(function(c){
-  return '<a class="card" href="tel:'+esc(c[1])+'"><div class="top"><span class="nm">'+esc(c[0])+'</span><span class="roll">'+esc(c[1])+'</span></div><div class="meta">'+esc(c[2])+'</div><div class="chips"><span class="chip cat">Call</span></div></a>';
- }).join("");
- $("u_clubs").innerHTML=CLUBS.length?CLUBS.map(function(c){return ucard(c[0]+" \u00b7 "+c[1],c[2],c[3],"Email in-charge")}).join(""):uempty("Club list coming soon.");
+ $("u_contacts").innerHTML=CONTACTS.map(function(c){return '<a class="card" href="tel:'+esc(c[1])+'"><div class="top"><span class="nm">'+esc(c[0])+'</span><span class="roll">'+esc(c[1])+'</span></div><div class="meta">'+esc(c[2])+'</div><div class="chips"><span class="chip cat">Call</span></div></a>'}).join("");
+ $("u_clubs").innerHTML=CLUBS.length?CLUBS.map(function(c){return ucard(c[0]+" · "+c[1],c[2],c[3],"Email in-charge")}).join(""):uempty("Club list coming soon.");
  $("u_place").innerHTML=PLACE.map(function(r){return ucard(r[0],r[1],r[2],"Open")}).join("");
- $("u_help").innerHTML=ucard("Follow us on Instagram","@studentcorner.official4 \u00b7 updates, notes and notices","https://www.instagram.com/studentcorner.official4","Open Instagram")+ucard("Share your papers & notes","Send question papers or notes for juniors",FORM_URL,"Open form")+ucard("Feedback / report wrong info","Tell us what is missing or incorrect",FEEDBACK_URL,"Open form");
+ $("u_help").innerHTML=ucard("Follow us on Instagram","@studentcorner.official4 · updates, notes and notices","https://www.instagram.com/studentcorner.official4","Open Instagram")+ucard("Share your papers & notes","Send question papers or notes for juniors",FORM_URL,"Open form")+ucard("Feedback / report wrong info","Tell us what is missing or incorrect",FEEDBACK_URL,"Open form");
  $("u_install").innerHTML='<div class="card" style="margin-top:10px"><div class="meta"><b>Android (Chrome):</b> tap <b>Install app</b> at the top of the page, or the three-dot menu, then <b>Install app</b> / <b>Add to Home screen</b>.<br><b>iPhone (Safari):</b> tap the Share icon, then <b>Add to Home Screen</b>.</div></div>';
+ $("u_count_notice").textContent=NOTICES.length;$("u_count_event").textContent=(EVENTS||[]).length;$("u_count_resource").textContent=CAL.length+GUIDE.length+CONTACTS.length+CLUBS.length+PLACE.length;
+ $("u_notice_label").textContent=NOTICES.length+" items";
 }
+function ufilter(){
+ var active=document.querySelector('#uv .up-filter button.on'),kind=active?active.getAttribute('data-uf'):'all',q=($("u_search").value||'').trim().toLowerCase(),shown=0;
+ document.querySelectorAll('#uv .up-section').forEach(function(sec){
+  var k=sec.getAttribute('data-upanel'),ok=kind==='all'||kind===k;
+  var cards=sec.querySelectorAll('.card, #s27, #c27_wrap');var matched=0;
+  cards.forEach(function(card){var hit=!q||card.textContent.toLowerCase().indexOf(q)>-1;card.classList.toggle('up-hidden',!hit);if(hit)matched++});
+  if(q&&cards.length){ok=ok&&matched>0;}
+  sec.classList.toggle('up-hidden',!ok);if(ok)shown++;
+ });
+ $("u_noresults").hidden=shown>0;
+}
+document.querySelectorAll('#uv .up-filter button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#uv .up-filter button').forEach(function(x){x.classList.toggle('on',x===b)});ufilter()})});
+$("u_search").addEventListener('input',ufilter);
+
 urender();
 
 /* About NIT Raipur. NIT_CUT order: OS neutral, OS female, HS neutral, HS female */
@@ -1764,7 +1821,7 @@ function R(a,b){return b?D(a)+" to "+D(b):D(a)}var t=new Date();t.setHours(0,0,0
 function stt(a,b){var e=P(b||a);return t<P(a)?"Upcoming":t>e?"Completed":"Ongoing"}
 function vid(x,i){if(!x.video)return"";var v=x.video,c=v.credit?"Video credit: "+esc(v.credit):"Video credit: the Instagram page that posted it (shown on the post)";return'<div class="card" style="margin:8px 0"><div class="nm">\u25b6 '+esc(v.title)+'</div><div class="meta">'+c+'. All rights belong to the original creator.</div>'+(v.embed?'<button data-emb="'+i+'" style="margin-top:8px">Play here</button>':'')+'<a class="upbtn" href="'+esc(v.url)+'" target="_blank" rel="noopener" style="margin-top:8px">Watch on Instagram</a></div>'}
 f.onclick=function(e){var b=e.target.closest("button[data-emb]");if(!b)return;var u=FESTS[+b.getAttribute("data-emb")].video.embed;if(!/^https:\/\/www\.instagram\.com\/(reel|p)\/[\w-]+\/?$/.test(u))return;b.outerHTML='<iframe src="'+u.replace(/\/?$/,"/")+'embed/" title="Eclectika video" style="width:100%;height:560px;border:0;border-radius:10px;margin-top:8px" loading="lazy" allowfullscreen></iframe>'};
-f.innerHTML=FESTS.map(function(x,i){return'<div id="fz'+i+'"><div class="fest" style="background:linear-gradient(135deg,'+x.g[0]+','+x.g[1]+')">'+x.ic+'<span class="st">'+stt(x.s,x.e)+'</span><div class="tx"><b>'+esc(x.n)+'</b><span>'+esc(x.sub)+' \u00b7 '+R(x.s,x.e)+', 2027</span></div></div>'+vid(x,i)+'<div class="meta" id="fc'+i+'" style="margin:0 0 12px"><a href="'+esc(x.ig||"https://www.instagram.com/nit_raipur")+'" target="_blank" rel="noopener">'+(x.ig?"Official page on Instagram":"NIT Raipur on Instagram")+'</a></div></div>'}).join("");
+f.innerHTML=FESTS.map(function(x,i){return'<div id="fz'+i+'"><div class="fest" style="background:linear-gradient(135deg,'+x.g[0]+','+x.g[1]+')">'+x.ic+'<span class="st">'+(stt(x.s,x.e)==="Completed"?"Completed":dleft(x.s,x.e))+'</span><div class="tx"><b>'+esc(x.n)+'</b><span>'+esc(x.sub)+' \u00b7 '+R(x.s,x.e)+', 2027</span></div></div>'+vid(x,i)+'<div class="meta" id="fc'+i+'" style="margin:0 0 12px"><a href="'+esc(x.ig||"https://www.instagram.com/nit_raipur")+'" target="_blank" rel="noopener">'+(x.ig?"Official page on Instagram":"NIT Raipur on Instagram")+'</a></div></div>'}).join("");
 FESTS.forEach(function(x,i){if(!x.photo)return;var im=new Image();im.onload=function(){var b=$("fz"+i).firstChild;im.alt=x.n;im.loading="lazy";b.insertBefore(im,b.firstChild);if(x.credit)$("fc"+i).insertAdjacentHTML("afterbegin","Photo: "+esc(x.credit)+" &middot; ")};im.src=x.photo});
 var K=[[/Commencement of classes|Last date of classes/i,"Classes","#2563eb"],[/Fest/i,"Fest","#7c3aed"],[/^Mid-semester (theory|practical)/i,"Mid sem","#f59e0b"],[/Holi|Summer vacation/i,"Break","#16a34a"],[/End semester/i,"End sem","#dc2626"],[/final results/i,"Result","#0d9488"]];
 $("s27_keys").innerHTML='<b style="display:block;margin:4px 0 2px">Key dates</b>'+CAL27.map(function(r){for(var i=0;i<K.length;i++)if(K[i][0].test(r[2]))return[r,K[i]];return null}).filter(Boolean).sort(function(a,b){return P(a[0][0])-P(b[0][0])}).map(function(o){var r=o[0],k=o[1],e=P(r[1]||r[0]),d=Math.round((P(r[0])-t)/864e5),w=t>e?"done":t>=P(r[0])?"ongoing":d===1?"tomorrow":"in "+d+" days";return'<div class="kd" style="'+(t>e?"opacity:.55":"")+'"><i style="background:'+k[2]+'"></i><div><b>'+esc(r[2])+'</b><div class="meta">'+R(r[0],r[1])+', '+r[0].slice(0,4)+' \u00b7 <span style="color:'+k[2]+';font-weight:700">'+k[1]+'</span> \u00b7 '+w+'</div></div></div>'}).join("")})();
@@ -1774,7 +1831,7 @@ var EVENTS=[
  ["Intra-college Robotics Competition","ROBOTiX Club","2026-01-31","2026-02-01","https://www.nitrr.ac.in/downloads/newsletter/2026/Mirror_V9i1(Website).pdf"],
  ["SAMAR 2026, annual sports fest","NIT Raipur","2026-01-23","2026-01-26","https://www.nitrr.ac.in/downloads/newsletter/2026/Mirror_V9i1(Website).pdf"]
 ];
-$("u_events").innerHTML=EVENTS.map(function(e){var now=Date.now(),st=now<Date.parse(e[2]+"T00:00:00+05:30")?"Upcoming":now>Date.parse(e[3]+"T23:59:59+05:30")?"Completed":"Ongoing";return ucard(e[0],e[1]+" \u00b7 "+e[2]+" to "+e[3]+" \u00b7 "+st,e[4],"Official announcement")}).join("");
+$("u_events").innerHTML=EVENTS.map(function(e){var now=Date.now(),st=now<Date.parse(e[2]+"T00:00:00+05:30")?"Upcoming":now>Date.parse(e[3]+"T23:59:59+05:30")?"Completed":"Ongoing";return ucard(e[0],e[1]+" \u00b7 "+e[2]+" to "+e[3]+" \u00b7 "+st+(st==="Ongoing"?" \u00b7 "+dleft(e[2],e[3]).replace("Ongoing, ",""):" \u00b7 "+(st==="Completed"?"ended ":"")+dleft(st==="Completed"?e[3]:e[2])),e[4],"Official announcement")}).join("");
 
 /* ---- v8: Attendance tracker ---- */
 var AT={b:0,y:1,s:0,tg:75,d:{},x:{},l:{},tt:{},m:0,sec:"",bt:1};
@@ -2680,7 +2737,7 @@ function homeExtras(home){
   $("fav").innerHTML='<b class="h">Favourites</b>'+ids.map(function(n){return'<button type="button" data-f="'+n+'"'+(favEdit?' aria-pressed="'+(f.indexOf(n)>-1)+'"':'')+'>'+TITLES[n].replace("&","&amp;")+'</button>'}).join("")+'<button type="button" data-f="edit">'+(favEdit?"Done":f.length?"Edit":"Add favourites (up to 4)")+'</button>';
   var c=getJSON("sc_last",null);$("cont").hidden=!home||!c;
   if(c){var el=$("cont");el.innerHTML='<b class="h">Continue where you left off</b><a class="pill" target="_blank" rel="noopener"></a>';el.lastChild.href=c.u;el.lastChild.textContent=c.t}
-  $("news").innerHTML='<b class="h">Latest updates</b>'+NOTICES.slice(0,2).map(function(n){return'<div class="card"><b>'+esc(n[1])+'</b><div class="meta">'+esc(n[0])+'</div></div>'}).join("")+'<button type="button" data-f="news">See all updates</button>';
+  $("news").innerHTML='<b class="h">Latest updates</b>'+NOTICES.slice(0,2).map(function(n){return'<div class="card"><b>'+esc(n[1])+'</b><div class="meta">'+esc(n[0])+' \u00b7 '+dleft(n[0])+'</div></div>'}).join("")+'<button type="button" data-f="news">See all updates</button>';
 }
 $("fav").onclick=function(e){
   var v=e.target.getAttribute("data-f");if(!v)return;
@@ -2696,17 +2753,64 @@ document.addEventListener("click",function(e){
   ss("sc_last",JSON.stringify({u:u,t:t}))},true);
 function isDark(){var t=document.documentElement.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
 function themeLabel(){$("thm").textContent=isDark()?"Light mode":"Dark mode"}
-(function(){var t=getJSON("sc_theme","sc_pref","sc_exams","sc_check",null);if(t)document.documentElement.setAttribute("data-theme",t);themeLabel()})();
+(function(){var t=getJSON("sc_theme","sc_pref","sc_exams","sc_check",null);if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);themeLabel()})();
 $("thm").onclick=function(){var t=isDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);ss("sc_theme",JSON.stringify(t));themeLabel()};
 /* ---- profile, today, exam countdown, offline files ---- */
 function greet(n){var D=[["Life Lesson", [["Character shows in small daily choices.", "Keep the promises you make to yourself."], ["Listen fully before you reply.", "Understanding often prevents an argument."], ["Time spent with family and friends matters.", "Make room for them, even in exam weeks."], ["You cannot control every result.", "You can choose how you respond."]]], ["Motivation", [["A new week is a new start.", "Pick one goal and take the first step."], ["You need not finish everything today.", "You only need to begin."], ["Progress can be quiet.", "Keep going, one page at a time."], ["Hard subjects get easier with practice.", "Give yourself time to improve."]]], ["Study Wisdom", [["Close the book and recall what you read.", "Testing yourself builds stronger memory."], ["Spread revision across several days.", "It works better than one long cram."], ["Keep your phone away while you focus.", "Fewer breaks in attention mean deeper study."], ["Solve a past paper against the clock.", "It shows what to revise next."]]], ["Engineering Fact", [["Triangles keep their shape under load.", "That is why bridge trusses use them."], ["Concrete is strong when squeezed, weak when pulled.", "Steel bars inside help carry the pull."], ["The Eiffel Tower grows taller in summer.", "Its iron expands as it warms."], ["GPS satellite clocks need relativity corrections.", "Without them, positions would drift."]]], ["Career & Placement", [["Build one project you can explain well.", "Know why you made each choice."], ["Keep your resume to clear, true points.", "Show what you did and what changed."], ["Practise coding and aptitude a little weekly.", "Early practice lowers placement stress."], ["Ask a senior about their interview.", "Real experiences help you prepare."]]], ["Technology & AI", [["AI can sound sure and still be wrong.", "Check important answers with a trusted source."], ["A bit holds either 0 or 1.", "Eight bits make one byte."], ["Ada Lovelace published an early program in 1843.", "It was for a machine that was never built."], ["Use a different password for every account.", "Turn on two-step verification too."]]], ["Brain Challenge", [["What comes next: 2, 6, 12, 20, 30?", "42"], ["A bat and ball cost ₹110. The bat costs ₹100 more. Ball price?", "₹5"], ["5 machines make 5 parts in 5 minutes. Time for 100 to make 100?", "5 minutes"], ["What is the angle between clock hands at 3:15?", "7.5 degrees"]]]];var now=new Date(),h=now.getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening",w=Math.floor((Date.parse(dstr(now))/864e5+3)/7),d=D[now.getDay()],t=d[1][w%d[1].length];return '<div class="card" id="greet"><b>'+(h<12?"☀️ ":h<17?"📘 ":"🌙 ")+g+(n?", "+esc(n):"")+'!</b><small><strong>'+d[0]+"</strong><br>"+t[0]+"<br>"+(now.getDay()===6?"<details><summary>Show answer</summary>"+t[1]+"</details>":t[1])+"</small></div>"}
+
+/* ---- Student Dashboard: local-only personal workspace ---- */
+function scDashTasks(){try{return JSON.parse(localStorage.getItem("sc_dash_tasks"))||[]}catch(e){return[]}}
+function scDashSaveTasks(a){try{localStorage.setItem("sc_dash_tasks",JSON.stringify(a))}catch(e){}}
+function scDashRender(){
+  var root=$("sc-student-dashboard");if(!root)return;
+  var me=getJSON("sc_me",{}),tasks=scDashTasks(),done=tasks.filter(function(t){return t.done}).length;
+  var branch=me.y&&K_BR[me.b]?K_BR[me.b][0]:"Branch not set";
+  var year=me.y?me.y+(me.y===1?"st":me.y===2?"nd":me.y===3?"rd":"th")+" year":"Year not set";
+  var semester=me.s?"Semester "+me.s:"Semester not set";
+  var rec=recents(),favs=getJSON("sc_favs",[]);
+  root.innerHTML=
+    '<div class="sc-dash-head"><div><h2>My Student Dashboard</h2><p>Your academics, study space and daily priorities.</p></div><span class="chip">PERSONAL SPACE</span></div>'+
+    '<div class="card sc-dash-profile"><span class="sc-dash-kicker">STUDENT CORNER · MY CAMPUS SPACE</span><h3>'+(me.n?esc(me.n):"Welcome to Student Corner")+'</h3><p>'+esc(branch)+' · '+esc(year)+' · '+esc(semester)+'</p><button type="button" data-sc-profile="1">'+(me.n?"Edit my profile":"Set up my profile")+'</button></div>'+
+    '<div class="sc-dash-grid">'+
+      '<div class="sc-dash-stat"><span class="sc-dash-icon">🎓</span><b>'+esc(year)+'</b><small>Academic year</small></div>'+
+      '<div class="sc-dash-stat"><span class="sc-dash-icon">📚</span><b>'+esc(semester.replace("Semester ","Sem "))+'</b><small>Current semester</small></div>'+
+      '<div class="sc-dash-stat"><span class="sc-dash-icon">✓</span><b>'+done+' / '+tasks.length+'</b><small>Tasks completed</small></div>'+
+      '<div class="sc-dash-stat"><span class="sc-dash-icon">↗</span><b>'+rec.length+'</b><small>Recently opened items</small></div>'+
+    '</div>'+
+    '<div class="sc-dash-section"><h3>Quick access</h3><div class="sc-dash-actions">'+
+      '<button type="button" data-go="3"><span>📄</span>PYQ Library</button>'+
+      '<button type="button" data-go="4"><span>📘</span>Study Notes</button>'+
+      '<button type="button" data-go="6"><span>📊</span>SPI / CPI</button>'+
+      '<button type="button" data-go="8"><span>📅</span>Attendance</button>'+
+      '<button type="button" data-go="9"><span>🤖</span>AI Tutor</button>'+
+      '<button type="button" data-go="7"><span>🔔</span>Updates</button>'+
+      '<button type="button" data-go="10"><span>🚀</span>Opportunities</button>'+
+      '<button type="button" data-go="5"><span>🗺️</span>Campus Map</button>'+
+    '</div></div>'+
+    '<div class="sc-dash-section"><h3>My daily tasks</h3><div class="sc-task-add"><input id="sc-dash-task-input" maxlength="100" placeholder="Add assignment, revision or reminder…" aria-label="New task"><button type="button" id="sc-dash-task-add">Add</button></div>'+
+    (tasks.length?tasks.map(function(t,i){return'<div class="sc-task-row '+(t.done?'done':'')+'"><input type="checkbox" data-sc-task="'+i+'" '+(t.done?'checked':'')+' aria-label="Mark task complete"><label>'+esc(t.text)+'</label><button type="button" data-sc-task-del="'+i+'" aria-label="Delete task">×</button></div>'}).join(""):'<p class="sc-dash-note">No tasks yet. Add your next assignment or study goal above.</p>')+
+    '<p class="sc-dash-note">Tasks are saved only on this device. They are not uploaded or shared.</p></div>'+
+    '<div class="sc-dash-section"><h3>Pick up where you left off</h3>'+
+    (rec.length?'<p class="sc-dash-note">Your recent activity is available in the Home section below.</p>':'<p class="sc-dash-note">Open a PYQ, note or lecture and your recent activity will appear here.</p>')+
+    '<div class="sc-dash-actions"><button type="button" data-go="3"><span>↗</span>Continue with PYQs</button><button type="button" data-go="4"><span>↗</span>Continue with Notes</button></div></div>';
+  $("sc-dash-task-add").onclick=scDashAddTask;
+  $("sc-dash-task-input").onkeydown=function(e){if(e.key==="Enter")scDashAddTask()};
+  root.querySelectorAll("[data-sc-task]").forEach(function(el){el.onchange=function(){var a=scDashTasks(),i=+el.getAttribute("data-sc-task");if(a[i])a[i].done=el.checked;scDashSaveTasks(a);scDashRender()}});
+  root.querySelectorAll("[data-sc-task-del]").forEach(function(el){el.onclick=function(){var a=scDashTasks();a.splice(+el.getAttribute("data-sc-task-del"),1);scDashSaveTasks(a);scDashRender()}});
+  root.querySelector("[data-sc-profile]").onclick=openOb;
+  root.querySelectorAll("[data-go]").forEach(function(el){el.onclick=function(){tab(+el.getAttribute("data-go"))}});
+}
+function scDashAddTask(){var el=$("sc-dash-task-input"),v=(el.value||"").trim();if(!v)return;var a=scDashTasks();a.unshift({text:v,done:false,created:Date.now()});scDashSaveTasks(a.slice(0,80));scDashRender()}
+
 function moreHome(home){
   ["hello","today","exam"].forEach(function(id){$(id).style.display=home?"":"none"});
+  $("sc-student-dashboard").style.display=home?"":"none";
   $("off").style.display=home?"":"none";
   $("bk").style.display=home?"":"none";
   if(!home)return;
   var me=getJSON("sc_me",{}),now=dstr(new Date());
   $("hello").innerHTML=greet(me.n)+'<button type="button" data-ob="1">'+(me.n?"Edit name, branch, year":"Add your name")+'</button>';
+  scDashRender();
   var h='<b class="h">Today</b>';
   if(!me.y)h+='<div class="card meta">Choose your branch and year to see your classes.</div>';
   else if(now>="2026-12-20"&&now<"2027-01-04")h+='<div class="card meta">Spring classes begin on 4 January 2027 (tentative).</div>';
@@ -2779,6 +2883,41 @@ window.addEventListener("popstate",function(e){tab((e.state&&e.state.t)||0,true)
 
 try{history.replaceState({t:0},"")}catch(e){}
 tab(0,true);
+
+(function(){
+ var DAYS=7;
+ function num(x){var p=x.split("-");return Date.UTC(+p[0],p[1]-1,+p[2])}
+ var d=new Date(),today=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),list=[];
+ function add(type,title,a,b){
+  var s=Math.round((num(a)-today)/864e5),e=Math.round((num(b||a)-today)/864e5);
+  if(e>=0&&s<=DAYS)list.push({type:type,title:title,a:a,b:b,s:s});
+ }
+ try{CAL27.forEach(function(r){
+  if(/fest/i.test(r[2]))add("Event",r[2],r[0],r[1]);
+  else if(/exam/i.test(r[2])&&!/result|answer|grade/i.test(r[2]))add("Exam",r[2],r[0],r[1]);
+ })}catch(x){}
+ try{EVENTS.forEach(function(v){add("Event",v[0],v[2],v[3])})}catch(x){}
+ /* A notice appears only if it has a deadline as its 5th item, "YYYY-MM-DD" */
+ try{NOTICES.forEach(function(n){if(n[4])add("Notice",n[1],n[4])})}catch(x){}
+ if(!list.length)return;
+ list.sort(function(x,y){return x.s-y.s});
+ var back=document.createElement("div");back.id="soon";
+ back.innerHTML='<div role="dialog" aria-modal="true" aria-labelledby="soon_h"><h2 id="soon_h">Coming up in '+DAYS+' days</h2><div class="soon_list"></div><button type="button">Got it</button></div>';
+ var box=back.querySelector(".soon_list");
+ list.forEach(function(i){
+  var c=document.createElement("div");c.className="card";
+  [["chip",i.type],["nm",i.title],["meta",(i.b&&i.b!==i.a?i.a+" to "+i.b:i.a)+" \u00b7 "+dleft(i.a,i.b)]].forEach(function(p){
+   var el=document.createElement("div");el.className=p[0];el.textContent=p[1];c.appendChild(el)});
+  box.appendChild(c);
+ });
+ var last=document.activeElement;
+ function close(){back.remove();document.removeEventListener("keydown",key);if(last&&last.focus)last.focus()}
+ function key(e){if(e.key==="Escape")close()}
+ back.addEventListener("click",function(e){if(e.target===back||e.target.tagName==="BUTTON")close()});
+ document.addEventListener("keydown",key);
+ document.body.appendChild(back);
+ back.querySelector("button").focus();
+})();
 
 })();
 </script>
@@ -2961,7 +3100,7 @@ html body #obf #ob_x{width:100%;margin:0;border:0;background:none;color:var(--mu
 html body #hv :is(#recent,#news,#bk){margin:0 0 22px;gap:10px}
 html body #hv #recent:not([hidden]){display:grid;grid-template-columns:1fr 1fr}
 html body #hv #recent>:not(button){grid-column:1/-1}
-html body #hv #recent>button{margin:0;min-height:58px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700}
+html body #hv #recent>button{margin:0;min-height:58px;padding:10px 12px;display:flex;align-items:center;gap:8px;text-align:left;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700}
 html body #hv #recent>button::before{content:"🕘";display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,#60a5fa 22%,transparent)}
 html body #hv #recent>[data-r="3"]::before{content:"📝"}html body #hv #recent>[data-r="4"]::before{content:"📚"}
 html body #hv #news>.card{width:100%;margin:0;padding:14px 16px 14px 62px;position:relative;border-radius:16px;border:1px solid var(--line)!important}
@@ -3032,5 +3171,69 @@ html body #rv{--sec:#64748b;--c:#64748b;--accent:#64748b;--chip:color-mix(in srg
 html body:has(#rv:not([style*="none"])){background:repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,#64748b 18%,transparent) 29px 30px),var(--bg)}
 html body #rv :is(.card,.panel){border-radius:4px 18px 18px 4px;border-left:6px solid #64748b}
 </style>
+<style>
+#soon{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#soon>div{background:var(--card);color:var(--text);border-radius:16px;padding:16px;width:100%;max-width:420px;max-height:80%;display:flex;flex-direction:column}
+#soon h2{margin:0 0 10px;font-size:1.15rem}
+#soon .soon_list{overflow-y:auto;min-height:0}
+#soon .chip{display:inline-block;margin-bottom:4px}
+#soon button{margin-top:8px;background:#2f5bea;color:#fff;border:0;padding:11px}
+</style>
+
+<style id="student-dashboard-upgrade">
+#sc-student-dashboard{margin:12px 0 18px}
+.sc-dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:4px 0 12px}
+.sc-dash-head h2{font-size:1.25rem;letter-spacing:-.025em;margin:0;color:var(--text)}
+.sc-dash-head p{margin:3px 0 0;color:var(--muted);font-size:.82rem}
+.sc-dash-profile{border:0!important;border-radius:22px!important;padding:17px!important;background:linear-gradient(125deg,#eff6ff,#f5f3ff 58%,#ecfeff)!important;color:#172554!important;box-shadow:0 10px 26px rgba(37,99,235,.10)!important}
+.sc-dash-profile .sc-dash-kicker{font-size:.68rem;font-weight:850;letter-spacing:.12em;color:#4f46e5}
+.sc-dash-profile h3{margin:5px 0 3px;font-size:1.2rem;color:#172554}
+.sc-dash-profile p{margin:0;color:#475569;font-size:.84rem}
+.sc-dash-profile button{background:#fff;border:1px solid #c7d2fe;color:#3730a3;font-weight:750;margin-top:12px}
+.sc-dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+.sc-dash-stat{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px;box-shadow:0 3px 12px rgba(30,50,110,.045)}
+.sc-dash-stat .sc-dash-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:#eff6ff;color:#2563eb;font-size:1rem;margin-bottom:8px}
+.sc-dash-stat b{display:block;font-size:1.05rem;line-height:1.2;color:var(--text);overflow-wrap:anywhere}
+.sc-dash-stat small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+.sc-dash-section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;margin:10px 0;box-shadow:0 3px 12px rgba(30,50,110,.045)}
+.sc-dash-section h3{font-size:.94rem;margin:0 0 9px;color:var(--text)}
+.sc-dash-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sc-dash-actions button{display:flex;align-items:center;gap:9px;text-align:left;min-height:48px;padding:9px 10px;border-radius:13px;background:var(--bg);color:var(--text);font-weight:700;font-size:.8rem}
+.sc-dash-actions button span:first-child{font-size:1.1rem}
+.sc-task-row{display:flex;gap:8px;align-items:center;margin:7px 0;padding:8px 9px;border-radius:12px;background:var(--bg);font-size:.83rem}
+.sc-task-row input{width:auto;flex:0 0 auto;accent-color:#2563eb}
+.sc-task-row label{flex:1;margin:0;color:var(--text);font-size:.83rem;overflow-wrap:anywhere}
+.sc-task-row.done label{text-decoration:line-through;color:var(--muted)}
+.sc-task-row button{padding:3px 8px;border:0;color:#dc2626}
+.sc-task-add{display:grid;grid-template-columns:1fr auto;gap:7px}
+.sc-task-add input{min-width:0}
+.sc-task-add button{background:#2563eb;color:white;border:0;font-weight:750}
+.sc-dash-note{font-size:.75rem;color:var(--muted);margin:8px 0 0}
+@media(min-width:650px){.sc-dash-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sc-dash-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:360px){.sc-dash-profile{padding:14px!important}.sc-dash-actions{grid-template-columns:1fr 1fr}.sc-dash-stat{padding:10px}}
+</style>
+
+<style id="big-tabs-soft-video">
+#bnav{width:min(520px,calc(100% - 12px))!important;padding:8px!important}
+#bnav button{min-height:64px;justify-content:center;font-size:clamp(.7rem,3.3vw,.85rem)!important;gap:5px}
+#bnav button svg{width:28px;height:28px}
+.tab{min-height:48px;font-size:clamp(.8rem,3.6vw,.95rem)!important;padding:12px 4px!important;white-space:normal!important;line-height:1.2}
+.wrap{padding-bottom:140px!important}
+</style>
+<style id="pro-dark">
+html:root[data-theme="dark"]{--bg:#0b1120;--card:#131c2e;--text:#e8eef8;--muted:#98a6bf;--line:#243149;--accent:#2dd4bf;--accent-t:#04211d;--brand:#2dd4bf;--chip:#123a3a;--chipt:#7eeadb;--sec:#2dd4bf;color-scheme:dark}
+html:root[data-theme="dark"] body,html:root[data-theme="dark"] body:has(#bnav button.on){--accent:#2dd4bf!important;--chip:#123a3a!important;--chipt:#7eeadb!important;background:#0b1120!important}
+html:root[data-theme="dark"] :is(#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv){--sec:#2dd4bf}
+html:root[data-theme="dark"] .sc-dash-profile{background:linear-gradient(135deg,#0f3d42,#16294a)!important;border:1px solid #23545c!important}
+html:root[data-theme="dark"] .sc-dash-profile :is(h3,p,.sc-dash-kicker){color:#e8fffb!important}
+html:root[data-theme="dark"] .sc-dash-profile button{background:#2dd4bf;border-color:#2dd4bf;color:#04211d}
+html:root[data-theme="dark"] :is(.sc-dash-stat,.sc-dash-section){background:#131c2e;border-color:#243149;box-shadow:none}
+html:root[data-theme="dark"] .sc-dash-stat .sc-dash-icon{background:#123a3a;color:#7eeadb}
+html:root[data-theme="dark"] :is(.tab.on,#bnav button.on){box-shadow:none}
+html:root[data-theme="dark"] body #hero{background:linear-gradient(135deg,#132238,#0f2f36)!important;box-shadow:none!important;border:1px solid #243149}
+html:root[data-theme="dark"] body #hv #greet{background:#131c2e!important;border:1px solid #243149;box-shadow:none!important;animation:none!important}
+html:root[data-theme="dark"] body #hv :is(#exam>button,#bk>#bk_save){background:#2dd4bf!important;color:#04211d!important;box-shadow:none!important}
+</style>
+<style>.lux-name{font-size:clamp(1rem,5vw,1.5rem)!important;letter-spacing:.06em!important;white-space:nowrap}</style>
 </body>
 </html>
