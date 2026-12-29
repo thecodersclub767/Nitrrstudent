@@ -1018,6 +1018,7 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 <nav id="bnav" aria-label="Main navigation">
   <button data-z="home" class="on"><span data-i="home" style="display:grid"></span>Home</button>
   <button data-z="z-academic"><span data-i="book" style="display:grid"></span>Study</button>
+  <button type="button" data-z="z-market" id="bn-market"><span data-i="store" style="display:grid"></span>Market</button>
   <button data-z="z-perf"><span data-i="chart" style="display:grid"></span>Progress</button>
   <button data-z="z-campus"><span data-i="campus" style="display:grid"></span>Campus</button>
   <button data-z="z-community"><span data-i="users" style="display:grid"></span>More</button>
@@ -3311,6 +3312,12 @@ d.appendChild(m);d.appendChild(b);c.replaceWith(d);
 #mpv .mp-price{font-size:1.45rem}
 #mpv .mp-body a{display:block;margin-top:14px;text-align:center;padding:12px;border-radius:12px;background:var(--accent);color:var(--accent-t);font-weight:800;text-decoration:none}
 #mpv .mp-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#mpv .mp-body a.mp-wa{background:#25d366;color:#062b14;margin-top:8px}
+#mpv .mp-body .bar{display:block}
+#mpv .mp-tabs{flex-wrap:wrap;border-radius:18px}
+#mpv .mp-tabs button{flex:1 0 30%}
+#mpv .mp-tools,#mpv .mp-why{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#mpv .mp-tools button{min-height:44px;font-size:.8rem}
 </style>
 <script id="sc-marketplace-module">
 (function(){
@@ -3319,7 +3326,11 @@ d.appendChild(m);d.appendChild(b);c.replaceWith(d);
   var categories=['Books & Notes','Cycles','Hostel Essentials','Electronics','Calculators','Other'];
   var API='https://wmvrdsloceaetbcydwwz.supabase.co/rest/v1/listings';
   var API_KEY='sb_publishable_wQFb7Dtln4xqnX8JI9mbhA_CkJhLZcx'; // publishable key: safe in the page, access is limited by RLS
-  var rows=[],state='loading';
+  var rows=[],state='loading',mine=[];
+  var REST=API.replace('/listings',''),COLS='id,kind,title,category,price,period,condition,description,email,whatsapp,photo,sem_sale,created_at';
+  function keys(){try{return JSON.parse(localStorage.getItem('sc_mp_keys'))||[]}catch(e){return[]}}
+  function post(path,body){return fetch(REST+path,{method:'POST',headers:{apikey:API_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);return r})}
+  function findMine(){if(!keys().length)return;post('/rpc/my_listings',{keys:keys()}).then(function(r){return r.json()}).then(function(d){mine=d;renderResults()}).catch(function(){})}
   var STORE=API.replace('/rest/v1/listings','/storage/v1/object/');
   function shrink(file){return new Promise(function(ok,no){var img=new Image(),u=URL.createObjectURL(file);
     img.onload=function(){var k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no(new Error('photo'))},'image/jpeg',0.75)};
@@ -3328,18 +3339,18 @@ d.appendChild(m);d.appendChild(b);c.replaceWith(d);
     return shrink(file).then(function(blob){return fetch(STORE+'photos/'+name,{method:'POST',headers:{apikey:API_KEY,'Content-Type':'image/jpeg'},body:blob})})
     .then(function(r){if(!r.ok)throw new Error('photo upload '+r.status);return name})}
   function refresh(){state=rows.length?'ready':'loading';renderResults();
-    fetch(API+'?select=*&approved=eq.true&order=created_at.desc',{headers:{apikey:API_KEY},cache:'no-store'})
+    fetch(API+'?select='+COLS+'&approved=eq.true&order=created_at.desc',{headers:{apikey:API_KEY},cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-    .then(function(d){rows=d;state='ready';renderResults()})
+    .then(function(d){rows=d;state='ready';renderResults();findMine()})
     .catch(function(){state='error';renderResults()});}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
-  function getPrice(x){if(x.kind==='Rent')return money(x.price)+' / '+x.period;return money(x.price)}
+  function getPrice(x){if(x.price===0&&x.kind!=='Wanted')return 'Free';if(x.kind==='Rent')return money(x.price)+' / '+x.period;return money(x.price)}
   function render(){
     root.innerHTML='<div class="mp-hero"><div class="meta" style="font-weight:800;letter-spacing:.08em">STUDENT CORNER · CAMPUS DESK</div><h2>Campus Marketplace</h2><p>Buy, sell or rent useful items within the NIT Raipur student community.</p></div>'+
     '<div class="mp-actions" role="group" aria-label="Marketplace action">'+[['all','⌕','Browse'],['Sell','＋','Sell'],['Rent','↗','Rent']].map(function(x){return '<button type="button" class="mp-action" data-mode="'+x[0]+'" aria-pressed="'+(x[0]==='all')+'"><span style="font-size:1.35rem">'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>'+
-    '<div class="panel" id="mp-browse"><div class="mp-filters"><label>Search items<input id="mp-search" type="search" placeholder="Books, cycle, calculator…" value="'+esc(search)+'"></label><label>Category<select id="mp-category"><option>All</option>'+categories.map(function(c){return '<option'+(cat===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label></div><div class="mp-tabs"><button type="button" data-kind="All">All listings</button><button type="button" data-kind="Sell">For sale</button><button type="button" data-kind="Rent">For rent</button></div><div id="mp-results"></div></div>'+
-    '<div class="panel" id="mp-post" hidden><h3 style="margin-top:0">Post an item</h3><p class="meta">Add accurate details. Choose Sell or Rent. Your listing and contact email will be publicly visible.</p><form id="mp-form" class="mp-form"><label>Listing type<select name="kind" required><option value="Sell">Sell</option><option value="Rent">Rent</option></select></label><label>Item title<input name="title" maxlength="70" required placeholder="e.g. Scientific calculator"></label><label>Category<select name="category" required>'+categories.map(function(c){return '<option>'+esc(c)+'</option>'}).join('')+'</select></label><label>Price (₹)<input name="price" type="number" min="0" max="10000000" step="1" required placeholder="Enter amount"></label><label id="mp-period-wrap" hidden>Rent period<select name="period"><option>day</option><option>week</option><option>month</option></select></label><label>Condition<select name="condition"><option>New</option><option>Like new</option><option>Good</option><option>Used</option></select></label><label>Description<textarea name="description" maxlength="500" placeholder="Mention included items, condition and any important details."></textarea></label><label>Photo (optional)<input name="photo" type="file" accept="image/*"></label><label>Contact email<input name="email" type="email" maxlength="120" required placeholder="yourname@example.com"></label><label><input name="agree" type="checkbox" required style="width:auto;margin-right:7px">I confirm this is accurate and I will arrange handover in a safe public campus location. I agree that my contact email will be public.</label><button class="main" type="submit">Post listing</button><div class="mp-note">Listings go live immediately. The admin can remove any that break the rules.</div></form><div id="mp-submit-msg" class="meta" aria-live="polite"></div></div>'+
+    '<div class="panel" id="mp-browse"><div class="mp-filters"><label>Search items<input id="mp-search" type="search" placeholder="Books, cycle, calculator…" value="'+esc(search)+'"></label><label>Category<select id="mp-category"><option>All</option>'+categories.map(function(c){return '<option'+(cat===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label></div><div class="mp-tabs"><button type="button" data-kind="All">All listings</button><button type="button" data-kind="Sell">For sale</button><button type="button" data-kind="Rent">For rent</button><button type="button" data-kind="Wanted">Wanted</button><button type="button" data-kind="Free">Free</button><button type="button" data-kind="Sem">Semester sale</button></div><div id="mp-results"></div></div>'+
+    '<div class="panel" id="mp-post" hidden><h3 style="margin-top:0">Post an item</h3><p class="meta">Add accurate details. Choose Sell or Rent. Your listing and contact email will be publicly visible.</p><form id="mp-form" class="mp-form"><label>Listing type<select name="kind" required><option value="Sell">Sell</option><option value="Rent">Rent</option><option value="Wanted">Wanted (I need this)</option></select></label><label>Item title<input name="title" maxlength="70" required placeholder="e.g. Scientific calculator"></label><label>Category<select name="category" required>'+categories.map(function(c){return '<option>'+esc(c)+'</option>'}).join('')+'</select></label><label>Price or budget (₹, enter 0 to give free)<input name="price" type="number" min="0" max="10000000" step="1" required placeholder="Enter amount"></label><label id="mp-period-wrap" hidden>Rent period<select name="period"><option>day</option><option>week</option><option>month</option></select></label><label>Condition<select name="condition"><option>New</option><option>Like new</option><option>Good</option><option>Used</option></select></label><label>Description<textarea name="description" maxlength="500" placeholder="Mention included items, condition and any important details."></textarea></label><label>Photo (optional)<input name="photo" type="file" accept="image/*"></label><label>WhatsApp number (optional, will be public)<input name="whatsapp" type="tel" inputmode="tel" maxlength="16" placeholder="10-digit mobile number"></label><label>Contact email<input name="email" type="email" maxlength="120" required placeholder="yourname@example.com"></label><label><input name="sem" type="checkbox" style="width:auto;margin-right:7px">Part of the semester-end sale</label><label><input name="agree" type="checkbox" required style="width:auto;margin-right:7px">I confirm this is accurate and I will arrange handover in a safe public campus location. I agree that my contact email will be public.</label><button class="main" type="submit">Post listing</button><div class="mp-note">Listings go live immediately. The admin can remove any that break the rules.</div></form><div id="mp-submit-msg" class="meta" aria-live="polite"></div></div>'+
     '<div class="panel"><h3 style="margin-top:0">Marketplace safety</h3><ul class="meta" style="padding-left:20px"><li>Meet in a public campus location and inspect an item before agreeing.</li><li>Never share passwords, OTPs, payment PINs or sensitive documents.</li><li>Agree on price, rental duration, return condition and any deposit in writing.</li><li>Do not list prohibited, unsafe or restricted goods.</li><li>Report suspicious listings to the Student Corner admin.</li></ul><p class="meta">Student Corner is a listing directory, not a payment intermediary or guarantor of transactions.</p></div>';
     root.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){mode=b.dataset.mode;root.querySelector('#mp-post').hidden=mode==='all';root.querySelector('#mp-browse').hidden=mode!=='all';root.querySelectorAll('[data-mode]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});if(mode==='all'){root.querySelectorAll('[data-kind]').forEach(function(k){k.setAttribute('aria-pressed',String(k.dataset.kind==='All'))});refresh();}if(mode==='Sell'||mode==='Rent'){var f=root.querySelector('#mp-form');f.elements.kind.value=mode;root.querySelector('#mp-period-wrap').hidden=mode!=='Rent';} }});
     root.querySelectorAll('[data-kind]').forEach(function(b){b.onclick=function(){mode=b.dataset.kind==='All'?'all':b.dataset.kind;render();root.querySelector('#mp-post').hidden=true;root.querySelector('#mp-browse').hidden=false;root.querySelectorAll('[data-mode]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.mode==='all'))});}});
@@ -3350,20 +3361,78 @@ d.appendChild(m);d.appendChild(b);c.replaceWith(d);
       var x={kind:String(fd.get('kind')),title:String(fd.get('title')).trim(),category:String(fd.get('category')),price:Number(fd.get('price')),period:String(fd.get('kind'))==='Rent'?String(fd.get('period')):null,condition:String(fd.get('condition')),description:String(fd.get('description')||'').trim(),email:String(fd.get('email')).trim()};
       if(!x.title||!x.email||!Number.isInteger(x.price)||x.price<0){alert('Please check the title, email and price.');return}
       btn.disabled=true;msg.textContent='Submitting…';
+      var raw=String(fd.get('whatsapp')||'').trim(),num=raw.replace(/\D/g,'');
+      if(raw){if(num.length===10)num='91'+num;if(!/^91\d{10}$/.test(num)){alert('Enter a 10-digit WhatsApp number or leave it empty.');return}x.whatsapp=num;}
+      btn.disabled=true;
+      x.sem_sale=!!form.elements.sem&&!!form.elements.sem.checked;
+      x.secret=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,function(c){return (c^Math.random()*16>>c/4).toString(16)});
       var file=form.elements.photo&&form.elements.photo.files&&form.elements.photo.files[0];
       (file?upload(file).then(function(n){x.photo=n}):Promise.resolve()).then(function(){return fetch(API,{method:'POST',headers:{apikey:API_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x)})})
-      .then(function(r){if(!r.ok)throw new Error(r.status);form.reset();root.querySelector('#mp-period-wrap').hidden=true;msg.textContent='Posted. Tap Browse to see it.';refresh()})
+      .then(function(r){if(!r.ok)throw new Error(r.status);try{localStorage.setItem('sc_mp_keys',JSON.stringify(keys().concat(x.secret)))}catch(e){}form.reset();root.querySelector('#mp-period-wrap').hidden=true;msg.textContent='Posted. Tap Browse to see it.';refresh()})
       .catch(function(err){msg.textContent='Could not submit ('+err.message+'). Check your connection and try again.'})
       .then(function(){btn.disabled=false});};
     renderResults();
   }
-  function renderResults(){var box=root.querySelector('#mp-results');if(!box)return;if(state!=='ready'){box.innerHTML='<div class="mp-empty">'+(state==='loading'?'Loading listings…':'Could not load listings. Check your connection and tap Browse to retry.')+'</div>';return}var all=rows;var filtered=all.filter(function(x){return (mode==='all'||mode==='All'||x.kind===mode)&& (cat==='All'||x.category===cat)&&(!search||[x.title,x.category,x.description].join(' ').toLowerCase().includes(search.toLowerCase()))});
+  function renderResults(){var box=root.querySelector('#mp-results');if(!box)return;if(state!=='ready'){box.innerHTML='<div class="mp-empty">'+(state==='loading'?'Loading listings…':'Could not load listings. Check your connection and tap Browse to retry.')+'</div>';return}var all=rows;var filtered=all.filter(function(x){return (mode==='all'||mode==='All'||x.kind===mode||(mode==='Free'&&x.price===0&&x.kind!=='Wanted')||(mode==='Sem'&&x.sem_sale))&& (cat==='All'||x.category===cat)&&(!search||[x.title,x.category,x.description].join(' ').toLowerCase().includes(search.toLowerCase()))});
     if(!filtered.length){box.innerHTML='<div class="mp-empty"><b>No listings to show yet</b><div class="meta" style="margin-top:5px">Try another filter or post the first item.</div></div>';return}
-    box.innerHTML='<div class="mp-list">'+filtered.map(function(x){return '<article class="mp-item">'+(x.photo?'<img class="mp-photo" loading="lazy" alt="'+esc(x.title)+'" src="'+STORE+'public/photos/'+encodeURIComponent(x.photo)+'">':'')+'<div class="mp-cover"><span aria-hidden="true">'+({'Books & Notes':'📚','Cycles':'🚲','Hostel Essentials':'🛏️','Electronics':'🎧','Calculators':'🧮'}[x.category]||'📦')+'</span><span class="mp-badge">'+(x.kind==='Rent'?'For rent':'For sale')+'</span></div><div class="mp-body"><span class="mp-pill">'+esc(x.category)+'</span><h3>'+esc(x.title)+'</h3><div class="mp-price">'+getPrice(x)+'</div><div class="mp-meta">'+esc(x.condition||'Condition not specified')+'</div>'+(x.description?'<p class="meta">'+esc(x.description)+'</p>':'')+'<div class="bar"><a href="mailto:'+encodeURIComponent(x.email)+'?subject='+encodeURIComponent('Student Corner Marketplace: '+x.title)+'">Contact by email</a>'+'</div></div></article>'}).join('')+'</div>';
+    box.innerHTML='<div class="mp-list">'+filtered.map(function(x){return '<article class="mp-item">'+(x.photo?'<img class="mp-photo" loading="lazy" alt="'+esc(x.title)+'" src="'+STORE+'public/photos/'+encodeURIComponent(x.photo)+'">':'')+'<div class="mp-cover"><span aria-hidden="true">'+({'Books & Notes':'📚','Cycles':'🚲','Hostel Essentials':'🛏️','Electronics':'🎧','Calculators':'🧮'}[x.category]||'📦')+'</span><span class="mp-badge">'+(x.kind==='Rent'?'For rent':x.kind==='Wanted'?'Wanted':'For sale')+'</span></div><div class="mp-body"><span class="mp-pill">'+esc(x.category)+'</span><h3>'+esc(x.title)+'</h3><div class="mp-price">'+getPrice(x)+'</div><div class="mp-meta">'+esc(x.condition||'Condition not specified')+'</div>'+(x.description?'<p class="meta">'+esc(x.description)+'</p>':'')+'<div class="bar"><a href="mailto:'+encodeURIComponent(x.email)+'?subject='+encodeURIComponent('Student Corner Marketplace: '+x.title)+'">Contact by email</a>'+(/^91\d{10}$/.test(x.whatsapp||'')?'<a class="mp-wa" target="_blank" rel="noopener" href="https://wa.me/'+x.whatsapp+'?text='+encodeURIComponent('Hi, I saw your listing "'+x.title+'" on Student Corner. Is it still available?')+'">Message on WhatsApp</a>':'')+''+'<div class="mp-tools">'+(mine.indexOf(x.id)>-1?'<button type="button" data-sold="'+x.id+'">Mark as sold / closed</button>':'')+'<button type="button" data-report="'+x.id+'">Report</button></div></div></div></article>'}).join('')+'</div>';
+    box.querySelectorAll('[data-sold]').forEach(function(b){b.onclick=function(){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tap again to confirm';return}
+      b.disabled=true;var all=keys();Promise.all(all.map(function(k){return post('/rpc/my_listings',{keys:[k]}).then(function(r){return r.json()}).then(function(d){return d.indexOf(Number(b.dataset.sold))>-1?post('/rpc/mark_sold',{key:k}):null})})).then(refresh).catch(function(){b.disabled=false;b.textContent='Failed, try again'})}});
+    box.querySelectorAll('[data-report]').forEach(function(b){b.onclick=function(){var d=document.createElement('div');d.className='mp-why';
+      ['Spam or fake','Offensive','Already sold'].forEach(function(w){var o=document.createElement('button');o.type='button';o.textContent=w;o.onclick=function(){post('/reports',{listing_id:Number(b.dataset.report),reason:w}).then(function(){d.textContent='Report sent to the admin.'}).catch(function(){d.textContent='Could not send. Try later.'})};d.appendChild(o)});b.replaceWith(d)}});
   }
   render();refresh();
 })();
 </script>
 
+<style id="sc-classy">
+:root{--bg:#f5f6fb;--card:#fff;--text:#12121f;--muted:#575773;--line:#dfe0ee;--accent:#08705a;--accent-t:#fff;--chip:#e2f7f0;--chipt:#08705a;--brand:#08705a;--sky:#08705a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08080f;--card:#12121f;--text:#f2f2ff;--muted:#a5a5c4;--line:#2b2b4a;--accent:#5ef2c2;--accent-t:#06140f;--chip:#1c1c33;--chipt:#5ef2c2;--brand:#5ef2c2;--sky:#5ef2c2}}
+:root[data-theme="dark"]{--bg:#08080f;--card:#12121f;--text:#f2f2ff;--muted:#a5a5c4;--line:#2b2b4a;--accent:#5ef2c2;--accent-t:#06140f;--chip:#1c1c33;--chipt:#5ef2c2;--brand:#5ef2c2;--sky:#5ef2c2}
+body{background:var(--bg)!important;line-height:1.55}
+:is(#sv,#fv,#cv,#nv,#mv,#kv,#uv,#av,#xv,#ov,#nitv,#rv,#mpv){--sec:var(--accent)!important;--c:var(--accent)!important}
+h1,h2,h3,.panel>b,#plist>.meta,#nlist>.meta{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+h1,.panel>b,#plist>.meta,#nlist>.meta{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--text)!important;font-weight:700!important}
+label,.tab{text-transform:none!important;letter-spacing:0!important;font-weight:600!important}
+.panel{padding:20px 18px!important;margin-bottom:18px!important;border-radius:18px!important;border:1px solid var(--line)!important;box-shadow:0 8px 24px rgba(15,23,42,.06)!important}
+.card{padding:16px!important;margin-bottom:12px!important;border-radius:14px!important;box-shadow:none!important}
+.grid{gap:14px!important;margin-top:14px!important}
+.bar{margin-top:16px}
+.tabs{overflow-x:auto;gap:6px}
+.tab{white-space:nowrap!important;padding:11px 12px!important;flex:1 0 auto}
+.tabs .tab.on,#sd_tabs button[aria-pressed="true"],.sca-tabs button.on,button.main{background:var(--accent)!important;color:var(--accent-t)!important;box-shadow:none!important}
+#bnav{border-radius:20px!important;border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:0 10px 30px rgba(0,0,0,.18)!important}
+#bnav button{background:none!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;min-height:56px;font-size:.74rem!important}
+#bnav button.on{color:var(--accent)!important;background:var(--chip)!important}
+#mpv .mp-hero{background:linear-gradient(135deg,#12121f,#17172b)!important}
+:root[data-theme="dark"]{--bg:#08080f!important;--card:#12121f!important;--text:#f2f2ff!important;--muted:#a5a5c4!important;--line:#2b2b4a!important;--accent:#5ef2c2!important;--accent-t:#06140f!important;--chip:#1c1c33!important;--chipt:#5ef2c2!important;--brand:#5ef2c2!important;--sky:#5ef2c2!important}
+#hero{background:linear-gradient(150deg,#12121f,#17172b)!important;color:#fff;border:1px solid #2b2b4a!important;box-shadow:none!important}
+.fc,.fc.feat,.fc.wide,.fc.game{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)!important;box-shadow:0 6px 18px rgba(0,0,0,.08)!important;border-radius:18px!important;margin-bottom:4px}
+.fc *{color:var(--text)!important;-webkit-text-fill-color:currentColor}
+.fc svg{color:var(--accent)!important}
+.fc :has(>svg){background:var(--chip)!important;box-shadow:none!important}
+.fc{grid-column:1/-1!important}
+#bnav button.on{background:var(--chip)!important}
+#bnav button.on,#bnav button.on *{color:var(--accent)!important}
+#hero :is(h1,.stat b){color:#5ef2c2!important;-webkit-text-fill-color:currentColor!important}
+</style>
+<style id="sc-news">
+html:root body #news#news{background:#14141c!important;color:#f1ece0!important;border:1px solid #34343f!important;border-radius:6px!important;padding:18px 16px!important;font-family:Georgia,"Times New Roman",serif}
+html:root body #news#news>.h{display:block;margin:0 0 4px;padding:10px 0;text-align:center;border-top:4px double #f1ece0;border-bottom:1px solid #f1ece0;background:none!important;color:#f1ece0!important;-webkit-text-fill-color:#f1ece0!important;font:700 1.7rem Georgia,serif!important}
+html:root body #news#news>.card{display:block!important;position:static!important;background:transparent!important;background-image:none!important;border:0!important;border-bottom:1px solid #34343f!important;border-radius:0!important;box-shadow:none!important;transform:none!important;margin:0!important;padding:14px 0!important;min-height:0!important}
+html:root body #news#news>.card::before,#news>.card::after{content:none!important}
+html:root body #news#news>.card b{display:block;color:#f1ece0!important;font-size:1.2rem;line-height:1.3}
+html:root body #news#news>.card .meta{color:#aaa59a!important;font-style:italic;margin-top:6px}
+html:root body #news#news>button{display:block;width:100%;margin-top:14px;min-height:46px;background:#f1ece0!important;color:#14141c!important;border:0!important;border-radius:4px!important;box-shadow:none!important}
+</style>
+<style id="sc-market-nav">
+html:root body #bnav{grid-template-columns:repeat(6,1fr)!important}
+html:root body #bnav button{font-size:.68rem!important;padding-left:0!important;padding-right:0!important;min-width:0}
+html:root body #bnav #bn-market [data-i]{width:34px;height:26px;place-items:center;border-radius:99px;background:linear-gradient(135deg,#5ef2c2,#a78bfa);color:#08080f}
+html:root body #bnav #bn-market [data-i] svg{width:18px;height:18px;color:#08080f!important;stroke:#08080f}
+</style>
+<script>
+(function(){var m=document.getElementById('bn-market');if(!m)return;m.onclick=function(){var t=document.querySelector('.fc[data-go="13"]');if(t)t.click();document.querySelectorAll('#bnav button').forEach(function(b){b.className=b===m?'on':''})}})();
+</script>
 </body>
 </html>
