@@ -946,7 +946,7 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 
 <a id="rep" class="credit" style="display:none;text-align:center;margin-bottom:90px">Report a problem in this section</a>
 <div id="ob" hidden><form class="panel" id="obf"><b>Set up your Home</b><div class="meta">No login. This stays on your phone.</div>
-<label for="ob_n">Name (optional)</label><input id="ob_n" maxlength="30"><label for="ob_b">Branch</label><select id="ob_b"></select>
+<label for="ob_n">Name (optional)</label><input id="ob_n" maxlength="30" placeholder="What should we call you?"><label for="ob_b">Branch</label><select id="ob_b"></select>
 <label for="ob_y">Year</label><select id="ob_y"><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option></select>
 <label for="ob_s">Semester</label><select id="ob_s"></select>
 <div class="hx" style="margin:12px 0 0"><button type="button" id="ob_go">Save</button><button type="button" id="ob_x">Skip</button></div></form></div>
@@ -2007,12 +2007,31 @@ function cbInfo(){
   else if(!CB.subj)$("cb_info").textContent="Choose a subject to load its papers.";
   else{var y=cbYears(ps);$("cb_info").textContent=ps.length+" papers loaded"+(y.length?" ("+y[0]+(y.length>1?"–"+y[y.length-1]:"")+")":"")+". Latest first, max "+CB_MAXP+"."}
 }
+function cbPlain(s){
+  var G={alpha:"α",beta:"β",gamma:"γ",delta:"δ",Delta:"Δ",epsilon:"ε",varepsilon:"ε",theta:"θ",lambda:"λ",mu:"μ",nu:"ν",pi:"π",rho:"ρ",sigma:"σ",Sigma:"Σ",tau:"τ",phi:"φ",Phi:"Φ",omega:"ω",Omega:"Ω",eta:"η",times:"×",cdot:"·",div:"÷",pm:"±",approx:"≈",neq:"≠",le:"≤",leq:"≤",ge:"≥",geq:"≥",infty:"∞",sum:"Σ",int:"∫",partial:"∂",nabla:"∇",propto:"∝",rightarrow:"→",to:"→",Rightarrow:"⇒",implies:"⇒",degree:"°",circ:"°",ldots:"…",dots:"…",cdots:"…"};
+  var sub="₀₁₂₃₄₅₆₇₈₉",sup="⁰¹²³⁴⁵⁶⁷⁸⁹",A="(\\{(?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*\\})",o;
+  s=s.replace(/^(\$\$|\\\[|\\\(|\$)|(\$\$|\\\]|\\\)|\$)$/g,"").replace(/\\(left|right|displaystyle)(?![A-Za-z])/g,"").replace(/\\[,;:! ]/g," ").replace(/\\q?quad/g," ");
+  do{o=s;
+    s=s.replace(/\\(?:text|mathrm|mathbf|mathit|vec|hat|bar|boxed|operatorname)\s*\{([^{}]*)\}/g,"$1")
+      .replace(/\^\{?\\circ\}?/g,"°")
+      .replace(/_(?:\{(\d)\}|(\d))/g,function(m,a,b){return sub[+(a||b)]}).replace(/\^(?:\{(\d)\}|(\d)(?!\d))/g,function(m,a,b){return sup[+(a||b)]}).replace(/_(?:\{n\}|n(?![A-Za-z]))/g,"ₙ").replace(/\^\{(\d?)([+\-])\}/g,function(m,d,g){return (d?sup[+d]:"")+(g==="+"?"⁺":"⁻")})
+      .replace(/([_^])\{([^{}]*)\}/g,function(m,c,x){return c+(x.length>1?"("+x+")":x)})
+      .replace(new RegExp("\\\\[dt]?frac\\s*"+A+"\\s*"+A,"g"),function(m,a,b){function w(x){x=x.slice(1,-1);return /^[\w.₀-₉⁰-⁹²³¹]+$/.test(x)?x:"("+x+")"}return w(a)+" / "+w(b)})
+      .replace(/\\sqrt\s*\{([^{}]*)\}/g,"√($1)");
+  }while(s!==o);
+  return s.replace(/\\([A-Za-z]+)/g,function(m,n){return G.hasOwnProperty(n)?G[n]:n}).replace(/\\([%{}_#&$])/g,"$1").replace(/\\\\/g,"; ").replace(/&/g,"").replace(/ {2,}/g," ").trim();
+}
+function cbTex(m){
+  var d=/^(\$\$|\\\[)/.test(m);
+  if(window.katex){try{return katex.renderToString(m.replace(/^(\$\$|\\\[|\\\(|\$)|(\$\$|\\\]|\\\)|\$)$/g,""),{displayMode:d,throwOnError:true})}catch(e){}}
+  return d?'<span style="display:block;overflow-x:auto;margin:.5em 0">'+esc(cbPlain(m))+"</span>":esc(cbPlain(m));
+}
 function cbMd(t){
   var mp=[],cf=[];
   t=String(t).replace(/```[\s\S]*?(```|$)/g,function(m){cf.push(m);return "\u0002"+(cf.length-1)+"\u0002"});
   t=t.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?!\s)[^$\n]+?(?<!\s)\$/g,function(m){mp.push(m);return "\u0001"+(mp.length-1)+"\u0001"});
   t=t.replace(/\u0002(\d+)\u0002/g,function(m,n){return cf[+n]});
-  return cbMd0(t).replace(/\u0001(\d+)\u0001/g,function(m,n){return esc(mp[+n])});
+  return cbMd0(t).replace(/\u0001(\d+)\u0001/g,function(m,n){return cbTex(mp[+n])});
 }
 var cbMT=0;
 function cbMath(el,live){
@@ -2881,5 +2900,74 @@ add.onclick=push;i.onkeydown=function(e){if(e.key==='Enter')push()};
 document.addEventListener('visibilitychange',draw);setInterval(function(){if(T.day!==new Date().toDateString())draw()},60000);draw();
 })();</script>
 <script>(function(){var c=document.getElementById('st-ck'),x=document.getElementById('xtra');if(!c||!x)return;var d=c.closest('details');d.className='panel';x.appendChild(d)})();</script>
+<style id="home-refresh">
+html body #hv{--amber:#fbbf24}
+html body #hv>.hx{margin:0 0 22px}
+html body #hv .h{width:100%;font-size:1.02rem;letter-spacing:-.01em;margin:0 0 2px}
+html body #hv #today .card,html body #hv #today>div{border-radius:6px 16px 16px 6px;border-left:4px solid var(--amber)!important;color:var(--text)}
+html body #hv #exam{display:grid;grid-template-columns:1fr auto;gap:10px}
+html body #hv #exam>.h{grid-column:1/-1}
+html body #hv #exam>.card{grid-column:1/-1;margin:0;padding:20px;border:0!important;border-radius:24px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#dbeafe;font-size:1.05rem;font-weight:600}
+html body #hv #exam>.card>b{display:block;font-size:3.4rem;line-height:1.05;letter-spacing:-.04em;color:#fde68a;font-variant-numeric:tabular-nums}
+html body #hv #exam>.card .meta{color:#dbeafe;font-weight:400;margin-top:10px}
+html body #hv #exam select{min-width:0;width:100%;min-height:50px;margin:0;border-radius:14px}
+html body #hv #exam>button{margin:0;min-height:50px;padding:0 22px;border:0;border-radius:14px;background:var(--amber);color:#172554;font-weight:800}
+html body #hv #fav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body #hv #fav>.h{grid-column:1/-1}
+html body #hv #fav>button{--c:#60a5fa;margin:0;min-height:92px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--card)),var(--card) 70%);color:var(--text);font-weight:700}
+html body #hv #fav>button::before{content:"★";font-size:1.6rem;line-height:1}
+html body #hv #fav>[data-f="1"]{--c:#34d399}html body #hv #fav>[data-f="1"]::before{content:"🎓"}
+html body #hv #fav>[data-f="3"]{--c:#fbbf24}html body #hv #fav>[data-f="3"]::before{content:"📝"}
+html body #hv #fav>[data-f="4"]{--c:#c084fc}html body #hv #fav>[data-f="4"]::before{content:"📚"}
+html body #hv #fav>[data-f="7"]{--c:#f472b6}html body #hv #fav>[data-f="7"]::before{content:"📢"}
+html body #hv #fav>[data-f="edit"]{grid-column:1/-1;min-height:0;padding:8px;align-items:center;background:none;border-style:dashed;color:var(--muted);font-weight:500}
+html body #hv #fav>[data-f="edit"]::before{content:none}
+html body #hv #cont a.pill{display:block;width:100%;padding:15px 16px;border-radius:16px;font-weight:700}
+</style>
+<style id="setup-refresh">
+html body #ob{align-items:flex-end;padding:0;background:rgba(5,8,20,.72);backdrop-filter:blur(6px)}
+html body #ob #obf{width:100%;max-width:460px;max-height:94%;overflow:auto;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-content:start;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;border:1px solid var(--line);background:var(--card);box-shadow:0 -18px 50px rgba(0,0,0,.45)}
+html body #obf>b{grid-column:1/-1;margin:0 -20px;padding:22px 20px 2px;font-size:1.5rem;letter-spacing:-.02em;color:#fff!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(135deg,#1e3a8a,#2563eb)!important}
+html body #obf>.meta{grid-column:1/-1;margin:0 -20px 6px;padding:0 20px 18px;color:#dbeafe;background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+html body #obf>:is(label,input,select){grid-column:1/-1}
+html body #obf>label{margin:12px 0 6px;font-size:.82rem;font-weight:700}
+html body #obf>:is(input,select){width:100%;min-width:0;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg)}
+html body #obf>:is(input,select):focus{outline:3px solid #60a5fa;outline-offset:1px}
+html body #obf>[for="ob_y"]{grid-column:1;grid-row:7}html body #obf>#ob_y{grid-column:1;grid-row:8}
+html body #obf>[for="ob_s"]{grid-column:2;grid-row:7}html body #obf>#ob_s{grid-column:2;grid-row:8}
+html body #obf>.hx{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:20px!important}
+html body #obf #ob_go{width:100%;min-height:52px;margin:0;border:0;border-radius:16px;background:#fbbf24;color:#172554!important;font-weight:800;font-size:1.05rem}
+html body #obf #ob_x{width:100%;margin:0;border:0;background:none;color:var(--muted)!important}
+@media (min-width:600px){html body #ob{align-items:center;padding:16px}html body #ob #obf{border-radius:28px}}
+</style>
+<style id="lower-home-refresh">
+html body #hv :is(#recent,#news,#bk){margin:0 0 22px;gap:10px}
+html body #hv #recent:not([hidden]){display:grid;grid-template-columns:1fr 1fr}
+html body #hv #recent>:not(button){grid-column:1/-1}
+html body #hv #recent>button{margin:0;min-height:58px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700}
+html body #hv #recent>button::before{content:"🕘";display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,#60a5fa 22%,transparent)}
+html body #hv #recent>[data-r="3"]::before{content:"📝"}html body #hv #recent>[data-r="4"]::before{content:"📚"}
+html body #hv #news>.card{width:100%;margin:0;padding:14px 16px 14px 62px;position:relative;border-radius:16px;border:1px solid var(--line)!important}
+html body #hv #news>.card::before{content:"📢";position:absolute;left:14px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,#f472b6 22%,transparent)}
+html body #hv #news>.card .meta{margin-top:2px;font-size:.78rem}
+html body #hv #news>button{width:100%;margin:0;min-height:46px;border:0;border-radius:14px;background:color-mix(in srgb,#3b82f6 18%,transparent);color:var(--text);font-weight:700}
+html body #hv #bk:not([hidden]){display:grid;grid-template-columns:1fr 1fr;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+html body #hv #bk>:is(.h,.meta){grid-column:1/-1;margin:0}
+html body #hv #bk>#bk_msg:empty{display:none}
+html body #hv #bk>button{margin:0;min-height:48px;padding:8px;border-radius:14px;font-weight:700}
+html body #hv #bk>#bk_save{border:0;background:#2563eb;color:#fff}
+html body #hv #bk>#bk_load{border:1.5px solid var(--line);background:none;color:var(--text)}
+</style>
+<style id="fancy-theme">
+html body #hero{background:radial-gradient(circle at 90% 0,#c026d3aa,transparent 55%),radial-gradient(circle at 0 100%,#06b6d4aa,transparent 55%),#1e1b4b!important;border-radius:28px;box-shadow:0 18px 44px #6366f155}
+html body #hv .h{font-size:1.1rem;background:linear-gradient(90deg,#60a5fa,#c084fc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body #hv #exam>.card{background:radial-gradient(circle at 100% 0,#f472b699,transparent 55%),linear-gradient(135deg,#312e81,#6d28d9)!important;box-shadow:0 16px 38px #7c3aed66}
+html body #hv #exam>.card>b{font-size:4rem;color:#fde68a!important;text-shadow:0 0 26px #fbbf24aa}
+html body #hv #exam>button,html body #obf #ob_go,html body #hv #bk>#bk_save{background:linear-gradient(90deg,#6366f1,#d946ef)!important;color:#fff!important;border:0;box-shadow:0 8px 22px #a855f766}
+html body #hv :is(#fav>button,#recent>button,#news>.card,#bk:not([hidden]),#today .card,#cont a.pill){border:1.5px solid transparent!important;border-radius:20px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#60a5fa88,#c084fc88,#f472b688) border-box!important;box-shadow:0 8px 24px #6366f12e}
+html body #hv :is(#fav>button,#recent>button):active{transform:scale(.97)}
+html body #hv #news>button{border-radius:999px;background:linear-gradient(90deg,#6366f133,#d946ef33)}
+@media (prefers-reduced-motion:no-preference){html body #hv #exam>.card{background-size:160% 160%!important;animation:fancyflow 9s ease-in-out infinite alternate}@keyframes fancyflow{to{background-position:100% 100%}}}
+</style>
 </body>
 </html>
