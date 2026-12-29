@@ -585,7 +585,15 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 .lux .lux-name{display:block;margin-top:6px;font:700 clamp(1.2rem,6.4vw,1.9rem)/1.3 "Playfair Display",Georgia,serif;letter-spacing:.12em;text-decoration:none}
 .lux a:focus-visible{outline:2px solid #fff;outline-offset:4px}
   </style>
-  <footer class="lux">
+  <details class="panel" id="dock-about"><summary><b>About the navigation dock</b></summary>
+<p class="meta">The bar at the bottom of Student Corner is a magnetic glass dock. It takes you to Home, Study, Market, Progress, Campus and More.</p>
+<ul class="rul">
+<li><b>HTML:</b> a <code>nav</code> element holding one button for each section.</li>
+<li><b>CSS:</b> the frosted glass look, the moving reflection, the dot under the current section and the light and dark colours.</li>
+<li><b>JavaScript:</b> measures how close your finger or mouse is to each button, then enlarges and lifts the nearest ones.</li>
+</ul>
+<p class="meta">Try it: slide your finger or mouse along the dock. The movement is turned off if your device is set to reduce motion.</p></details>
+<footer class="lux">
     <p>All information on this website is taken from the official NIT Raipur website and WhatsApp groups.</p>
     <div class="lux-rule" aria-hidden="true"></div>
     <div>Special thanks to<strong>Team Sahyog</strong><a class="lux-btn" href="https://drive.google.com/drive/folders/1t_Wds4Um97fOPz4JEpFNry31DZ7-z8F-" target="_blank" rel="noopener">Open the Sahyog Drive</a></div>
@@ -1010,11 +1018,13 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 </div>
 
 <a id="rep" class="credit" style="display:none;text-align:center;margin-bottom:90px">Report a problem in this section</a>
-<div id="ob" hidden><form class="panel" id="obf"><b>Set up your Home</b><div class="meta">No login. This stays on your phone.</div>
-<label for="ob_n">Name (optional)</label><input id="ob_n" maxlength="30" placeholder="What should we call you?"><label for="ob_b">Branch</label><select id="ob_b"></select>
-<label for="ob_y">Year</label><select id="ob_y"><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option></select>
-<label for="ob_s">Semester</label><select id="ob_s"></select>
-<div class="hx" style="margin:12px 0 0"><button type="button" id="ob_go">Save</button><button type="button" id="ob_x">Skip</button></div></form></div>
+<div id="ob" hidden role="dialog" aria-modal="true" aria-label="Log in to Student Corner"><form class="panel" id="obf">
+<div class="lg-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5 M22 9v6"/></svg><img src="icon-192.png" alt="" onerror="this.remove()"></div>
+<b class="lg-title">Student Corner</b><div class="meta">Your details stay on this phone.</div>
+<label for="ob_n">Name</label><input id="ob_n" maxlength="30" required autocomplete="name">
+<label for="ob_b">Branch</label><select id="ob_b" required></select>
+<label for="ob_s">Semester</label><select id="ob_s" required><option value="">Select semester</option><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Semester 3</option><option value="4">Semester 4</option><option value="5">Semester 5</option><option value="6">Semester 6</option><option value="7">Semester 7</option><option value="8">Semester 8</option></select>
+<button type="submit" id="ob_go" class="main">Log in</button><button type="button" id="ob_x">Cancel</button></form></div>
 <nav id="bnav" aria-label="Main navigation">
   <button data-z="home" class="on"><span data-i="home" style="display:grid"></span>Home</button>
   <button data-z="z-academic"><span data-i="book" style="display:grid"></span>Study</button>
@@ -2786,7 +2796,7 @@ function scDashRender(){
   var rec=recents(),favs=getJSON("sc_favs",[]);
   root.innerHTML=
     '<div class="sc-dash-head"><div><h2>My Student Dashboard</h2><p>Your academics, study space and daily priorities.</p></div><span class="chip">PERSONAL SPACE</span></div>'+
-    '<div class="card sc-dash-profile"><span class="sc-dash-kicker">STUDENT CORNER · MY CAMPUS SPACE</span><h3>'+(me.n?esc(me.n):"Welcome to Student Corner")+'</h3><p>'+esc(branch)+' · '+esc(year)+' · '+esc(semester)+'</p><button type="button" data-sc-profile="1">'+(me.n?"Edit my profile":"Set up my profile")+'</button></div>'+
+    '<div class="card sc-dash-profile"><span class="sc-dash-kicker">STUDENT CORNER · MY CAMPUS SPACE</span><h3>'+(me.n?esc(me.n):"Welcome to Student Corner")+'</h3><p>'+esc(branch)+' · '+esc(year)+' · '+esc(semester)+'</p><button type="button" data-sc-profile="1">'+(me.n?"Edit my profile":"Log in")+'</button></div>'+
     '<div class="sc-dash-grid">'+
       '<div class="sc-dash-stat"><span class="sc-dash-icon">🎓</span><b>'+esc(year)+'</b><small>Academic year</small></div>'+
       '<div class="sc-dash-stat"><span class="sc-dash-icon">📚</span><b>'+esc(semester.replace("Semester ","Sem "))+'</b><small>Current semester</small></div>'+
@@ -2846,20 +2856,18 @@ $("today").onclick=function(e){var m=e.target.getAttribute("data-m");if(!m)retur
   if(L[x.ek]===m)delete L[x.ek];else L[x.ek]=m;asave();moreHome(true)};
 $("exam").onchange=function(e){var v=e.target.value;if(v==="*"){tab(4);$("nreset").click();e.target.value=""}else if(v){tab(4);if(![].some.call($("ns").options,function(o){return o.value===v}))$("ns").add(new Option(v,v));$("ns").value=v;nrender()}};
 $("exam").onclick=function(e){if(e.target.getAttribute("data-py"))tab(3)};
-function openOb(){var me=getJSON("sc_me",{});$("ob_b").innerHTML=K_BR.map(function(b,i){return'<option value="'+i+'">'+esc(b[0])+'</option>'}).join("");
-  $("ob_n").value=me.n||"";$("ob_b").value=me.b||0;$("ob_y").value=me.y||1;obSem(me.s);$("ob").hidden=false}
-function obSem(v){var y=+$("ob_y").value,a=y*2-1,m=new Date().getMonth();$("ob_s").innerHTML=[a,a+1].map(function(n){return'<option value="'+n+'">Semester '+n+'</option>'}).join("");$("ob_s").value=(v===a||v===a+1)?v:a+((m>=11||m<5)?1:0)}
-$("ob_y").onchange=function(){obSem()};
+function openOb(){var me=getJSON("sc_me",{});$("ob_b").innerHTML='<option value="">Select branch</option>'+K_BR.map(function(b,i){return'<option value="'+i+'">'+esc(b[0])+'</option>'}).join("");
+  $("ob_n").value=me.n||"";$("ob_b").value=me.n?me.b:"";$("ob_s").value=me.n?me.s:"";$("ob_go").textContent=me.n?"Save":"Log in";$("ob_x").hidden=!me.n;$("ob").hidden=false}
 /* theory subjects for the saved branch and semester */
 function mySubs(me){if(!me.y)return[];var old=KS.b;KS.b=me.b||0;var rows=kbase(me.s||KS.sem);KS.b=old;
   return rows.filter(function(r){return!/\bLab\b|Workshop|NCC|Discipline|Value Education|your branch course/i.test(r[0])}).map(function(r){return r[0].replace(/ \(Basic Engg.*\)$/,"")})}
 function nkey(n){return n.toLowerCase().replace(/[-\s]+/g," ").trim()}
-$("ob_x").onclick=function(){if(!getJSON("sc_me",null))ss("sc_me","{}");$("ob").hidden=true};
-$("obf").onsubmit=function(e){e.preventDefault();$("ob_go").onclick()};
-$("ob_go").onclick=function(){var b=+$("ob_b").value,y=+$("ob_y").value,sm=+$("ob_s").value;
-  ss("sc_me",JSON.stringify({n:$("ob_n").value.trim(),b:b,y:y,s:sm}));
-  AT.b=b;AT.y=y;AT.s=(sm-1)%2;asave();KS.b=b;KS.sem=sm;ksave();krender();arender();$("ob").hidden=true;moreHome(true)};
-if(getJSON("sc_me",null)===null)openOb();
+$("ob_x").onclick=function(){$("ob").hidden=true};
+$("obf").onsubmit=function(e){e.preventDefault();var name=$("ob_n").value.trim();if(!name){$("ob_n").value="";this.reportValidity();return}var sm=+$("ob_s").value,b=+$("ob_b").value,y=Math.ceil(sm/2);
+  ss("sc_me",JSON.stringify({n:name,b:+$("ob_b").value,y:Math.ceil(sm/2),s:sm}));
+
+  AT.b=b;AT.y=y;AT.s=(sm-1)%2;asave();KS.b=b;KS.sem=sm;ksave();krender();arender();$("ob").hidden=true;moreHome(true);document.dispatchEvent(new Event("sc-login"))};
+if(!getJSON("sc_me",{}).n)openOb();
 function idb(mode,fn){return new Promise(function(ok,no){var q=indexedDB.open("sc_files",1);q.onupgradeneeded=function(){q.result.createObjectStore("f",{keyPath:"u"})};q.onerror=no;
   q.onsuccess=function(){var t=q.result.transaction("f",mode),r=fn(t.objectStore("f"));t.oncomplete=function(){ok(r.result)};t.onerror=t.onabort=no}})}
 var offUrls=[];
@@ -2931,8 +2939,9 @@ tab(0,true);
  function key(e){if(e.key==="Escape")close()}
  back.addEventListener("click",function(e){if(e.target===back||e.target.tagName==="BUTTON")close()});
  document.addEventListener("keydown",key);
- document.body.appendChild(back);
- back.querySelector("button").focus();
+ function show(){document.body.appendChild(back);back.querySelector("button").focus()}
+ var me=null;try{me=JSON.parse(localStorage.getItem("sc_me"))}catch(x){}
+ if(me&&me.n)show();else document.addEventListener("sc-login",show,{once:true});
 })();
 
 })();
@@ -3097,20 +3106,6 @@ html body #hv #fav>[data-f="edit"]::before{content:none}
 html body #hv #cont a.pill{display:block;width:100%;padding:15px 16px;border-radius:16px;font-weight:700}
 </style>
 <style id="setup-refresh">
-html body #ob{align-items:flex-end;padding:0;background:rgba(5,8,20,.72);backdrop-filter:blur(6px)}
-html body #ob #obf{width:100%;max-width:460px;max-height:94%;overflow:auto;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-content:start;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;border:1px solid var(--line);background:var(--card);box-shadow:0 -18px 50px rgba(0,0,0,.45)}
-html body #obf>b{grid-column:1/-1;margin:0 -20px;padding:22px 20px 2px;font-size:1.5rem;letter-spacing:-.02em;color:#fff!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(135deg,#1e3a8a,#2563eb)!important}
-html body #obf>.meta{grid-column:1/-1;margin:0 -20px 6px;padding:0 20px 18px;color:#dbeafe;background:linear-gradient(135deg,#1e3a8a,#2563eb)}
-html body #obf>:is(label,input,select){grid-column:1/-1}
-html body #obf>label{margin:12px 0 6px;font-size:.82rem;font-weight:700}
-html body #obf>:is(input,select){width:100%;min-width:0;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg)}
-html body #obf>:is(input,select):focus{outline:3px solid #60a5fa;outline-offset:1px}
-html body #obf>[for="ob_y"]{grid-column:1;grid-row:7}html body #obf>#ob_y{grid-column:1;grid-row:8}
-html body #obf>[for="ob_s"]{grid-column:2;grid-row:7}html body #obf>#ob_s{grid-column:2;grid-row:8}
-html body #obf>.hx{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:20px!important}
-html body #obf #ob_go{width:100%;min-height:52px;margin:0;border:0;border-radius:16px;background:#fbbf24;color:#172554!important;font-weight:800;font-size:1.05rem}
-html body #obf #ob_x{width:100%;margin:0;border:0;background:none;color:var(--muted)!important}
-@media (min-width:600px){html body #ob{align-items:center;padding:16px}html body #ob #obf{border-radius:28px}}
 </style>
 <style id="lower-home-refresh">
 html body #hv :is(#recent,#news,#bk){margin:0 0 22px;gap:10px}
@@ -3135,7 +3130,7 @@ html body #hero{background:radial-gradient(circle at 90% 0,#c026d3aa,transparent
 html body #hv .h{font-size:1.1rem;background:linear-gradient(90deg,#60a5fa,#c084fc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important}
 html body #hv #exam>.card{background:radial-gradient(circle at 100% 0,#f472b699,transparent 55%),linear-gradient(135deg,#312e81,#6d28d9)!important;box-shadow:0 16px 38px #7c3aed66}
 html body #hv #exam>.card>b{font-size:4rem;color:#fde68a!important;text-shadow:0 0 26px #fbbf24aa}
-html body #hv #exam>button,html body #obf #ob_go,html body #hv #bk>#bk_save{background:linear-gradient(90deg,#6366f1,#d946ef)!important;color:#fff!important;border:0;box-shadow:0 8px 22px #a855f766}
+html body #hv #exam>button,html body #hv #bk>#bk_save{background:linear-gradient(90deg,#6366f1,#d946ef)!important;color:#fff!important;border:0;box-shadow:0 8px 22px #a855f766}
 html body #hv :is(#fav>button,#recent>button,#news>.card,#bk:not([hidden]),#today .card,#cont a.pill){border:1.5px solid transparent!important;border-radius:20px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#60a5fa88,#c084fc88,#f472b688) border-box!important;box-shadow:0 8px 24px #6366f12e}
 html body #hv :is(#fav>button,#recent>button):active{transform:scale(.97)}
 html body #hv #news>button{border-radius:999px;background:linear-gradient(90deg,#6366f133,#d946ef33)}
@@ -3434,5 +3429,74 @@ html:root body #bnav #bn-market [data-i] svg{width:18px;height:18px;color:#08080
 <script>
 (function(){var m=document.getElementById('bn-market');if(!m)return;m.onclick=function(){var t=document.querySelector('.fc[data-go="13"]');if(t)t.click();document.querySelectorAll('#bnav button').forEach(function(b){b.className=b===m?'on':''})}})();
 </script>
+<style>
+/* ---- magnetic glass dock ---- */
+html:root body #bnav{background:radial-gradient(90px 70px at var(--mx,50%) 0,rgba(255,255,255,.28),transparent),color-mix(in srgb,var(--card) 62%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid color-mix(in srgb,var(--text) 16%,transparent)!important;border-radius:28px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 32px rgba(0,0,0,.25)!important;touch-action:none}
+html:root body #bnav button{position:relative;transform-origin:50% 100%;transform:translateY(var(--y,0px)) scale(var(--s,1));transition:transform .18s ease-out,background .2s;padding-bottom:11px!important}
+html:root body #bnav button.on::after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}
+@media (prefers-reduced-motion:reduce){html:root body #bnav button{transform:none;transition:none}}
+</style>
+<script>
+(function(){var d=document.getElementById('bnav');if(!d)return;var still=matchMedia('(prefers-reduced-motion:reduce)');
+var items=d.querySelectorAll('button');
+function move(e){if(still.matches)return;var r=d.getBoundingClientRect();d.style.setProperty('--mx',(e.clientX-r.left)+'px');
+items.forEach(function(b){var c=r.left+b.offsetLeft+b.offsetWidth/2,n=Math.max(0,1-Math.abs(e.clientX-c)/100);b.style.setProperty('--s',1+n*.18);b.style.setProperty('--y',-n*8+'px')})}
+function reset(){d.style.removeProperty('--mx');items.forEach(function(b){b.style.removeProperty('--s');b.style.removeProperty('--y')})}
+d.addEventListener('pointermove',move);d.addEventListener('pointerdown',move);
+['pointerleave','pointercancel','pointerup'].forEach(function(n){d.addEventListener(n,function(e){if(n!=='pointerup'||e.pointerType!=='mouse')reset()})});
+})();
+</script>
+<style>
+/* ---- login ---- */
+html:root body #ob{position:fixed;inset:0;z-index:100;overflow:auto;display:flex;padding:20px;background:var(--bg)}
+html:root body #ob[hidden]{display:none}
+html:root body #obf{margin:auto;width:min(360px,100%);max-height:none;text-align:center;animation:lgIn .5s ease-out}
+#obf label{text-align:left;margin-top:12px}#obf button{width:100%;margin-top:14px}#obf #ob_x{margin-top:8px}#obf [hidden]{display:none}
+.lg-logo{position:relative;width:88px;height:88px;margin:4px auto 12px;display:grid;place-items:center;border-radius:24px;background:var(--chip);animation:lgFloat 3s ease-in-out infinite}
+.lg-logo svg{width:52px;height:52px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lg-logo img{position:absolute;inset:0;width:100%;height:100%;border-radius:24px}
+.lg-title{display:block;font-size:1.4rem}
+@keyframes lgIn{from{opacity:0;transform:translateY(24px)}}
+@keyframes lgFloat{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){#obf,.lg-logo{animation:none!important}}
+</style>
+<style>
+/* ---- side dock ---- */
+#sdk-t{position:fixed;left:0;top:45%;z-index:39;width:28px;height:52px;padding:0;border-radius:0 16px 16px 0;background:var(--card);color:var(--accent);font-size:1.3rem}
+#sdk{position:fixed;left:8px;top:50%;z-index:45;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px;max-height:calc(100% - 120px);overflow-y:auto;border-radius:32px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 75%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(0,0,0,.3);transform:translate(-130%,-50%);visibility:hidden;transition:transform .25s,visibility .25s}
+#sdk.open{transform:translate(0,-50%);visibility:visible}
+html:root body #sdk button{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--chip);color:var(--text);transition:transform .15s}
+html:root body #sdk button:hover{transform:scale(1.12)}
+html:root body #sdk button.on{background:var(--text);color:var(--bg)}
+#sdk svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html:root body #sdk #sdk-me{margin-top:10px;background:var(--accent);color:var(--accent-t);font-weight:800}
+@media (min-width:1040px){#sdk-t{display:none}#sdk{transform:translate(0,-50%);visibility:visible}}
+@media (prefers-reduced-motion:reduce){#sdk,#sdk button{transition:none!important}}
+</style>
+<button type="button" id="sdk-t" aria-label="Open side menu" aria-expanded="false">›</button>
+<nav id="sdk" aria-label="Quick menu"></nav>
+<script>
+(function(){var d=document.getElementById('sdk'),t=document.getElementById('sdk-t');
+function q(s){return document.querySelector(s)}
+function toggle(o){d.classList.toggle('open',o);t.setAttribute('aria-expanded',o)}
+function home(){var h=q('#bnav [data-z="home"]');if(h)h.click()}
+function add(label,icon,go){var b=document.createElement('button');b.type='button';b.title=label;b.setAttribute('aria-label',label);
+if(icon)b.innerHTML=icon.outerHTML;var w=document.createElement('div');w.className='sdk-i';var n=document.createElement('small');n.textContent={'AI Assistant':'AI','Campus Map':'Map','Attendance':'Attend','My profile':'Profile'}[label]||label;w.appendChild(b);w.appendChild(n);d.appendChild(w);b.onclick=function(){d.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b&&b.id!=='sdk-me')});toggle(false);go()};return b}
+add('Search',q('#hero .sbox svg'),function(){home();q('#gs').focus()});
+add('Home',q('#bnav [data-z="home"] svg'),home).classList.add('on');
+[[3,'PYQs'],[4,'Notes'],[9,'AI Assistant'],[5,'Campus Map'],[8,'Attendance'],[7,'Updates']].forEach(function(i){var f=q('.fc[data-go="'+i[0]+'"]');if(f)add(i[1],f.querySelector('.ic svg'),function(){f.click()})});
+var me=add('My profile',null,function(){var p=q('[data-sc-profile]');if(p)p.click()});me.id='sdk-me';
+function name(){var n='';try{n=JSON.parse(localStorage.getItem('sc_me')).n||''}catch(e){}me.textContent=n.split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase()||'?'}
+name();document.addEventListener('sc-login',name);
+t.onclick=function(e){e.stopPropagation();toggle(!d.classList.contains('open'))};
+document.addEventListener('click',function(e){if(!d.contains(e.target))toggle(false)});
+})();
+</script>
+<style>
+.sdk-i{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:48px}
+.sdk-i small{font-size:.62rem;font-weight:700;line-height:1.2;color:var(--text)}
+#sdk .sdk-i:last-child{margin-top:6px}
+html:root body #sdk #sdk-me{margin-top:0}
+</style>
 </body>
 </html>
