@@ -553,7 +553,27 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
         <a class="fc wide game" href="game.html"><span class="ic" data-i="game"></span><span><span class="tag">New</span><b>Gaming Zone</b><small>NITRR Campus Legends: run, quiz and compete</small></span><span class="go" data-i="next"></span></a>
       </div>
     </section>
-  </main>
+    <style>
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap");
+.lux{grid-column:1/-1;margin:34px 0 10px;padding:34px 20px 30px;background:#000;color:#bdbdbd;border-block:2px solid #d9b56a;box-shadow:inset 0 0 0 1px #000,inset 0 7px 0 -6px #d9b56a,inset 0 -7px 0 -6px #d9b56a;text-align:center;font-size:.9rem;line-height:1.7}
+.lux p{margin:0 auto;max-width:34ch}
+.lux a{color:#d9b56a;text-underline-offset:4px;overflow-wrap:anywhere}
+.lux-rule{width:9px;height:9px;margin:26px auto;background:#d9b56a;transform:rotate(45deg);box-shadow:-42px 42px 0 -3px #6f5a31,42px -42px 0 -3px #6f5a31}
+.lux strong{display:block;margin:2px 0 16px;font:700 2.1rem/1.25 "Playfair Display",Georgia,serif;color:#fff}
+.lux .lux-btn{display:inline-block;padding:11px 24px;border:1px solid #d9b56a;text-decoration:none;transition:background .2s,color .2s}
+.lux .lux-btn:hover{background:#d9b56a;color:#000}
+.lux .lux-name{display:block;margin-top:6px;font:700 clamp(1.2rem,6.4vw,1.9rem)/1.3 "Playfair Display",Georgia,serif;letter-spacing:.12em;text-decoration:none}
+.lux a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  </style>
+  <footer class="lux">
+    <p>All information on this website is taken from the official NIT Raipur website and WhatsApp groups.</p>
+    <div class="lux-rule" aria-hidden="true"></div>
+    <div>Special thanks to<strong>Team Sahyog</strong><a class="lux-btn" href="https://drive.google.com/drive/folders/1t_Wds4Um97fOPz4JEpFNry31DZ7-z8F-" target="_blank" rel="noopener">Open the Sahyog Drive</a></div>
+    <div class="lux-rule" aria-hidden="true"></div>
+    <p>For any issue or to request removal of any content, contact <a href="mailto:famaryan7777@gmail.com">famaryan7777@gmail.com</a></p>
+    <div style="margin-top:26px">Made by<a class="lux-name" href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">ARYAN TRIPATHI</a></div>
+  </footer>
+</main>
   <div id="sv" style="display:none">
   <div class="panel">
     <label for="sd_mine">Your admission year</label><select id="sd_mine"><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option></select>
@@ -938,10 +958,7 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
     <div class="panel"><b>Contribute &amp; feedback</b><div class="meta">Help us keep this site useful</div><div id="u_help" style="margin-top:10px"></div></div>
     <div class="panel"><b>Add to home screen</b><div class="meta">Open this site like an app</div><div id="u_install"></div></div>
   </div>
-  <p class="credit">All information on this website is taken from the official NIT Raipur website and WhatsApp groups.</p>
-  <p class="credit">Special thanks to <b>Team Sahyog</b>. <a href="https://drive.google.com/drive/folders/1t_Wds4Um97fOPz4JEpFNry31DZ7-z8F-" target="_blank" rel="noopener">Open the Sahyog Drive</a></p>
-  <p class="credit">For any issue or to request removal of any content, contact <a href="mailto:famaryan7777@gmail.com">famaryan7777@gmail.com</a></p>
-  <footer class="credit" style="margin-top:4px">MADE BY <a href="https://www.linkedin.com/in/aryan-tripathi-b50457398?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener"><b>ARYAN TRIPATHI</b></a></footer>
+
 </div>
 
 <a id="rep" class="credit" style="display:none;text-align:center;margin-bottom:90px">Report a problem in this section</a>
@@ -2649,7 +2666,7 @@ function setNav(z){
   if(cur!==0)return;
   curZone=z;var home=z==="home",r=recents().filter(function(n){return TITLES[n]}),el=$("recent");
   ["z-academic","z-perf","z-campus","z-community"].forEach(function(id){$(id).style.display=z===id?"":"none"});
-  homeExtras(home);
+  homeExtras(home);var lux=document.querySelector("footer.lux");if(lux)lux.style.display=home?"":"none";
   $("hero").style.display=home?"":"none";
   el.hidden=!home||!r.length;
   el.innerHTML='<b>Recently used</b>'+r.map(function(n){return'<button type="button" data-r="'+n+'">'+TITLES[n].replace("&","&amp;")+'</button>'}).join("");
@@ -2968,6 +2985,52 @@ html body #hv :is(#fav>button,#recent>button,#news>.card,#bk:not([hidden]),#toda
 html body #hv :is(#fav>button,#recent>button):active{transform:scale(.97)}
 html body #hv #news>button{border-radius:999px;background:linear-gradient(90deg,#6366f133,#d946ef33)}
 @media (prefers-reduced-motion:no-preference){html body #hv #exam>.card{background-size:160% 160%!important;animation:fancyflow 9s ease-in-out infinite alternate}@keyframes fancyflow{to{background-position:100% 100%}}}
+</style>
+<style id="section-themes">
+html body:has(#bnav button.on[data-z="z-academic"]){--accent:#8b5cf6;--chip:color-mix(in srgb,#8b5cf6 16%,transparent);--chipt:#8b5cf6;background:repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,#8b5cf6 18%,transparent) 29px 30px),var(--bg)}
+html body #z-academic :is(.card,.panel){border-radius:4px 18px 18px 4px;border-left:6px solid #8b5cf6}
+html body:has(#bnav button.on[data-z="z-perf"]){--accent:#10b981;--chip:color-mix(in srgb,#10b981 16%,transparent);--chipt:#10b981;background:linear-gradient(color-mix(in srgb,#10b981 14%,transparent) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,color-mix(in srgb,#10b981 14%,transparent) 1px,transparent 1px) 0 0/26px 26px,var(--bg)}
+html body #z-perf :is(.card,.panel){border-radius:8px;border:1px solid #10b981;box-shadow:4px 4px 0 color-mix(in srgb,#10b981 35%,transparent)}
+html body:has(#bnav button.on[data-z="z-campus"]){--accent:#f97316;--chip:color-mix(in srgb,#f97316 16%,transparent);--chipt:#f97316;background:radial-gradient(90% 45% at 100% 0,color-mix(in srgb,#f97316 28%,transparent),transparent) no-repeat,var(--bg)}
+html body #z-campus :is(.card,.panel){border-radius:34px 34px 12px 12px;border:1px solid color-mix(in srgb,#f97316 50%,transparent)}
+html body:has(#bnav button.on[data-z="z-community"]){--accent:#ec4899;--chip:color-mix(in srgb,#ec4899 16%,transparent);--chipt:#ec4899;background:radial-gradient(color-mix(in srgb,#ec4899 28%,transparent) 1px,transparent 1.5px) 0 0/20px 20px,var(--bg)}
+html body #z-community :is(.card,.panel){border-radius:28px;border:0;box-shadow:0 12px 28px color-mix(in srgb,#ec4899 22%,transparent)}
+html body #sv{--sec:#3b82f6;--c:#3b82f6;--accent:#3b82f6;--chip:color-mix(in srgb,#3b82f6 16%,transparent);--chipt:#3b82f6}
+html body:has(#sv:not([style*="none"])){background:radial-gradient(color-mix(in srgb,#3b82f6 28%,transparent) 1px,transparent 1.5px) 0 0/20px 20px,var(--bg)}
+html body #sv :is(.card,.panel){border-radius:28px;border:0;box-shadow:0 12px 28px color-mix(in srgb,#3b82f6 22%,transparent)}
+html body #fv{--sec:#10b981;--c:#10b981;--accent:#10b981;--chip:color-mix(in srgb,#10b981 16%,transparent);--chipt:#10b981}
+html body:has(#fv:not([style*="none"])){background:radial-gradient(90% 45% at 100% 0,color-mix(in srgb,#10b981 28%,transparent),transparent) no-repeat,var(--bg)}
+html body #fv :is(.card,.panel){border-radius:14px;border-top:5px solid #10b981}
+html body #cv{--sec:#d97706;--c:#d97706;--accent:#d97706;--chip:color-mix(in srgb,#d97706 16%,transparent);--chipt:#d97706}
+html body:has(#cv:not([style*="none"])){background:repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,#d97706 18%,transparent) 29px 30px),var(--bg)}
+html body #cv :is(.card,.panel){border-radius:4px 18px 18px 4px;border-left:6px solid #d97706}
+html body #nv{--sec:#8b5cf6;--c:#8b5cf6;--accent:#8b5cf6;--chip:color-mix(in srgb,#8b5cf6 16%,transparent);--chipt:#8b5cf6}
+html body:has(#nv:not([style*="none"])){background:repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,#8b5cf6 18%,transparent) 29px 30px),var(--bg)}
+html body #nv :is(.card,.panel){border-radius:16px;border:2px dashed #8b5cf6}
+html body #mv{--sec:#0d9488;--c:#0d9488;--accent:#0d9488;--chip:color-mix(in srgb,#0d9488 16%,transparent);--chipt:#0d9488}
+html body:has(#mv:not([style*="none"])){background:linear-gradient(color-mix(in srgb,#0d9488 14%,transparent) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,color-mix(in srgb,#0d9488 14%,transparent) 1px,transparent 1px) 0 0/26px 26px,var(--bg)}
+html body #mv :is(.card,.panel){border-radius:34px 34px 12px 12px;border:1px solid color-mix(in srgb,#0d9488 50%,transparent)}
+html body #kv{--sec:#db2777;--c:#db2777;--accent:#db2777;--chip:color-mix(in srgb,#db2777 16%,transparent);--chipt:#db2777}
+html body:has(#kv:not([style*="none"])){background:linear-gradient(color-mix(in srgb,#db2777 14%,transparent) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,color-mix(in srgb,#db2777 14%,transparent) 1px,transparent 1px) 0 0/26px 26px,var(--bg)}
+html body #kv :is(.card,.panel){border-radius:8px;border:1px solid #db2777;box-shadow:4px 4px 0 color-mix(in srgb,#db2777 35%,transparent)}
+html body #uv{--sec:#ef4444;--c:#ef4444;--accent:#ef4444;--chip:color-mix(in srgb,#ef4444 16%,transparent);--chipt:#ef4444}
+html body:has(#uv:not([style*="none"])){background:repeating-linear-gradient(135deg,transparent 0 18px,color-mix(in srgb,#ef4444 8%,transparent) 18px 36px),var(--bg)}
+html body #uv :is(.card,.panel){border-radius:14px;border-top:5px solid #ef4444}
+html body #av{--sec:#0284c7;--c:#0284c7;--accent:#0284c7;--chip:color-mix(in srgb,#0284c7 16%,transparent);--chipt:#0284c7}
+html body:has(#av:not([style*="none"])){background:linear-gradient(color-mix(in srgb,#0284c7 14%,transparent) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,color-mix(in srgb,#0284c7 14%,transparent) 1px,transparent 1px) 0 0/26px 26px,var(--bg)}
+html body #av :is(.card,.panel){border-radius:14px;border-top:5px solid #0284c7}
+html body #xv{--sec:#7c3aed;--c:#7c3aed;--accent:#7c3aed;--chip:color-mix(in srgb,#7c3aed 16%,transparent);--chipt:#7c3aed}
+html body:has(#xv:not([style*="none"])){background:radial-gradient(90% 45% at 100% 0,color-mix(in srgb,#7c3aed 28%,transparent),transparent) no-repeat,var(--bg)}
+html body #xv :is(.card,.panel){border-radius:28px;border:0;box-shadow:0 12px 28px color-mix(in srgb,#7c3aed 22%,transparent)}
+html body #ov{--sec:#ea580c;--c:#ea580c;--accent:#ea580c;--chip:color-mix(in srgb,#ea580c 16%,transparent);--chipt:#ea580c}
+html body:has(#ov:not([style*="none"])){background:repeating-linear-gradient(135deg,transparent 0 18px,color-mix(in srgb,#ea580c 8%,transparent) 18px 36px),var(--bg)}
+html body #ov :is(.card,.panel){border-radius:16px;border:2px dashed #ea580c}
+html body #nitv{--sec:#4f46e5;--c:#4f46e5;--accent:#4f46e5;--chip:color-mix(in srgb,#4f46e5 16%,transparent);--chipt:#4f46e5}
+html body:has(#nitv:not([style*="none"])){background:radial-gradient(90% 45% at 100% 0,color-mix(in srgb,#4f46e5 28%,transparent),transparent) no-repeat,var(--bg)}
+html body #nitv :is(.card,.panel){border-radius:34px 34px 12px 12px;border:1px solid color-mix(in srgb,#4f46e5 50%,transparent)}
+html body #rv{--sec:#64748b;--c:#64748b;--accent:#64748b;--chip:color-mix(in srgb,#64748b 16%,transparent);--chipt:#64748b}
+html body:has(#rv:not([style*="none"])){background:repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,#64748b 18%,transparent) 29px 30px),var(--bg)}
+html body #rv :is(.card,.panel){border-radius:4px 18px 18px 4px;border-left:6px solid #64748b}
 </style>
 </body>
 </html>
