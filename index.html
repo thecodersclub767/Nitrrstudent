@@ -2017,7 +2017,7 @@ function cbMd(t){
 var cbMT=0;
 function cbMath(el,live){
   if(!window.renderMathInElement)return;
-  var now=Date.now();if(live&&now-cbMT<700)return;cbMT=now;
+  var now=Date.now();if(live&&CB.busy&&now-cbMT<700)return;cbMT=now;
   try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}],throwOnError:false,ignoredTags:["script","style","pre","code"]})}catch(e){}
 }
 window.addEventListener("load",function(){try{cbDraw()}catch(e){}});
