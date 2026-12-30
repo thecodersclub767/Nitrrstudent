@@ -1092,9 +1092,11 @@ v.onclick=function(){v.remove()};setTimeout(function(){v.remove()},6100)})();
     <div class="aiw-comp">
       <div class="meta" id="cb_info"></div>
       <div class="aiqs" id="cb_q"></div>
+      <div id="cb_prev" hidden style="display:none;align-items:center;gap:8px;margin-bottom:8px"><img alt="Selected photo" style="width:56px;height:56px;object-fit:cover;border-radius:10px"><span class="meta">Photo attached</span><button type="button" id="cb_imgx">Remove photo</button></div>
       <div class="aiw-box">
         <textarea id="cb_t" rows="1" placeholder="Ask any engineering question…" aria-label="Message"></textarea>
         <div class="aiw-btns">
+          <input type="file" id="cb_img" accept="image/*" hidden><button type="button" class="aiw-ic" id="cb_imgbtn" aria-label="Add photo of a question" title="Add photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
           <button class="aiw-ic" id="aiw_mic" hidden aria-label="Voice input" title="Voice input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
           <button class="aisend" id="cb_send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
           <button class="aistop" id="cb_stop" style="display:none">Stop</button>
@@ -2216,7 +2218,7 @@ function cbSend(text,id,skipCache){
   var out="",err="";
   CB.ctl=new AbortController();
   fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},signal:CB.ctl.signal,
-    body:JSON.stringify({subject:CB.subj===GEN?"":CB.subj,papers:ps.map(function(r){return{title:r[0]+" "+r[1]+" "+r[3],url:aiAbs(r[7])}}),messages:hist})})
+    body:JSON.stringify({image:id?undefined:CB.img||undefined,subject:CB.subj===GEN?"":CB.subj,papers:ps.map(function(r){return{title:r[0]+" "+r[1]+" "+r[3],url:aiAbs(r[7])}}),messages:hist})})
   .then(function(r){
     if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){throw new Error(j.error||("Error "+r.status))});
     if(!r.body||!r.body.getReader)return r.text().then(function(x){out=x;am.t=out});
@@ -2260,13 +2262,36 @@ function cbInit(){
   $("cb_q").innerHTML=CBQ.map(function(q){return '<button class="aiqb" data-q="'+q[0]+'">'+esc(q[1])+"</button>"}).join("");
   $("cb_q").onclick=function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b)return;var id=b.getAttribute("data-q"),q=CBQ.filter(function(x){return x[0]===id})[0];if(q)cbSend(q[2],id)};
   $("cb_s").onchange=function(){if(CB.busy&&CB.ctl)CB.ctl.abort();CB.subj=this.value;ss("sc_cbs",CB.subj);CB.msgs=[];CB.busy=false;cbInfo();cbDraw()};
-  $("cb_send").onclick=function(){var t=$("cb_t").value;$("cb_t").value="";cbSend(t)};
+  $("cb_send").onclick=function(){var t=$("cb_t").value;$("cb_t").value="";if(!t.trim()&&CB.img)t="Solve the question in this photo.";cbSend(t)};
   $("cb_stop").onclick=function(){if(CB.ctl)CB.ctl.abort()};
   $("cb_t").onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("cb_send").click()}};
   $("cb_clear").onclick=function(){if(CB.ctl)CB.ctl.abort();CB.msgs=[];CB.busy=false;cbDraw()};
   cbInfo();cbDraw();
 }
 cbInit();
+
+function cbSetImg(img,url){
+  CB.img=img;var p=$("cb_prev");p.hidden=!img;p.style.display=img?"flex":"none";
+  if(img)p.querySelector("img").src=url;else $("cb_img").value="";
+}
+function cbPickImg(file){
+  if(!file)return;
+  var url=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){
+    var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");
+    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    var d=c.toDataURL("image/jpeg",0.8);URL.revokeObjectURL(url);
+    cbSetImg({mimeType:"image/jpeg",data:d.split(",")[1]},d);
+  };
+  im.onerror=function(){URL.revokeObjectURL(url);cbSetImg(null);alert("This photo could not be opened. Try a JPG or PNG.")};
+  im.src=url;
+}
+$("cb_imgbtn").onclick=function(){$("cb_img").click()};
+$("cb_img").onchange=function(){cbPickImg(this.files[0])};
+$("cb_imgx").onclick=function(){cbSetImg(null)};
+$("cb_clear").addEventListener("click",function(){cbSetImg(null)});
+$("cb_s").addEventListener("change",function(){cbSetImg(null)});
 
 /* ---- Student Corner AI workspace: modes, history, voice, full-screen UI (the AI backend call above is unchanged) ---- */
 var AIW_LOGO='<span class="aiw-logo sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span>';
