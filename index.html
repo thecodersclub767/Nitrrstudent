@@ -450,6 +450,24 @@ label{text-transform:none!important;letter-spacing:0!important;font-weight:600!i
 @media (prefers-reduced-motion:reduce){#aiw *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .aiw-launch{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .aiw-launch .row{display:flex;align-items:center;gap:12px}
+
+/* Additive NITRR official-updates tracker */
+#nitrr-auto-tracker{margin-top:14px}
+#nitrr-auto-tracker .up-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#nitrr-auto-tracker h3{margin:3px 0 8px}
+#nitrr-update-list{margin-top:12px}
+.nitrr-update-card{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;margin:9px 0}
+.nitrr-update-card .top{align-items:flex-start}
+.nitrr-update-card .nm{overflow-wrap:anywhere}
+.nitrr-update-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nitrr-update-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-weight:650}
+.nitrr-update-actions a.primary{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.nitrr-new{font-size:.72rem;background:#dcfce7;color:#166534;border-radius:999px;padding:3px 8px;font-weight:750}
+.nitrr-official{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.nitrr-pinned{border-color:var(--accent)}
+.nitrr-empty{padding:16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+@media(max-width:520px){#nitrr-auto-tracker .grid{grid-template-columns:1fr}.nitrr-update-actions a{flex:1}}
+
 </style>
 <style>#nitv table{border-collapse:collapse;width:100%;font-size:.85rem;margin:8px 0}#nitv th,#nitv td{border:1px solid var(--line);padding:6px;text-align:left}#nitv summary{cursor:pointer}#nitv li{margin:5px 0}#nitv a{color:var(--accent)}</style>
 <style>
@@ -1064,7 +1082,25 @@ v.onclick=function(){v.remove()};setTimeout(function(){v.remove()},6100)})();
     <nav class="up-filter" aria-label="Filter update sections">
       <button type="button" class="on" data-uf="all">All updates</button><button type="button" data-uf="notice">Notices</button><button type="button" data-uf="calendar">Calendar</button><button type="button" data-uf="event">Events &amp; clubs</button><button type="button" data-uf="help">Student help</button>
     </nav>
-    <div class="up-section" data-upanel="notice"><div class="up-heading"><div><span class="up-kicker">LATEST FROM STUDENT CORNER</span><h3>Notices &amp; updates</h3></div><span class="up-count" id="u_notice_label">Latest</span></div><div id="u_notices"></div></div>
+    <div class="up-section" data-upanel="notice"><div class="up-heading"><div><span class="up-kicker">LATEST FROM STUDENT CORNER</span><h3>Notices &amp; updates</h3></div><span class="up-count" id="u_notice_label">Latest</span></div><div id="u_notices"></div>
+      <section id="nitrr-auto-tracker" class="panel" aria-labelledby="nitrr-auto-title">
+        <div class="up-heading"><div><span class="up-kicker">OFFICIAL NIT RAIPUR FEED</span><h3 id="nitrr-auto-title">Automatic Institute Updates</h3></div><span class="chip" id="nitrr-feed-status">Loading…</span></div>
+        <p class="meta">Collected from official NIT Raipur pages. Publication dates are shown only when the institute provides them; detection time is recorded separately.</p>
+        <div class="grid">
+          <div><label for="nitrr-update-search">Search official updates</label><input id="nitrr-update-search" type="search" placeholder="Search title or category"></div>
+          <div><label for="nitrr-update-category">Category</label><select id="nitrr-update-category"><option value="All Updates">All Updates</option><option>Examination</option><option>Academic</option><option>Results</option><option>Registration / MIS</option><option>Scholarships</option><option>Admissions</option><option>Internships</option><option>Events</option><option>Important Notices</option><option>Other Updates</option></select></div>
+          <div><label for="nitrr-update-sort">Sort by</label><select id="nitrr-update-sort"><option value="latest">Latest detected</option><option value="published">Publication date (newest)</option><option value="title">Title (A–Z)</option></select></div>
+        </div>
+        <div class="bar"><span id="nitrr-update-count">0 official updates</span><span id="nitrr-last-checked">Last checked: —</span></div>
+        <div id="nitrr-update-error" class="meta" role="status" hidden></div>
+        <div id="nitrr-update-list" aria-live="polite"><div class="meta">Loading official updates…</div></div>
+        <details class="meta" style="margin-top:12px"><summary>Admin review &amp; moderation</summary>
+          <p>For GitHub Pages, moderation is managed safely in <code>tracker-admin.json</code> in your repository. Edit that file to pin, mark important, hide or remove an item; the workflow applies it on the next run. Uncertain items are kept in <code>updates.json</code> under <code>review_queue</code>.</p>
+          <a href="https://github.com/thecodersclub767/Nitrrstudent" target="_blank" rel="noopener">Open repository admin files</a>
+        </details>
+        <div class="meta" style="margin-top:8px">Official source indicator: links open on nitrr.ac.in. Student Corner does not claim institute endorsement.</div>
+      </section>
+    </div>
     <div class="up-section" data-upanel="calendar"><div class="up-heading"><div><span class="up-kicker">PLAN AHEAD</span><h3>Academic dates &amp; timetable</h3></div></div>
       <div class="panel" id="s27"><b>Spring 2027 at a glance</b><div class="meta">UG academic calendar, tentative. For B.Tech and B.Arch 2nd, 4th and 6th semester, B.Arch 10th, M.Sc. and MCA 2nd, 4th and 6th semester. Not for PG programmes or UG 8A/8B. Dates may change, so confirm with the official notice.</div><div id="s27_fest" style="margin-top:12px"></div><div id="s27_keys" style="margin-top:6px"></div></div>
       <div class="panel"><b>Timetable &amp; calendar resources</b><div class="meta">Class schedule, exam dates and holidays</div><div id="u_cal" style="margin-top:10px"></div></div>
@@ -3732,6 +3768,54 @@ html:root[data-fest] body:not(#_):not(#__) .panel{border-top:2px solid var(--f1)
   btn.onclick=function(){off=!off;motion();try{off?localStorage.setItem("sc_fest_off",f[0]+f[1]):localStorage.removeItem("sc_fest_off")}catch(e){}};
   motion();
 })();
+</script>
+<script>
+
+/* NIT Raipur automatic official updates feed. Additive; does not replace legacy NOTICES. */
+(function(){
+  "use strict";
+  var box=document.getElementById("nitrr-auto-tracker"); if(!box)return;
+  var $=function(id){return document.getElementById(id)};
+  var data=[], loaded=false;
+  function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function dateLabel(v){if(!v)return "Publication date not stated by source";var d=new Date(v+"T00:00:00");return isNaN(d)?"Publication date not verified":"Published "+d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+  function recent(v){if(!v)return false;var t=Date.parse(v);return Number.isFinite(t)&&(Date.now()-t)<7*86400000&&(Date.now()-t)>=0}
+  function render(){
+    var q=($("nitrr-update-search").value||"").trim().toLowerCase(),cat=$("nitrr-update-category").value,sort=$("nitrr-update-sort").value;
+    var rows=data.filter(function(x){return (!cat||cat==="All Updates"||x.category===cat)&&(!q||(x.title+" "+x.category+" "+(x.source_section||"")).toLowerCase().includes(q))});
+    rows.sort(function(a,b){if(!!a.pinned!==!!b.pinned)return a.pinned?-1:1;if(sort==="title")return a.title.localeCompare(b.title);if(sort==="published")return (b.publication_date||"").localeCompare(a.publication_date||"")||(b.detected_at||"").localeCompare(a.detected_at||"");return (b.detected_at||"").localeCompare(a.detected_at||"")});
+    $("nitrr-update-count").textContent=rows.length+" of "+data.length+" official updates";
+    if(!rows.length){$("nitrr-update-list").innerHTML='<div class="nitrr-empty">'+(loaded?"No matching official updates. Try another category or search term.":"No official updates are available yet.")+'</div>';return}
+    $("nitrr-update-list").innerHTML=rows.map(function(x){
+      var flags=x.is_new!==false&&recent(x.detected_at)?'<span class="nitrr-new">NEW</span>':"";
+      var important=(x.important?'<span class="chip">Important</span>':"")+(x.pinned?'<span class="chip">Pinned</span>':"");
+      var pinned=x.pinned?" nitrr-pinned":"";
+      var published=dateLabel(x.publication_date);
+      var detected=x.detected_at?"Detected "+new Date(x.detected_at).toLocaleString("en-IN"):"Detection date unavailable";
+      var actions='<a class="primary" href="'+esc(x.official_url)+'" target="_blank" rel="noopener noreferrer">View Notice</a>';
+      if(x.pdf_url)actions+='<a href="'+esc(x.pdf_url)+'" target="_blank" rel="noopener noreferrer">Download PDF</a>';
+      return '<article class="nitrr-update-card'+pinned+'"><div class="top"><span class="nm">'+esc(x.title)+'</span><span>'+flags+'</span></div><div class="chips"><span class="chip">'+esc(x.category||"Other Updates")+'</span>'+important+'<span class="nitrr-official">✓ Official NIT Raipur source</span></div><div class="meta">'+esc(published)+' · '+esc(detected)+'</div><div class="nitrr-update-actions">'+actions+'</div></article>';
+    }).join("");
+  }
+  function setStatus(s){$("nitrr-feed-status").textContent=s}
+  function load(){
+    setStatus("Loading…");
+    fetch("updates.json?ts="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("updates.json returned HTTP "+r.status);return r.json()}).then(function(j){
+      if(!j||!Array.isArray(j.updates))throw new Error("updates.json has an unexpected format");
+      data=j.updates.filter(function(x){return x&&x.official_url&&/^https:\/\/(www\.)?nitrr\.ac\.in\//i.test(x.official_url)&&x.status!=="hidden"&&x.status!=="removed"&&!x.removed});
+      loaded=true;setStatus("Connected");$("nitrr-update-error").hidden=true;
+      $("nitrr-last-checked").textContent="Last checked: "+(j.generated_at?new Date(j.generated_at).toLocaleString("en-IN"):"not reported");
+      render();
+    }).catch(function(e){
+      setStatus("Unavailable");$("nitrr-update-error").hidden=false;
+      $("nitrr-update-error").textContent="Could not load the automatic feed ("+e.message+"). Existing Student Corner content is unaffected. Try again later.";
+      $("nitrr-update-list").innerHTML='<div class="nitrr-empty">Official feed temporarily unavailable. Previously collected updates remain in the repository.</div>';
+    });
+  }
+  ["nitrr-update-search","nitrr-update-category","nitrr-update-sort"].forEach(function(id){$(id).addEventListener(id==="nitrr-update-search"?"input":"change",render)});
+  load();
+})();
+
 </script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "instructions": "Use item IDs or fingerprints from updates.json. hide/remove preserves history; pin/important changes display flags. For review_queue, set approve true to publish.",
+  "items": {},
+  "review": {}
+}

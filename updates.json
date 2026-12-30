@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "demo_data": true,
+  "generated_at": null,
+  "updates": [
+    {
+      "id": "demo-exam-001",
+      "title": "DEMO ONLY — Example examination notice (replace on first successful run)",
+      "publication_date": null,
+      "category": "Examination",
+      "official_url": "https://www.nitrr.ac.in/exam_notice.php",
+      "pdf_url": null,
+      "source_section": "DEMO — not a collected notice",
+      "source_page": "https://www.nitrr.ac.in/exam_notice.php",
+      "detected_at": null,
+      "fingerprint": "demo-not-a-real-notice",
+      "status": "verified",
+      "is_new": false,
+      "important": false,
+      "pinned": false
+    }
+  ],
+  "review_queue": [],
+  "source_status": {},
+  "monitoring": {
+    "interval_minutes": 30,
+    "note": "Demo placeholder only. Run the GitHub Actions workflow to replace it with collected records."
+  }
+}
