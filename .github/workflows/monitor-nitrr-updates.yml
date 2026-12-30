@@ -17,6 +17,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4
+      - name: Add missing certificate
+        run: |
+          cd "$RUNNER_TEMP"
+          openssl s_client -connect www.nitrr.ac.in:443 -servername www.nitrr.ac.in </dev/null 2>/dev/null | openssl x509 -out leaf.pem
+          URL=$(openssl x509 -in leaf.pem -noout -text | grep -oP 'CA Issuers - URI:\K\S+' | head -1)
+          curl -fsSL "$URL" -o issuer.crt
+          openssl x509 -inform DER -in issuer.crt -out issuer.pem 2>/dev/null || openssl x509 -in issuer.crt -out issuer.pem
+          openssl verify issuer.pem
+          cat "$(python -c 'import certifi; print(certifi.where())')" issuer.pem > ca.pem
+          echo "REQUESTS_CA_BUNDLE=$RUNNER_TEMP/ca.pem" >> "$GITHUB_ENV"
       - run: python -m unittest discover -s tests
       - run: python scripts/monitor_nitrr.py
       - name: Commit updated feed
