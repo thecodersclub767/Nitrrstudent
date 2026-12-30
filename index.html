@@ -3344,6 +3344,19 @@ d.appendChild(m);d.appendChild(b);c.replaceWith(d);
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
   function getPrice(x){if(x.price===0&&x.kind!=='Wanted')return 'Free';if(x.kind==='Rent')return money(x.price)+' / '+x.period;return money(x.price)}
+  function tagForm(f){var E=f.elements,post=root.querySelector('#mp-post'),view=document.createElement('div');view.className='tg-view';view.setAttribute('aria-hidden','true');f.parentNode.insertBefore(view,f);
+    var chips=document.createElement('div');chips.className='tg-chips';var cond=E.condition;cond.hidden=true;
+    Array.prototype.forEach.call(cond.options,function(o){var b=document.createElement('button');b.type='button';b.textContent=o.text;b.onclick=function(){cond.value=o.value;draw()};chips.appendChild(b)});
+    cond.parentNode.after(chips);
+    function draw(){var rent=E.kind.value==='Rent',price=E.price.value;
+      root.querySelector('#mp-period-wrap').hidden=!rent;E.kind.parentNode.hidden=rent;
+      Array.prototype.forEach.call(E.kind.options,function(o){o.hidden=o.disabled=!rent&&o.value==='Rent'});
+      post.querySelector('h3').textContent=rent?'Rent it out':E.kind.value==='Wanted'?'Ask the campus':'Tag it. Sell it.';
+      view.innerHTML='<small>'+esc(E.category.value)+' · '+esc(cond.value)+'</small><b>'+esc(E.title.value||'Your item name')+'</b><strong>'+(price===''?'₹ ?':Number(price)===0&&E.kind.value!=='Wanted'?'FREE':money(price)+(rent?' / '+E.period.value:''))+'</strong>';
+      Array.prototype.forEach.call(chips.children,function(b){b.setAttribute('aria-pressed',String(b.textContent===cond.value))})}
+    f.addEventListener('input',draw);f.addEventListener('change',draw);f.addEventListener('reset',function(){setTimeout(draw)});
+    root.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',draw)});draw();
+  }
   function render(){
     root.innerHTML='<div class="mp-hero"><div class="meta" style="font-weight:800;letter-spacing:.08em">STUDENT CORNER · CAMPUS DESK</div><h2>Campus Marketplace</h2><p>Buy, sell or rent useful items within the NIT Raipur student community.</p></div>'+
     '<div class="mp-actions" role="group" aria-label="Marketplace action">'+[['all','⌕','Browse'],['Sell','＋','Sell'],['Rent','↗','Rent']].map(function(x){return '<button type="button" class="mp-action" data-mode="'+x[0]+'" aria-pressed="'+(x[0]==='all')+'"><span style="font-size:1.35rem">'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>'+
@@ -3367,9 +3380,10 @@ d.appendChild(m);d.appendChild(b);c.replaceWith(d);
       x.secret=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,function(c){return (c^Math.random()*16>>c/4).toString(16)});
       var file=form.elements.photo&&form.elements.photo.files&&form.elements.photo.files[0];
       (file?upload(file).then(function(n){x.photo=n}):Promise.resolve()).then(function(){return fetch(API,{method:'POST',headers:{apikey:API_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x)})})
-      .then(function(r){if(!r.ok)throw new Error(r.status);try{localStorage.setItem('sc_mp_keys',JSON.stringify(keys().concat(x.secret)))}catch(e){}form.reset();root.querySelector('#mp-period-wrap').hidden=true;msg.textContent='Posted. Tap Browse to see it.';refresh()})
+      .then(function(r){if(!r.ok)return r.json().catch(function(){return{}}).then(function(d){throw new Error(r.status+': '+[d.code,d.message].filter(Boolean).join(' '))});try{localStorage.setItem('sc_mp_keys',JSON.stringify(keys().concat(x.secret)))}catch(e){}form.reset();root.querySelector('#mp-period-wrap').hidden=true;msg.textContent='Posted. Tap Browse to see it.';refresh()})
       .catch(function(err){msg.textContent='Could not submit ('+err.message+'). Check your connection and try again.'})
       .then(function(){btn.disabled=false});};
+    tagForm(form);
     renderResults();
   }
   function renderResults(){var box=root.querySelector('#mp-results');if(!box)return;if(state!=='ready'){box.innerHTML='<div class="mp-empty">'+(state==='loading'?'Loading listings…':'Could not load listings. Check your connection and tap Browse to retry.')+'</div>';return}var all=rows;var filtered=all.filter(function(x){return (mode==='all'||mode==='All'||x.kind===mode||(mode==='Free'&&x.price===0&&x.kind!=='Wanted')||(mode==='Sem'&&x.sem_sale))&& (cat==='All'||x.category===cat)&&(!search||[x.title,x.category,x.description].join(' ').toLowerCase().includes(search.toLowerCase()))});
@@ -3501,6 +3515,18 @@ document.addEventListener('click',function(e){if(!d.contains(e.target))toggle(fa
 .sdk-i small{font-size:.62rem;font-weight:700;line-height:1.2;color:var(--text)}
 #sdk .sdk-i:last-child{margin-top:6px}
 html:root body #sdk #sdk-me{margin-top:0}
+</style>
+<style>
+/* ---- post form: price tag ---- */
+#mp-post[hidden],#mp-post [hidden]{display:none!important}
+html:root body #mp-post{border:2px dashed var(--accent)!important;background:radial-gradient(circle at 50% 18px,var(--bg) 9px,var(--accent) 10px 12px,transparent 13px),linear-gradient(160deg,var(--chip),var(--card) 45%)!important;padding-top:44px!important}
+#mp-post h3{text-align:center;font-size:1.5rem}
+.tg-view{position:relative;margin:16px 0;padding:18px 20px 18px 34px;border-radius:14px;background:linear-gradient(120deg,#ffd76a,#ff9f6e);color:#231400;transform:rotate(-1.5deg);box-shadow:0 10px 24px rgba(0,0,0,.3);overflow-wrap:anywhere}
+.tg-view::before{content:"";position:absolute;left:12px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--card)}
+.tg-view small,.tg-view b,.tg-view strong{display:block}.tg-view b{font-size:1.15rem}.tg-view strong{font-size:2rem}
+.tg-chips{display:flex;flex-wrap:wrap;gap:8px}
+html:root body .tg-chips button{width:auto;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+html:root body .tg-chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-t)}
 </style>
 </body>
 </html>
