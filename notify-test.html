@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification test</title>
+<body style="font:18px/1.5 system-ui;padding:20px">
+<button id="b" style="width:100%;padding:18px;font-size:18px">Show test notification</button>
+<pre id="o" style="white-space:pre-wrap"></pre>
+<script>
+var o=document.getElementById("o");function log(x){o.textContent+=x+"\n"}
+document.getElementById("b").onclick=async function(){
+  o.textContent="";
+  try{
+    var p=await Notification.requestPermission();log("Permission: "+p);if(p!=="granted")return;
+    var r=await navigator.serviceWorker.register("push/onesignal/OneSignalSDKWorker.js",{scope:"push/onesignal/"});
+    log("Worker registered");
+    for(var i=0;i<50&&!r.active;i++)await new Promise(function(f){setTimeout(f,200)});
+    log("Worker active: "+!!r.active);
+    log("Push subscription: "+!!(await r.pushManager.getSubscription()));
+    await r.showNotification("Student Corner test",{body:"Your phone can show alerts."});
+    log("Notification requested");
+  }catch(e){log("Error: "+e.message)}
+};
+</script>
