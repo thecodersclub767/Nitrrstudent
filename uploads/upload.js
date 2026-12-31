@@ -13,7 +13,7 @@ function choose(k) {
   msg.textContent = '';
 }
 document.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => choose(b.dataset.kind));
-const isCollege = v => /^[^@\s]+@nitrr\.ac\.in$/i.test(v);
+const isCollege = v => /^[^@\s]+@([a-z0-9-]+\.)*nitrr\.ac\.in$/i.test(v);
 async function refresh() {
   const user = db && (await db.auth.getSession()).data.session?.user;
   signedIn = Boolean(user && isCollege(user.email));
