@@ -1,0 +1,110 @@
+/**
+ * Template Name: Avilon - v4.8.1
+ * Template URL: https://bootstrapmade.com/avilon-bootstrap-landing-page-template/
+ * Author: BootstrapMade.com
+ * License: https://bootstrapmade.com/license/
+ */
+/**
+ * Animation on scroll
+ */
+window.addEventListener('load', () => {
+  AOS.init({
+    duration: 1000,
+    easing: 'ease-in-out',
+    once: true,
+    mirror: false,
+  });
+});
+
+// New Page
+// Hide all elements with class="containerTab", except for the one that matches the clickable grid column
+function openTab() {
+  let i, x;
+  x = document.getElementsByClassName('containerTab');
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = 'none';
+  }
+  document.getElementById('b1').style.display = 'block';
+}
+
+//This alert is not valid, all the floors are working perfectly
+function alerty() {
+  alert('This Feature Will Be Available After 1-2 Week ! Have Patience...');
+}
+
+let grounds1 = document.getElementById('grounds1');
+let grounds2 = document.getElementById('grounds2');
+let firstt1 = document.getElementById('firstt1');
+let firstt2 = document.getElementById('firstt2');
+let secondd1 = document.getElementById('secondd1');
+let secondd2 = document.getElementById('secondd2');
+let backyard1 = document.getElementById('backyard1');
+let backyard2 = document.getElementById('backyard2');
+
+const removeSess = () => {
+  sessionStorage.removeItem('start');
+  sessionStorage.removeItem('end');
+  sessionStorage.removeItem('Stair');
+};
+
+const goToMap = mapNo => {
+  removeSess();
+  const params = new URLSearchParams({
+    map_no: String(mapNo),
+    serviceUse: 'X',
+  });
+  window.location.assign(`./map-view.html?${params.toString()}`);
+};
+
+grounds1.onclick = e => {
+  e.preventDefault();
+  goToMap(0);
+};
+firstt1.onclick = e => {
+  e.preventDefault();
+  goToMap(1);
+};
+secondd1.onclick = e => {
+  e.preventDefault();
+  goToMap(2);
+};
+backyard1.onclick = e => {
+  e.preventDefault();
+  goToMap(3);
+};
+try {
+  grounds2.onclick = () => {
+    removeSess();
+    sessionStorage.setItem('map_no', '0');
+    sessionStorage.setItem('serviceUse', 'X');
+  };
+  firstt2.onclick = () => {
+    removeSess();
+    sessionStorage.setItem('map_no', '1');
+    sessionStorage.setItem('serviceUse', 'X');
+  };
+  secondd2.onclick = () => {
+    removeSess();
+    sessionStorage.setItem('map_no', '2');
+    sessionStorage.setItem('serviceUse', 'X');
+  };
+  backyard2.onclick = () => {
+    removeSess();
+    sessionStorage.setItem('map_no', '3');
+    sessionStorage.setItem('serviceUse', 'X');
+  };
+} catch (error) {}
+
+document.getElementById('swap').addEventListener('mouseover', () => {
+  document
+    .getElementById('swap')
+    .querySelector('svg')
+    .setAttribute('fill', '#1dc9ce');
+});
+
+document.getElementById('swap').addEventListener('mouseout', () => {
+  document
+    .getElementById('swap')
+    .querySelector('svg')
+    .setAttribute('fill', 'white');
+});
