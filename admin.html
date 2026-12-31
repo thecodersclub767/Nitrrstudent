@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>var t='';try{t=(localStorage.getItem('sc_theme')||'').replace(/"/g,'')}catch(e){}document.documentElement.dataset.theme=t==='light'?'light':'dark'</script><title>Admin | Student Corner</title><link rel="stylesheet" href="uploads/uploads.css"></head>
+<body><main><a href="./">Back to Student Corner</a>
+<h1>Review uploads</h1>
+<form id="login" class="box"><label>Email<input id="email" type="email" required autocomplete="username"></label>
+<label>Password<input id="password" type="password" required autocomplete="current-password"></label><button type="submit">Sign in</button></form>
+<section id="panel" hidden><div id="tabs"><button data-s="pending" aria-pressed="true">Pending</button> <button data-s="approved" aria-pressed="false">Approved</button> <button data-s="rejected" aria-pressed="false">Rejected</button></div>
+<div id="list"></div><button id="logout">Sign out</button></section>
+<p id="msg" role="status"></p>
+</main><script type="module" src="uploads/admin.js"></script></body></html>

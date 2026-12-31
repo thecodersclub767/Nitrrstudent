@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>var t='';try{t=(localStorage.getItem('sc_theme')||'').replace(/"/g,'')}catch(e){}document.documentElement.dataset.theme=t==='light'?'light':'dark'</script><title>Upload | Student Corner</title><link rel="stylesheet" href="uploads/uploads.css"></head>
+<body><main><a href="./">Back to Student Corner</a>
+<h1>Share with your classmates</h1>
+<div class="two"><button data-kind="notes" aria-pressed="false">Upload notes</button><button data-kind="pyq" aria-pressed="false">Upload PYQs</button></div>
+<form id="auth" class="box"><h2>Sign in with your college email</h2>
+<label>Email<input id="email" type="email" required placeholder="name@nitrr.ac.in"></label>
+<fieldset id="codeBox" hidden disabled><label>Code from email<input id="code" inputmode="numeric" autocomplete="one-time-code" required></label></fieldset>
+<button type="submit">Continue</button></form>
+<p id="who" hidden><span id="me"></span> <button id="out" type="button">Sign out</button></p>
+<form id="form" class="box" hidden>
+<h2 id="heading"></h2>
+<label>Title<input name="title" required minlength="3" maxlength="120"></label>
+<label>Subject name<input name="subject" required minlength="2" maxlength="80"></label>
+<label>Branch<select name="branch" id="branch" required></select></label>
+<label>Semester<input name="semester" type="number" min="1" max="10" required></label>
+<fieldset id="notesOnly"><label>Short description (optional)<textarea name="description" maxlength="500"></textarea></label></fieldset>
+<fieldset id="pyqOnly"><label>Examination year<input name="exam_year" type="number" min="2000" max="2100" required></label>
+<label>Examination type<select name="exam_type" required><option>Mid-semester</option><option>End-semester</option></select></label></fieldset>
+<label>Your name<input name="student_name" required minlength="2" maxlength="80"></label>
+<label>Roll number<input name="roll_no" required minlength="4" maxlength="20"></label>
+<label>PDF file (10 MB maximum)<input name="file" type="file" accept="application/pdf,.pdf" required></label>
+<p>Your name and roll number are visible only to admins.</p>
+<button type="submit" id="send">Upload for review</button>
+</form>
+<p id="msg" role="status"></p>
+</main><script type="module" src="uploads/upload.js"></script></body></html>
