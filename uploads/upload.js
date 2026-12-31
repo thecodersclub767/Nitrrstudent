@@ -2,6 +2,9 @@ import { ready, client, $, BRANCHES, options } from './common.js';
 const db = client(true, 'sc_student'), form = $('form'), msg = $('msg');
 let kind, signedIn = false, email = '';
 $('branch').innerHTML = options(BRANCHES, 'Choose branch');
+// Same spellings as the Notes list, so uploads group with the existing notes.
+$('subjects').innerHTML = ['Mathematics-I','Mathematics-II','Physics-I','Physics-II','Applied Chemistry','Environment and Ecology','Communication Skills','Computer Programming','Basic Electrical Engineering','Engineering Mechanics','Engineering Graphics','Data Structures','Basic Bioscience','Basic Biomedical Engineering','Basic Mechanical Engineering']
+  .map(s => `<option value="${s}"></option>`).join('');
 
 function choose(k) {
   kind = k;
@@ -60,11 +63,14 @@ form.onsubmit = async e => {
     // An existing object may be left over from a failed attempt, so still try the record.
     if (up.error && !/exists|duplicate/i.test(up.error.message)) throw up.error;
     for (const k in f) f[k] = f[k].trim() || null;
-    const { error } = await db.from('submissions').insert({ ...f, kind, path });
+    // The unit is stored at the start of the title, so the database needs no new column.
+    const { unit, ...row } = f;
+    if (+unit) row.title = `Unit ${unit} · ${row.title}`;
+    const { error } = await db.from('submissions').insert({ ...row, kind, path });
     if (error?.code === '23505') return say('This PDF has already been submitted.', 'bad');
     if (error) throw error;
     form.reset();
-    say('Uploaded. It is now visible on the site.', 'good');
+    say('Uploaded. Thank you! It may need admin approval before it appears.', 'good');
   } catch (err) {
     console.error(err);
     say('Upload failed. Check your connection and try again.', 'bad');
