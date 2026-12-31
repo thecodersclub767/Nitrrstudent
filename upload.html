@@ -10,11 +10,11 @@
 <p id="who" hidden><span id="me"></span> <button id="out" type="button">Sign out</button></p>
 <form id="form" class="box" hidden>
 <h2 id="heading"></h2>
-<label>Title<input name="title" required minlength="3" maxlength="120"></label>
-<label>Subject name<input name="subject" required minlength="2" maxlength="80"></label>
+<label>Title<input name="title" required minlength="3" maxlength="100"></label>
+<label>Subject name<input name="subject" list="subjects" required minlength="2" maxlength="80"></label><datalist id="subjects"></datalist>
 <label>Branch<select name="branch" id="branch" required></select></label>
 <label>Semester<input name="semester" type="number" min="1" max="10" required></label>
-<fieldset id="notesOnly"><label>Short description (optional)<textarea name="description" maxlength="500"></textarea></label></fieldset>
+<fieldset id="notesOnly"><label>Unit<select name="unit" required><option value="">Choose unit</option><option value="1">Unit 1</option><option value="2">Unit 2</option><option value="3">Unit 3</option><option value="4">Unit 4</option><option value="5">Unit 5</option><option value="0">General (no unit)</option></select></label><label>Short description (optional)<textarea name="description" maxlength="500"></textarea></label></fieldset>
 <fieldset id="pyqOnly"><label>Examination year<input name="exam_year" type="number" min="2000" max="2100" required></label>
 <label>Examination type<select name="exam_type" required><option>Mid-semester</option><option>End-semester</option></select></label></fieldset>
 <label>Your name<input name="student_name" required minlength="2" maxlength="80"></label>
