@@ -64,7 +64,7 @@ form.onsubmit = async e => {
     if (error?.code === '23505') return say('This PDF has already been submitted.', 'bad');
     if (error) throw error;
     form.reset();
-    say('Uploaded. It will appear after an admin approves it.', 'good');
+    say('Uploaded. It is now visible on the site.', 'good');
   } catch (err) {
     console.error(err);
     say('Upload failed. Check your connection and try again.', 'bad');
