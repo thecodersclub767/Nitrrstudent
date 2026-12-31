@@ -26,9 +26,12 @@ jobs:
           openssl x509 -inform DER -in issuer.crt -out issuer.pem 2>/dev/null || openssl x509 -in issuer.crt -out issuer.pem
           openssl verify issuer.pem
           cat "$(python -c 'import certifi; print(certifi.where())')" issuer.pem > ca.pem
-          echo "REQUESTS_CA_BUNDLE=$RUNNER_TEMP/ca.pem" >> "$GITHUB_ENV"
+          echo "NITRR_CA=$RUNNER_TEMP/ca.pem" >> "$GITHUB_ENV"
       - run: python -m unittest discover -s tests
-      - run: python scripts/monitor_nitrr.py
+      - name: Collect notices
+        run: |
+          cp updates.json "$RUNNER_TEMP/old.json"
+          REQUESTS_CA_BUNDLE="$NITRR_CA" python scripts/monitor_nitrr.py
       - name: Commit updated feed
         run: |
           if ! git diff --quiet -- updates.json; then
@@ -38,3 +41,27 @@ jobs:
             git commit -m "Refresh NIT Raipur updates"
             git push
           fi
+      - name: Send notification for new notices
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, re, requests
+          old = json.load(open(os.environ["RUNNER_TEMP"] + "/old.json"))
+          seen = {x.get("official_url") for x in old.get("updates", [])}
+          new = [x for x in json.load(open("updates.json")).get("updates", [])
+                 if x.get("is_new") and x.get("status") == "verified"
+                 and not x.get("hidden") and x.get("official_url") not in seen]
+          if old.get("demo_data") or not new:
+              print("No new notices to announce.")
+              raise SystemExit
+          app_id = re.search(r'OS_APP_ID\s*=\s*"([^"]+)"', open("index.html", encoding="utf-8").read()).group(1)
+          text = new[0]["title"] if len(new) == 1 else f"{len(new)} new notices, including: {new[0]['title']}"
+          r = requests.post("https://api.onesignal.com/notifications", timeout=30,
+              headers={"Authorization": "Key " + os.environ["ONESIGNAL_API_KEY"]},
+              json={"app_id": app_id, "target_channel": "push", "included_segments": ["Subscribed Users"],
+                    "headings": {"en": "New NIT Raipur notice"}, "contents": {"en": text[:170]},
+                    "url": "https://thecodersclub767.github.io/Nitrrstudent/"})
+          print(r.status_code, r.text)
+          r.raise_for_status()
+          PY
