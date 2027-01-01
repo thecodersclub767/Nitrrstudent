@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>var t='';try{t=(localStorage.getItem('sc_theme')||'').replace(/"/g,'')}catch(e){}document.documentElement.dataset.theme=t==='light'?'light':'dark'</script><title>My timetable | Student Corner</title><link rel="stylesheet" href="uploads/uploads.css"></head>
+<body><main><a href="./">Back to Student Corner</a>
+<h1>My timetable</h1>
+<div class="box"><h2>Upload your timetable</h2>
+<label>Photo or PDF (stays on this phone)<input id="file" type="file" accept="image/*,application/pdf"></label>
+<p id="saved"></p></div>
+<form id="add" class="box"><h2>Add a class</h2>
+<label>Day<select id="day"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></label>
+<label>Subject<input id="subject" required maxlength="60"></label>
+<label>Starts at<input id="time" type="time" required></label>
+<label>Room (optional)<input id="room" maxlength="30"></label>
+<button type="submit">Add class</button></form>
+<div id="list"></div>
+<div class="box"><h2>Class notifications</h2>
+<p>Your phone's calendar reminds you, even when this website is closed.</p>
+<label>Remind me before class<select id="before"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label>
+<button type="button" id="ics">Download all reminders</button>
+<p>Open the downloaded file with your calendar app. If it will not open, use "Google Calendar" beside each class and set the reminder there. Reminders repeat for 18 weeks, including holidays. If you change a class, delete the old calendar entry.</p></div>
+<p id="msg" role="status"></p>
+</main><script>
+var $=function(i){return document.getElementById(i)},DAYS=['','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],KEY='sc_mytt',list=[];
+try{list=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function esc(v){return String(v).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function say(t){$('msg').textContent=t}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){say('This browser could not save your timetable.')}}
+function pad(n){return(n<10?'0':'')+n}
+function stamp(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'}
+function next(c){var d=new Date(),t=c.time.split(':');d.setHours(+t[0],+t[1],0,0);var add=(c.day-d.getDay()+7)%7;if(!add&&d<new Date())add=7;d.setDate(d.getDate()+add);return d}
+function end(c){return new Date(next(c).getTime()+50*60000)}
+function glink(c){return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.subject+' class')+'&dates='+stamp(next(c))+'/'+stamp(end(c))+'&ctz=Asia/Kolkata&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;COUNT=18')+'&location='+encodeURIComponent(c.room||'')}
+function draw(){
+  list.sort(function(a,b){return a.day-b.day||a.time.localeCompare(b.time)});
+  var today=new Date().getDay(),h='';
+  [1,2,3,4,5,6].forEach(function(d){var r=list.filter(function(c){return c.day===d});if(!r.length)return;
+    h+='<div class="box"><h2>'+DAYS[d]+(d===today?' (today)':'')+'</h2>'+r.map(function(c){return '<p><b>'+esc(c.time)+'</b> '+esc(c.subject)+(c.room?' · '+esc(c.room):'')+'<br><a target="_blank" rel="noopener" href="'+esc(glink(c))+'">Google Calendar</a> <button type="button" data-i="'+list.indexOf(c)+'">Remove</button></p>'}).join('')+'</div>'});
+  $('list').innerHTML=h||'<p>No classes yet. Add your first class above.</p>';
+}
+$('add').onsubmit=function(e){e.preventDefault();var s=$('subject').value.trim();if(!s)return;
+  list.push({day:+$('day').value,subject:s,time:$('time').value,room:$('room').value.trim()});save();$('subject').value='';$('room').value='';say('Class added.');draw()};
+$('list').onclick=function(e){var i=e.target.getAttribute('data-i');if(i===null)return;list.splice(+i,1);save();draw()};
+function txt(v){return String(v).replace(/[\\;,]/g,'\\$&').replace(/\n/g,' ')}
+$('ics').onclick=function(){if(!list.length)return say('Add your classes first.');
+  var now=stamp(new Date()),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Student Corner//Timetable//EN'];
+  list.forEach(function(c){L.push('BEGIN:VEVENT','UID:'+c.day+'-'+c.time.replace(':','')+'-'+encodeURIComponent(c.subject)+'@studentcorner','DTSTAMP:'+now,'DTSTART:'+stamp(next(c)),'DTEND:'+stamp(end(c)),'RRULE:FREQ=WEEKLY;COUNT=18','SUMMARY:'+txt(c.subject+' class'),'LOCATION:'+txt(c.room||''),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+txt(c.subject+' class soon'),'TRIGGER:-PT'+$('before').value+'M','END:VALARM','END:VEVENT')});
+  L.push('END:VCALENDAR');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='my-timetable.ics';a.click();say('Downloaded. Open it to add the reminders.')};
+/* uploaded photo or PDF, kept in this browser only */
+function db(fn){var o=indexedDB.open('sc_tt',1);o.onupgradeneeded=function(){o.result.createObjectStore('f')};o.onsuccess=function(){fn(o.result.transaction('f','readwrite').objectStore('f'))};o.onerror=function(){say('This browser could not store the file.')}}
+function show(f){if(!f){$('saved').innerHTML='';return}var u=URL.createObjectURL(f);$('saved').innerHTML=(f.type.indexOf('image/')===0?'<img src="'+u+'" alt="Your timetable" style="max-width:100%">':'')+'<br><a href="'+u+'" target="_blank">Open my timetable</a>'}
+$('file').onchange=function(){var f=this.files[0];if(!f)return;if(f.size>10485760)return say('Choose a file of 10 MB or less.');db(function(s){s.put(f,'tt').onsuccess=function(){show(f);say('Timetable saved on this phone.')}})};
+db(function(s){var g=s.get('tt');g.onsuccess=function(){show(g.result)}});
+draw();
+</script></body></html>
