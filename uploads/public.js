@@ -111,3 +111,8 @@ async function start() {
   search();
 }
 if (ready) start();
+
+// Link to the timetable page from the Attendance section.
+const anchorTt = document.getElementById('attd');
+if (anchorTt) anchorTt.insertAdjacentHTML('beforebegin',
+  '<a class="upbtn" href="timetable.html">Upload timetable and get class reminders</a>');
