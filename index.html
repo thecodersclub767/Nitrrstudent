@@ -526,6 +526,28 @@ function enableNotices(){
 </script>
 </head>
 <body>
+<div id="launch-gate" style="position:fixed;inset:0;z-index:2147483647;background:#0a1633;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:sans-serif">
+  <h1 style="color:#fff">Student Corner</h1>
+  <p>Launching today at 7:00 PM</p>
+  <h2 id="launch-time" style="color:#fff;font-size:2.5rem"></h2>
+</div>
+<script>
+(function(){
+  var open = Date.parse("2027-01-01T19:00:00+05:30");
+  var gate = document.getElementById("launch-gate");
+  if (Date.now() >= open) { gate.remove(); return; }
+  var root = document.documentElement;
+  function tick(){
+    var s = Math.ceil((open - Date.now()) / 1000);
+    if (s <= 0) { gate.remove(); root.style.overflow = ""; clearInterval(timer); return; }
+    document.getElementById("launch-time").textContent =
+      Math.floor(s/3600) + "h " + Math.floor(s%3600/60) + "m " + s%60 + "s";
+  }
+  root.style.overflow = "hidden";
+  var timer = setInterval(tick, 1000);
+  tick();
+})();
+</script>
 <style>
 #intro{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 40%,#123b36,#08080f 70%);color:#fff;font-family:system-ui,sans-serif;text-align:center;animation:inOut .5s 5.5s forwards}
 #intro svg{width:96px;height:96px;fill:none;stroke:#5ef2c2;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;animation:inDraw 1.4s ease-out both}
