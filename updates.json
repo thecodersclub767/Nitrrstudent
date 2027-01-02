@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "demo_data": false,
-  "generated_at": "2027-01-02T09:05:38Z",
+  "generated_at": "2027-01-02T10:00:42Z",
   "updates": [
     {
       "title": "Ph.D Spring 2026-27 session Provisional Interview Selected List.",
@@ -2869,9 +2869,21 @@
           "title": "8B: For students permitted to undertake a semester-long internship",
           "pdf_url": "https://www.nitrr.ac.in/downloads/notice/2027/UG%20SPRING%208A%20-8B.pdf",
           "fingerprint": "10e271bbf4a656675d39fb7eb0c51aa2389a952a53a65930c1dc590722aa602f"
+        },
+        {
+          "detected_at": "2027-01-02T10:00:36Z",
+          "title": "8A: For students completing their 8th semester at the Institute",
+          "pdf_url": "https://www.nitrr.ac.in/downloads/notice/2027/UG%20SPRING%208A%20-8B.pdf",
+          "fingerprint": "f313a052d9c293ea59ad0e41f9a613593cea29cff2876b3412f23dfe043755ad"
+        },
+        {
+          "detected_at": "2027-01-02T10:00:36Z",
+          "title": "8B: For students permitted to undertake a semester-long internship",
+          "pdf_url": "https://www.nitrr.ac.in/downloads/notice/2027/UG%20SPRING%208A%20-8B.pdf",
+          "fingerprint": "10e271bbf4a656675d39fb7eb0c51aa2389a952a53a65930c1dc590722aa602f"
         }
       ],
-      "last_changed_at": "2027-01-02T09:05:32Z",
+      "last_changed_at": "2027-01-02T10:00:36Z",
       "pinned": false,
       "important": false,
       "admin_note": ""
@@ -7391,9 +7403,21 @@
           "title": "Important notice regarding End Semester digital examination for Spring 2020 (except final semester)",
           "pdf_url": "https://www.nitrr.ac.in/downloads/exam/time%20table/2020/dean_aa_timetable/Important%20Notice%2003.07.2020.pdf",
           "fingerprint": "899cbc52086106e817a41cbac5846bc9a254a8725e367575266664fd6354d081"
+        },
+        {
+          "detected_at": "2027-01-02T10:00:36Z",
+          "title": "Notice Regarding Autumn Semester Classes",
+          "pdf_url": "https://www.nitrr.ac.in/downloads/exam/time%20table/2020/dean_aa_timetable/Important%20Notice%2003.07.2020.pdf",
+          "fingerprint": "f2dd726f5398478d1bd2984accd6bb36b05cfa7c02ab6b41cdb5e003d362fdb8"
+        },
+        {
+          "detected_at": "2027-01-02T10:00:36Z",
+          "title": "Important notice regarding End Semester digital examination for Spring 2020 (except final semester)",
+          "pdf_url": "https://www.nitrr.ac.in/downloads/exam/time%20table/2020/dean_aa_timetable/Important%20Notice%2003.07.2020.pdf",
+          "fingerprint": "899cbc52086106e817a41cbac5846bc9a254a8725e367575266664fd6354d081"
         }
       ],
-      "last_changed_at": "2027-01-02T09:05:32Z",
+      "last_changed_at": "2027-01-02T10:00:36Z",
       "pinned": false,
       "important": false,
       "admin_note": ""
@@ -8326,7 +8350,7 @@
       "pdf_url": "https://www.nitrr.ac.in/downloads/forms/faculty/faq_ltc.PDF",
       "source_section": "Student Circulars",
       "source_page": "https://www.nitrr.ac.in/circulars.php",
-      "detected_at": "2027-01-02T09:05:29Z",
+      "detected_at": "2027-01-02T10:00:33Z",
       "fingerprint": "950806b75153cdc294efe81412b90a97d121826ba55c2e64aa7237c540896cc7",
       "status": "needs_review",
       "review_reason": "Ambiguous link label"
@@ -8339,7 +8363,7 @@
       "pdf_url": "https://www.nitrr.ac.in/downloads/notice/2019/Notice.pdf",
       "source_section": "Student Circulars",
       "source_page": "https://www.nitrr.ac.in/circulars.php",
-      "detected_at": "2027-01-02T09:05:29Z",
+      "detected_at": "2027-01-02T10:00:33Z",
       "fingerprint": "4311060a80fee8b43066b059a8874dd309ccfe1e08dc9056e98f9f51bf4c5678",
       "status": "needs_review",
       "review_reason": "Ambiguous link label"
@@ -8352,7 +8376,7 @@
       "pdf_url": "https://www.nitrr.ac.in/downloads/notice/2026/1.%20Notice_25.09.2026.pdf",
       "source_section": "Academic notices and calendars",
       "source_page": "https://www.nitrr.ac.in/acad_downloads.php",
-      "detected_at": "2027-01-02T09:05:32Z",
+      "detected_at": "2027-01-02T10:00:36Z",
       "fingerprint": "3888bc046b54ccfac01cc3c07b55ca925dd437087bb762cd4ae3005bb505baf7",
       "status": "needs_review",
       "review_reason": "Ambiguous link label"
@@ -8365,7 +8389,7 @@
       "pdf_url": "https://www.nitrr.ac.in/downloads/notice/2026/2.%20Form_25.09.2026.pdf",
       "source_section": "Academic notices and calendars",
       "source_page": "https://www.nitrr.ac.in/acad_downloads.php",
-      "detected_at": "2027-01-02T09:05:32Z",
+      "detected_at": "2027-01-02T10:00:36Z",
       "fingerprint": "332404c40bbeb3d301236bb3017d3e748966532c61244ec74e761758e11bf9c6",
       "status": "needs_review",
       "review_reason": "Ambiguous link label"
@@ -8374,42 +8398,42 @@
   "source_status": {
     "https://www.nitrr.ac.in/": {
       "status": "ok",
-      "checked_at": "2027-01-02T09:05:25Z",
+      "checked_at": "2027-01-02T10:00:29Z",
       "items_seen": 1
     },
     "https://www.nitrr.ac.in/notice.php": {
       "status": "ok",
-      "checked_at": "2027-01-02T09:05:27Z",
+      "checked_at": "2027-01-02T10:00:31Z",
       "items_seen": 8
     },
     "https://www.nitrr.ac.in/circulars.php": {
       "status": "ok",
-      "checked_at": "2027-01-02T09:05:29Z",
+      "checked_at": "2027-01-02T10:00:33Z",
       "items_seen": 90
     },
     "https://www.nitrr.ac.in/exam_notice.php": {
       "status": "ok",
-      "checked_at": "2027-01-02T09:05:30Z",
+      "checked_at": "2027-01-02T10:00:34Z",
       "items_seen": 19
     },
     "https://www.nitrr.ac.in/acad_downloads.php": {
       "status": "ok",
-      "checked_at": "2027-01-02T09:05:32Z",
+      "checked_at": "2027-01-02T10:00:36Z",
       "items_seen": 261
     },
     "https://www.nitrr.ac.in/timetable.php": {
       "status": "ok",
-      "checked_at": "2027-01-02T09:05:34Z",
+      "checked_at": "2027-01-02T10:00:38Z",
       "items_seen": 10
     },
     "https://www.nitrr.ac.in/admission.php": {
       "status": "no_items",
-      "checked_at": "2027-01-02T09:05:35Z",
+      "checked_at": "2027-01-02T10:00:39Z",
       "items_seen": 0
     },
     "https://www.nitrr.ac.in/results.php": {
       "status": "no_items",
-      "checked_at": "2027-01-02T09:05:37Z",
+      "checked_at": "2027-01-02T10:00:41Z",
       "items_seen": 0
     }
   },
